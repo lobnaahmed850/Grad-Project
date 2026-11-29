@@ -1,0 +1,55 @@
+{
+  "SLOW_HTTP": {
+    "held_out": "SLOW_HTTP",
+    "known_attacks": [
+      "HTTP_FLOOD",
+      "PORT_SCAN"
+    ],
+    "train_rows": 68051,
+    "calibration_benign_rows": 2255,
+    "test_rows": 48728,
+    "test_benign_rows": 2172,
+    "unknown_rows": 864,
+    "if_threshold": 0.6596092810174536,
+    "unknown_rescued_by_IF": 0.7094907407407407,
+    "unknown_missed_by_parallel": 0.29050925925925924,
+    "unknown_labelled_by_RF_0.5_as": {
+      "BENIGN": 551,
+      "HTTP_FLOOD": 313
+    },
+    "unknown_detection_per_session": {
+      "RF only (conf 0.5)": {
+        "calibration-slow-2170-1795385904624989821": 0.425,
+        "calibration-slow-2187-1795385936309585945": 0.4524,
+        "test-slow-3170-1795386257557375326": 0.3429,
+        "test-slow-3187-1795386289137423940": 0.3851,
+        "train-slow-1170-1795385551470770416": 0.2333,
+        "train-slow-1187-1795385583227355698": 0.2812
+      },
+      "RF only (conf 0.9)": {
+        "calibration-slow-2170-1795385904624989821": 0.0,
+        "calibration-slow-2187-1795385936309585945": 0.0,
+        "test-slow-3170-1795386257557375326": 0.0,
+        "test-slow-3187-1795386289137423940": 0.0,
+        "train-slow-1170-1795385551470770416": 0.0,
+        "train-slow-1187-1795385583227355698": 0.0
+      },
+      "Parallel RF(0.9)+IF": {
+        "calibration-slow-2170-1795385904624989821": 0.7438,
+        "calibration-slow-2187-1795385936309585945": 0.75,
+        "test-slow-3170-1795386257557375326": 0.6786,
+        "test-slow-3187-1795386289137423940": 0.7095,
+        "train-slow-1170-1795385551470770416": 0.6833,
+        "train-slow-1187-1795385583227355698": 0.6719
+      },
+      "IF only": {
+        "calibration-slow-2170-1795385904624989821": 0.7438,
+        "calibration-slow-2187-1795385936309585945": 0.75,
+        "test-slow-3170-1795386257557375326": 0.6786,
+        "test-slow-3187-1795386289137423940": 0.7095,
+        "train-slow-1170-1795385551470770416": 0.6833,
+        "train-slow-1187-1795385583227355698": 0.6719
+      }
+    }
+  }
+}
