@@ -1,34 +1,46 @@
 """Unknown-attack experiment on the lab sessions.
 
-For each attack category: remove it from training and calibration, fit the same candidates
-that tools/train_release.py builds (RandomForest with 32 trees; the parallel design adds an
-Isolation Forest on the portable features), then measure how often each design raises an
-alert on the held-out attack, which it has never seen.
+For each attack category: remove it from training and calibration, fit the candidates, then
+measure how often each design raises an alert on the held-out attack, which it has never seen.
+"Alert" means any alert (any attack name, or the detector's flag); no "unknown" label exists.
 
-Arms
-  RF only (conf 0.5)    the released recipe's decision rule
-  RF only (conf 0.9)    the RF half of the parallel design, on its own
-  IF only               the Isolation Forest half, on its own
-  Parallel RF(0.9)+IF   alert if either half alerts (the parallel design)
+Arms (Isolation Forest = IF, trained on benign flows only; threshold = 0.995 quantile of
+benign calibration scores). The number after RF / IF is the feature set:
+  23 = portable (sizes, counts, flags)   40 = portable + timing   41 = 40 + source flow rate
+  RF<n> only (conf c)           Random Forest alone, alert if its top class is an attack with vote share >= c
+  IF<n> only                    detector alone
+  Parallel RF<n>(c)+IF<m>       alert if either half alerts
 
-"RF only (conf 0.9)" and the parallel arm share the same classifier, so every extra alert of
-the parallel arm comes from the Isolation Forest alone ("unknown_rescued_by_IF").
+Each parallel arm shares its classifier with the matching "RF only" arm, so its extra alerts come
+from the Isolation Forest alone ("unknown_rescued_by_IF").
 
-Nothing here writes a release or touches models/releases/current.json.
-Run from anywhere:
-  python network-anomaly-detection/tools/unknown_attack_eval.py --manifest artifacts/sessions/manifest.json
+Per arm and fold it reports: benign false alarm rate, known-attack detection, unknown-attack
+detection, single-flow and batch latency, and false alarms / known detection when the lab flows are
+replayed on a faster or slower network (--speed-factors; recorded flows are time-scaled, not
+re-captured). Per score (RF: 1 - P(benign); IF anomaly score) it reports the threshold-free AUC for
+unknown vs benign and the detection at matched false-alarm budgets taken from calibration data.
+
+Results are MERGED into reports/unknown-attack/summary.csv, scores.csv and details.json (rows keyed
+by tag, fold and arm/score), so separate runs accumulate and a re-run replaces only its own rows.
+Use --tag to keep different settings apart. Nothing here writes a release or touches
+models/releases/current.json.
+
+  python network-anomaly-detection/tools/unknown_attack_eval.py --manifest artifacts/sessions/manifest.json --tag lab-v2-rf32
 """
 from __future__ import annotations
 
 import argparse
 import json
 import sys
+import time
+from datetime import datetime, timezone
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 from sklearn.ensemble import IsolationForest, RandomForestClassifier
 from sklearn.impute import SimpleImputer
+from sklearn.metrics import roc_auc_score
 from sklearn.pipeline import Pipeline
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -40,9 +52,16 @@ from src.streaming import FlowConfig
 
 ROOT = Path(__file__).resolve().parents[2]
 FEATURES = PORTABLE_WITH_TIMING + ["source flow rate"]
-IF_QUANTILE = 0.995          # same as train_release.py: threshold from benign calibration scores
+FEATURE_SETS = {"23": PORTABLE_FEATURES, "40": PORTABLE_WITH_TIMING, "41": FEATURES}
+IF_QUANTILE = 0.995           # same as train_release.py: threshold from benign calibration scores
+FPR_BUDGETS = (0.005, 0.01)   # matched false-alarm budgets for the score comparison
+TIME_LIKE = ("duration", "iat", "active", "idle")      # stretch when the network is slower
+RATE_LIKE = ("/s", "bulk rate")                        # shrink when the network is slower
+ARM_KEYS = ["tag", "held_out", "arm"]
+SCORE_KEYS = ["tag", "held_out", "score"]
 
 
+# ----------------------------------------------------------------------------- basics
 def matrix(frame, features):
     values = frame[features].to_numpy(dtype=np.float64, copy=True)
     values[~np.isfinite(values)] = np.nan
@@ -58,45 +77,138 @@ def alert_mask(verdicts):
     raise KeyError(f"Cannot find the verdict columns; predict() returned {list(verdicts.columns)}")
 
 
-def fit_arms(train, cal_benign, config, name="unknown-eval"):
-    classifier = Pipeline([
+def fit_classifier(train, features):
+    return Pipeline([
         ("imputer", SimpleImputer(strategy="median", keep_empty_features=True)),
         ("forest", RandomForestClassifier(n_estimators=32, max_depth=12, min_samples_leaf=2,
                                           class_weight="balanced_subsample", random_state=42, n_jobs=1)),
-    ]).fit(matrix(train, FEATURES), train["label"].to_numpy())
+    ]).fit(matrix(train, features), train["label"].to_numpy())
 
-    benign = train[train["label"].eq("BENIGN")]
-    detector = Pipeline([
+
+def fit_detector(benign_train, cal_benign, features):
+    model = Pipeline([
         ("imputer", SimpleImputer(strategy="median", keep_empty_features=True)),
-        ("forest", IsolationForest(n_estimators=32, max_samples=min(256, len(benign)),
+        ("forest", IsolationForest(n_estimators=32, max_samples=min(256, len(benign_train)),
                                    random_state=42, n_jobs=1)),
-    ]).fit(matrix(benign, FEATURES))
-    threshold = float(np.quantile(-detector.score_samples(matrix(cal_benign, FEATURES)), IF_QUANTILE))
-
-    arms = {
-        "RF only (conf 0.5)": ReleaseModel(classifier, FEATURES, name, config, 0.5),
-        "RF only (conf 0.9)": ReleaseModel(classifier, FEATURES, name, config, 0.9),
-        "Parallel RF(0.9)+IF": ReleaseModel(classifier, FEATURES, name, config, 0.9,
-                                            detector, FEATURES, threshold),
-    }
-    return arms, detector, threshold
+    ]).fit(matrix(benign_train, features))
+    threshold = float(np.quantile(-model.score_samples(matrix(cal_benign, features)), IF_QUANTILE))
+    return {"model": model, "features": features, "threshold": threshold}
 
 
-def if_alerts(detector, threshold, frame):
-    return -detector.score_samples(matrix(frame, FEATURES)) >= threshold
+def if_score(detector, frame):
+    return -detector["model"].score_samples(matrix(frame, detector["features"]))
+
+
+def rf_score(classifier, features, frame):
+    proba = classifier.predict_proba(matrix(frame, features))
+    return 1.0 - proba[:, list(classifier.classes_).index("BENIGN")]
+
+
+class IFOnly:
+    """The detector alone, with the same predict() interface as ReleaseModel."""
+
+    def __init__(self, detector):
+        self.detector = detector
+
+    def predict(self, frame):
+        flagged = if_score(self.detector, frame) >= self.detector["threshold"]
+        return pd.DataFrame({"decision": np.where(flagged, "alert", "benign")}, index=frame.index)
+
+
+def build_arms(train, cal_benign, config, rf_sets, if_sets, confidences, name="unknown-eval"):
+    benign = train[train["label"].eq("BENIGN")]
+    classifiers = {n: fit_classifier(train, FEATURE_SETS[n]) for n in rf_sets}
+    detectors = {n: fit_detector(benign, cal_benign, FEATURE_SETS[n]) for n in if_sets}
+
+    arms, pairs = {}, {}
+    for r, clf in classifiers.items():
+        for c in confidences:
+            arms[f"RF{r} only (conf {c})"] = ReleaseModel(clf, FEATURE_SETS[r], name, config, c)
+    for i, det in detectors.items():
+        arms[f"IF{i} only"] = IFOnly(det)
+    for r, clf in classifiers.items():
+        for i, det in detectors.items():
+            for c in confidences:
+                arm = f"Parallel RF{r}({c})+IF{i}"
+                arms[arm] = ReleaseModel(clf, FEATURE_SETS[r], name, config, c,
+                                         det["model"], det["features"], det["threshold"])
+                pairs[arm] = f"RF{r} only (conf {c})"      # the RF-only arm that differs only by the IF
+
+    scores = {}
+    for r, clf in classifiers.items():
+        scores[f"RF{r} score (1-P(benign))"] = lambda f, clf=clf, r=r: rf_score(clf, FEATURE_SETS[r], f)
+    for i, det in detectors.items():
+        scores[f"IF{i} score"] = lambda f, det=det: if_score(det, f)
+    return arms, pairs, scores, detectors
+
+
+# ----------------------------------------------------------------------------- metrics
+def far_and_known(alerts, labels, known):
+    benign = labels == "BENIGN"
+    far = float(alerts[benign].mean()) if benign.any() else float("nan")
+    per = [alerts[labels == lab].mean() for lab in known if (labels == lab).any()]
+    return far, (float(np.mean(per)) if per else float("nan"))
 
 
 def summarize(alerts_test, labels_test, alerts_unknown, known):
     benign = labels_test == "BENIGN"
-    row = {"benign_false_alarm_rate": float(alerts_test[benign].mean()) if benign.any() else float("nan")}
+    n_benign, n_false = int(benign.sum()), int(alerts_test[benign].sum())
+    row = {"benign_flows": n_benign, "benign_false_alarms": n_false,
+           "benign_false_alarm_rate": n_false / n_benign if n_benign else float("nan")}
     per = {lab: float(alerts_test[labels_test == lab].mean()) for lab in known if (labels_test == lab).any()}
     row.update({f"known_detect_{lab}": value for lab, value in per.items()})
     row["known_macro_detection"] = float(np.mean(list(per.values()))) if per else float("nan")
+    row["unknown_flows"] = int(len(alerts_unknown))
+    row["unknown_alerted"] = int(alerts_unknown.sum())
     row["unknown_detection"] = float(alerts_unknown.mean())
     return row
 
-#3 folds, each holding out one attack category at a time, then evaluating the arms on the held-out attack and the test set.
-def run_fold(held_out, frames, config):
+
+def time_model(model, frame, repeats):
+    """Single-flow latency (median, p95) and batch cost per flow, on this machine."""
+    one = frame.iloc[:1]
+    model.predict(one)                                   # warm-up
+    timings = []
+    for _ in range(repeats):
+        started = time.perf_counter_ns()
+        model.predict(one)
+        timings.append((time.perf_counter_ns() - started) / 1e6)
+    batch = frame.iloc[:1000]
+    started = time.perf_counter_ns()
+    model.predict(batch)
+    per_flow = (time.perf_counter_ns() - started) / 1e6 / len(batch)
+    return {"latency_p50_ms": float(np.median(timings)), "latency_p95_ms": float(np.quantile(timings, 0.95)),
+            "batch_ms_per_flow": float(per_flow)}
+
+
+def scale_time(frame, factor):
+    """Replay flows as if the network were `factor` times slower (>1) or faster (<1):
+    durations/gaps are multiplied, rates divided; counts, sizes and flags are unchanged."""
+    out = frame.copy()
+    for column in FEATURES:
+        low = column.lower()
+        if column == "source flow rate" or any(k in low for k in RATE_LIKE):
+            out[column] = frame[column] / factor
+        elif any(k in low for k in TIME_LIKE):
+            out[column] = frame[column] * factor
+    return out
+
+
+def score_row(score_fn, cal_benign, test_benign, unknown):
+    """Threshold-free AUC (unknown vs benign) and detection at false-alarm budgets set on calibration."""
+    s_cal, s_ben, s_unk = score_fn(cal_benign), score_fn(test_benign), score_fn(unknown)
+    labels = np.r_[np.zeros(len(s_ben)), np.ones(len(s_unk))]
+    row = {"auc_unknown_vs_benign": float(roc_auc_score(labels, np.r_[s_ben, s_unk]))}
+    for budget in FPR_BUDGETS:
+        threshold = np.quantile(s_cal, 1 - budget)
+        tag = f"{budget * 100:g}pct"
+        row[f"detection_at_{tag}"] = float((s_unk > threshold).mean())
+        row[f"actual_fpr_at_{tag}"] = float((s_ben > threshold).mean())
+    return row
+
+
+# ----------------------------------------------------------------------------- one fold
+def run_fold(held_out, frames, config, opts):
     keep = lambda frame: frame[frame["label"].ne(held_out)].reset_index(drop=True)
 
     train = keep(frames["train"])
@@ -113,45 +225,93 @@ def run_fold(held_out, frames, config):
 
     known = sorted(set(train["label"]) - {"BENIGN"})
     cal_benign = cal[cal["label"].eq("BENIGN")]
-    arms, detector, threshold = fit_arms(train, cal_benign, config)
+    arms, pairs, scores, detectors = build_arms(train, cal_benign, config, opts.rf_sets, opts.if_sets, opts.confidences)
 
     labels_test = test["label"].to_numpy()
-    results, unknown_verdicts = {}, {}
+    test_benign = test[test["label"].eq("BENIGN")]
+    slow_fast = {f: scale_time(test, f) for f in opts.speed_factors}
+
+    results, unknown_alerts, unknown_verdicts = {}, {}, {}
     for name, model in arms.items():
         unknown_verdicts[name] = model.predict(unknown)
-        results[name] = summarize(alert_mask(model.predict(test)), labels_test,
-                                  alert_mask(unknown_verdicts[name]), known)
-    results["IF only"] = summarize(if_alerts(detector, threshold, test), labels_test,
-                                   if_alerts(detector, threshold, unknown), known)
+        unknown_alerts[name] = alert_mask(unknown_verdicts[name])
+        row = summarize(alert_mask(model.predict(test)), labels_test, unknown_alerts[name], known)
+        row.update(time_model(model, test, opts.latency_repeats))
+        for factor, scaled in slow_fast.items():
+            far, known_macro = far_and_known(alert_mask(model.predict(scaled)), labels_test, known)
+            row[f"far_x{factor:g}"], row[f"known_macro_x{factor:g}"] = far, known_macro
+        results[name] = row
 
-    rf09 = alert_mask(unknown_verdicts["RF only (conf 0.9)"])
-    parallel = alert_mask(unknown_verdicts["Parallel RF(0.9)+IF"])
+    score_rows = {name: score_row(fn, cal_benign, test_benign, unknown) for name, fn in scores.items()}
+
     info = {
         "held_out": held_out, "known_attacks": known,
         "train_rows": len(train), "calibration_benign_rows": len(cal_benign),
-        "test_rows": len(test), "test_benign_rows": int((labels_test == "BENIGN").sum()),
-        "unknown_rows": len(unknown), "if_threshold": threshold,
-        "unknown_rescued_by_IF": float((parallel & ~rf09).mean()),
-        "unknown_missed_by_parallel": float((~parallel).mean()),
+        "test_rows": len(test), "test_benign_rows": len(test_benign), "unknown_rows": len(unknown),
+        "if_thresholds": {f"IF{n}": d["threshold"] for n, d in detectors.items()},
+        "unknown_rescued_by_IF": {arm: float((unknown_alerts[arm] & ~unknown_alerts[rf]).mean())
+                                  for arm, rf in pairs.items()},
     }
-    verdicts = unknown_verdicts["RF only (conf 0.5)"]
-    if "attack_type" in verdicts.columns:
-        info["unknown_labelled_by_RF_0.5_as"] = verdicts["attack_type"].value_counts().to_dict()
-
+    ref_arm = next((a for a in arms if a.startswith("RF") and a.endswith("only (conf 0.5)")), None)
+    if ref_arm and "attack_type" in unknown_verdicts[ref_arm].columns:
+        info["unknown_labelled_by_RF_0.5_as"] = unknown_verdicts[ref_arm]["attack_type"].value_counts().to_dict()
     session_col = next((c for c in ("session_id", "session") if c in unknown.columns), None)
     if session_col:
         sessions = unknown[session_col].to_numpy()
-        per_session = {name: pd.Series(alert_mask(v)).groupby(sessions).mean().round(4).to_dict()
-                       for name, v in unknown_verdicts.items()}
-        per_session["IF only"] = pd.Series(if_alerts(detector, threshold, unknown)).groupby(sessions).mean().round(4).to_dict()
-        info["unknown_detection_per_session"] = per_session
-    return results, info
+        info["unknown_detection_per_session"] = {
+            arm: pd.Series(alerts).groupby(sessions).mean().round(4).to_dict()
+            for arm, alerts in unknown_alerts.items()}
+    return results, score_rows, info
+
+
+# ----------------------------------------------------------------------------- merging results
+def upsert_csv(path, new_rows, keys):
+    """Add rows to a CSV; rows with the same keys are replaced, all others are kept."""
+    new = pd.DataFrame(new_rows)
+    if path.exists():
+        old = pd.read_csv(path)
+        if "tag" not in old.columns:                 # file written by an earlier version
+            old["tag"] = "legacy"
+        old = old.merge(new[keys].drop_duplicates(), on=keys, how="left", indicator=True)
+        old = old[old["_merge"] == "left_only"].drop(columns="_merge")
+        new = pd.concat([old, new], ignore_index=True)
+    new.to_csv(path, index=False)
+    return new
+
+
+def upsert_json(path, new):
+    data = json.loads(path.read_text()) if path.exists() else {}
+    data.update(new)
+    path.write_text(json.dumps(data, indent=2, default=float) + "\n")
+
+
+def decision_table(view):
+    """One row per arm, averaged over the stored folds."""
+    g = view.groupby("arm")
+    table = pd.DataFrame({
+        "folds": g["held_out"].nunique(),
+        "unknown_mean": g["unknown_detection"].mean(),
+        "unknown_worst": g["unknown_detection"].min(),
+        "false_alarms_per_1000": g["benign_false_alarm_rate"].mean() * 1000,
+        "known_macro": g["known_macro_detection"].mean(),
+        "latency_p95_ms": g["latency_p95_ms"].median() if "latency_p95_ms" in view else np.nan,
+    })
+    for column in sorted(c for c in view.columns if c.startswith("far_x")):
+        table[f"alarms_per_1000_{column[4:]}"] = g[column].mean() * 1000
+    return table.sort_values("unknown_mean", ascending=False)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--holdout", nargs="*", help="attack labels to hold out one at a time (default: all)")
+    parser.add_argument("--tag", default="default", help="name of this experiment setting; different tags never overwrite each other")
+    parser.add_argument("--rf-sets", nargs="+", choices=list(FEATURE_SETS), default=["23", "41"], help="RF feature sets")
+    parser.add_argument("--if-sets", nargs="+", choices=["23", "41"], default=["23", "41"], help="IF feature sets")
+    parser.add_argument("--confidences", nargs="+", type=float, default=[0.5, 0.9], help="RF vote-share thresholds")
+    parser.add_argument("--speed-factors", nargs="*", type=float, default=[0.5, 2.0],
+                        help="time-scale factors for the speed check (pass none to disable)")
+    parser.add_argument("--latency-repeats", type=int, default=30)
     parser.add_argument("--reports", type=Path, default=ROOT / "network-anomaly-detection/reports/unknown-attack")
     args = parser.parse_args()
 
@@ -164,27 +324,38 @@ def main():
 
     attacks = sorted(set(frames["train"]["label"]) - {"BENIGN"})
     folds = args.holdout or attacks
-    unknown_labels = [label for label in folds if label not in attacks]
-    if unknown_labels:
-        raise SystemExit(f"Not attack labels in the training sessions: {unknown_labels}. Available: {attacks}")
+    bad = [label for label in folds if label not in attacks]
+    if bad:
+        raise SystemExit(f"Not attack labels in the training sessions: {bad}. Available: {attacks}")
 
     args.reports.mkdir(parents=True, exist_ok=True)
-    summary_rows, details = [], {}
+    run_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    arm_rows, score_rows, details = [], [], {}
     for held_out in folds:
         print(f"\n=== Holding out {held_out} ===", flush=True)
-        results, info = run_fold(held_out, frames, config)
-        table = pd.DataFrame(results).T
-        print(table[["benign_false_alarm_rate", "known_macro_detection", "unknown_detection"]].round(4).to_string())
-        print(f"rescued by IF only: {info['unknown_rescued_by_IF']:.4f} | "
-              f"missed by parallel: {info['unknown_missed_by_parallel']:.4f} | "
-              f"unknown flows: {info['unknown_rows']} | test benign flows: {info['test_benign_rows']}", flush=True)
+        results, scores, info = run_fold(held_out, frames, config, args)
+        shown = ["benign_false_alarm_rate", "known_macro_detection", "unknown_detection", "latency_p95_ms"]
+        print(pd.DataFrame(results).T[shown].astype(float).round(4).to_string())
+        print("-- score quality (unknown vs benign)")
+        print(pd.DataFrame(scores).T.astype(float).round(4).to_string())
+        print(f"  unknown flows: {info['unknown_rows']} | test benign flows: {info['test_benign_rows']}", flush=True)
         for arm, row in results.items():
-            summary_rows.append({"held_out": held_out, "arm": arm, **row})
-        details[held_out] = info
+            arm_rows.append({"tag": args.tag, "held_out": held_out, "arm": arm, "run_at": run_at, **row})
+        for name, row in scores.items():
+            score_rows.append({"tag": args.tag, "held_out": held_out, "score": name, "run_at": run_at, **row})
+        details[f"{args.tag}/{held_out}"] = info
 
-    pd.DataFrame(summary_rows).to_csv(args.reports / "summary.csv", index=False)
-    (args.reports / "details.json").write_text(json.dumps(details, indent=2, default=float) + "\n")
-    print(f"\nSaved {args.reports / 'summary.csv'} and details.json")
+    merged = upsert_csv(args.reports / "summary.csv", arm_rows, ARM_KEYS)
+    merged_scores = upsert_csv(args.reports / "scores.csv", score_rows, SCORE_KEYS)
+    upsert_json(args.reports / "details.json", details)
+
+    view = merged[merged["tag"] == args.tag].dropna(axis=1, how="all")   # hide columns this tag never produced
+    print(f"\n##### Decision table for tag {args.tag!r}: folds stored = {sorted(view['held_out'].unique())}")
+    print(decision_table(view).round(4).to_string())
+    sv = merged_scores[merged_scores["tag"] == args.tag].dropna(axis=1, how="all")
+    print("\n##### Score quality, mean over folds (threshold-free AUC, detection at matched false-alarm budgets)")
+    print(sv.groupby("score").mean(numeric_only=True).round(4).to_string())
+    print(f"\nSaved summary.csv, scores.csv and details.json in {args.reports}")
 
 
 if __name__ == "__main__":
