@@ -1,0 +1,1432 @@
+{
+  "flows": 49016,
+  "binary_confusion_matrix": [
+    [
+      2168,
+      4
+    ],
+    [
+      70,
+      46774
+    ]
+  ],
+  "precision": 0.9999144897173885,
+  "recall": 0.9985056784219964,
+  "f1": 0.9992095874901198,
+  "false_positive_rate": 0.001841620626151013,
+  "false_negative_rate": 0.0014943215780035865,
+  "macro_detection_rate": 0.9994950041481802,
+  "category_macro_f1": 0.9956046507950259,
+  "categories": {
+    "BENIGN": {
+      "flows": 2172,
+      "detection_rate": 0.001841620626151013,
+      "correct_type_rate": 0.998158379373849
+    },
+    "HTTP_FLOOD": {
+      "flows": 46205,
+      "detection_rate": 0.9984850124445407,
+      "correct_type_rate": 0.9984850124445407
+    },
+    "PORT_SCAN": {
+      "flows": 351,
+      "detection_rate": 1.0,
+      "correct_type_rate": 1.0
+    },
+    "SLOW_HTTP": {
+      "flows": 288,
+      "detection_rate": 1.0,
+      "correct_type_rate": 1.0
+    }
+  },
+  "class_metrics": {
+    "BENIGN": {
+      "precision": 0.968722073279714,
+      "recall": 0.998158379373849,
+      "f1": 0.9832199546485261,
+      "support": 2172
+    },
+    "HTTP_FLOOD": {
+      "precision": 0.9999133054465853,
+      "recall": 0.9984850124445407,
+      "f1": 0.9991986485315776,
+      "support": 46205
+    },
+    "PORT_SCAN": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 351
+    },
+    "SLOW_HTTP": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 288
+    }
+  },
+  "category_confusion_labels": [
+    "BENIGN",
+    "HTTP_FLOOD",
+    "PORT_SCAN",
+    "SLOW_HTTP"
+  ],
+  "category_confusion_matrix": [
+    [
+      2168,
+      4,
+      0,
+      0
+    ],
+    [
+      70,
+      46135,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      351,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      288
+    ]
+  ],
+  "false_positive_rate_95pct_wilson": [
+    0.0007163845469341178,
+    0.004725923385775691
+  ],
+  "sessions": {
+    "test-benign-3000-1795385968190636635": {
+      "flows": 353,
+      "binary_confusion_matrix": [
+        [
+          353,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": null,
+      "macro_detection_rate": null,
+      "category_macro_f1": 1.0,
+      "categories": {
+        "BENIGN": {
+          "flows": 353,
+          "detection_rate": 0.0,
+          "correct_type_rate": 1.0
+        }
+      },
+      "class_metrics": {
+        "BENIGN": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 353
+        }
+      },
+      "category_confusion_labels": [
+        "BENIGN"
+      ],
+      "category_confusion_matrix": [
+        [
+          353
+        ]
+      ],
+      "false_positive_rate_95pct_wilson": [
+        0.0,
+        0.010765560965986028
+      ]
+    },
+    "test-benign-3017-1795386000381605742": {
+      "flows": 356,
+      "binary_confusion_matrix": [
+        [
+          356,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": null,
+      "macro_detection_rate": null,
+      "category_macro_f1": 1.0,
+      "categories": {
+        "BENIGN": {
+          "flows": 356,
+          "detection_rate": 0.0,
+          "correct_type_rate": 1.0
+        }
+      },
+      "class_metrics": {
+        "BENIGN": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 356
+        }
+      },
+      "category_confusion_labels": [
+        "BENIGN"
+      ],
+      "category_confusion_matrix": [
+        [
+          356
+        ]
+      ],
+      "false_positive_rate_95pct_wilson": [
+        0.0,
+        0.01067580846683652
+      ]
+    },
+    "test-benign-3034-1795386032611316010": {
+      "flows": 368,
+      "binary_confusion_matrix": [
+        [
+          368,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": null,
+      "macro_detection_rate": null,
+      "category_macro_f1": 1.0,
+      "categories": {
+        "BENIGN": {
+          "flows": 368,
+          "detection_rate": 0.0,
+          "correct_type_rate": 1.0
+        }
+      },
+      "class_metrics": {
+        "BENIGN": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 368
+        }
+      },
+      "category_confusion_labels": [
+        "BENIGN"
+      ],
+      "category_confusion_matrix": [
+        [
+          368
+        ]
+      ],
+      "false_positive_rate_95pct_wilson": [
+        -8.673617379884035e-19,
+        0.010331280846467956
+      ]
+    },
+    "test-benign-3051-1795386065255418346": {
+      "flows": 367,
+      "binary_confusion_matrix": [
+        [
+          367,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": null,
+      "macro_detection_rate": null,
+      "category_macro_f1": 1.0,
+      "categories": {
+        "BENIGN": {
+          "flows": 367,
+          "detection_rate": 0.0,
+          "correct_type_rate": 1.0
+        }
+      },
+      "class_metrics": {
+        "BENIGN": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 367
+        }
+      },
+      "category_confusion_labels": [
+        "BENIGN"
+      ],
+      "category_confusion_matrix": [
+        [
+          367
+        ]
+      ],
+      "false_positive_rate_95pct_wilson": [
+        0.0,
+        0.010359139859174374
+      ]
+    },
+    "test-flood-3136-1795386194172937048": {
+      "flows": 10850,
+      "binary_confusion_matrix": [
+        [
+          0,
+          0
+        ],
+        [
+          19,
+          10831
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 0.9982488479262673,
+      "f1": 0.9991236566579033,
+      "false_positive_rate": null,
+      "false_negative_rate": 0.001751152073732719,
+      "macro_detection_rate": 0.9982488479262673,
+      "category_macro_f1": 0.49956182832895163,
+      "categories": {
+        "HTTP_FLOOD": {
+          "flows": 10850,
+          "detection_rate": 0.9982488479262673,
+          "correct_type_rate": 0.9982488479262673
+        }
+      },
+      "class_metrics": {
+        "BENIGN": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "HTTP_FLOOD": {
+          "precision": 1.0,
+          "recall": 0.9982488479262673,
+          "f1": 0.9991236566579033,
+          "support": 10850
+        }
+      },
+      "category_confusion_labels": [
+        "BENIGN",
+        "HTTP_FLOOD"
+      ],
+      "category_confusion_matrix": [
+        [
+          0,
+          0
+        ],
+        [
+          19,
+          10831
+        ]
+      ]
+    },
+    "test-flood-3153-1795386225857323845": {
+      "flows": 12867,
+      "binary_confusion_matrix": [
+        [
+          0,
+          0
+        ],
+        [
+          15,
+          12852
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 0.9988342270925624,
+      "f1": 0.9994167735915083,
+      "false_positive_rate": null,
+      "false_negative_rate": 0.0011657729074376311,
+      "macro_detection_rate": 0.9988342270925624,
+      "category_macro_f1": 0.49970838679575413,
+      "categories": {
+        "HTTP_FLOOD": {
+          "flows": 12867,
+          "detection_rate": 0.9988342270925624,
+          "correct_type_rate": 0.9988342270925624
+        }
+      },
+      "class_metrics": {
+        "BENIGN": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "HTTP_FLOOD": {
+          "precision": 1.0,
+          "recall": 0.9988342270925624,
+          "f1": 0.9994167735915083,
+          "support": 12867
+        }
+      },
+      "category_confusion_labels": [
+        "BENIGN",
+        "HTTP_FLOOD"
+      ],
+      "category_confusion_matrix": [
+        [
+          0,
+          0
+        ],
+        [
+          15,
+          12852
+        ]
+      ]
+    },
+    "test-mixed-3068-1795386097539253620": {
+      "flows": 10990,
+      "binary_confusion_matrix": [
+        [
+          361,
+          0
+        ],
+        [
+          17,
+          10612
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 0.9984006021262584,
+      "f1": 0.999199661032908,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.0015993978737416502,
+      "macro_detection_rate": 0.9984006021262584,
+      "category_macro_f1": 0.9880978007464947,
+      "categories": {
+        "BENIGN": {
+          "flows": 361,
+          "detection_rate": 0.0,
+          "correct_type_rate": 1.0
+        },
+        "HTTP_FLOOD": {
+          "flows": 10629,
+          "detection_rate": 0.9984006021262584,
+          "correct_type_rate": 0.9984006021262584
+        }
+      },
+      "class_metrics": {
+        "BENIGN": {
+          "precision": 0.955026455026455,
+          "recall": 1.0,
+          "f1": 0.9769959404600812,
+          "support": 361
+        },
+        "HTTP_FLOOD": {
+          "precision": 1.0,
+          "recall": 0.9984006021262584,
+          "f1": 0.999199661032908,
+          "support": 10629
+        }
+      },
+      "category_confusion_labels": [
+        "BENIGN",
+        "HTTP_FLOOD"
+      ],
+      "category_confusion_matrix": [
+        [
+          361,
+          0
+        ],
+        [
+          17,
+          10612
+        ]
+      ],
+      "false_positive_rate_95pct_wilson": [
+        0.0,
+        0.010529501021813301
+      ]
+    },
+    "test-mixed-3085-1795386129889266456": {
+      "flows": 12226,
+      "binary_confusion_matrix": [
+        [
+          363,
+          4
+        ],
+        [
+          19,
+          11840
+        ]
+      ],
+      "precision": 0.999662276258021,
+      "recall": 0.9983978413019647,
+      "f1": 0.9990296586929924,
+      "false_positive_rate": 0.010899182561307902,
+      "false_negative_rate": 0.0016021586980352475,
+      "macro_detection_rate": 0.9983978413019647,
+      "category_macro_f1": 0.984161024273065,
+      "categories": {
+        "BENIGN": {
+          "flows": 367,
+          "detection_rate": 0.010899182561307902,
+          "correct_type_rate": 0.989100817438692
+        },
+        "HTTP_FLOOD": {
+          "flows": 11859,
+          "detection_rate": 0.9983978413019647,
+          "correct_type_rate": 0.9983978413019647
+        }
+      },
+      "class_metrics": {
+        "BENIGN": {
+          "precision": 0.9502617801047121,
+          "recall": 0.989100817438692,
+          "f1": 0.9692923898531375,
+          "support": 367
+        },
+        "HTTP_FLOOD": {
+          "precision": 0.999662276258021,
+          "recall": 0.9983978413019647,
+          "f1": 0.9990296586929924,
+          "support": 11859
+        }
+      },
+      "category_confusion_labels": [
+        "BENIGN",
+        "HTTP_FLOOD"
+      ],
+      "category_confusion_matrix": [
+        [
+          363,
+          4
+        ],
+        [
+          19,
+          11840
+        ]
+      ],
+      "false_positive_rate_95pct_wilson": [
+        0.004246347476474769,
+        0.02768534519230889
+      ]
+    },
+    "test-scan-3102-1795386162727219711": {
+      "flows": 190,
+      "binary_confusion_matrix": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          190
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": null,
+      "false_negative_rate": 0.0,
+      "macro_detection_rate": 1.0,
+      "category_macro_f1": 1.0,
+      "categories": {
+        "PORT_SCAN": {
+          "flows": 190,
+          "detection_rate": 1.0,
+          "correct_type_rate": 1.0
+        }
+      },
+      "class_metrics": {
+        "PORT_SCAN": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 190
+        }
+      },
+      "category_confusion_labels": [
+        "PORT_SCAN"
+      ],
+      "category_confusion_matrix": [
+        [
+          190
+        ]
+      ]
+    },
+    "test-scan-3119-1795386178364457225": {
+      "flows": 161,
+      "binary_confusion_matrix": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          161
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": null,
+      "false_negative_rate": 0.0,
+      "macro_detection_rate": 1.0,
+      "category_macro_f1": 1.0,
+      "categories": {
+        "PORT_SCAN": {
+          "flows": 161,
+          "detection_rate": 1.0,
+          "correct_type_rate": 1.0
+        }
+      },
+      "class_metrics": {
+        "PORT_SCAN": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 161
+        }
+      },
+      "category_confusion_labels": [
+        "PORT_SCAN"
+      ],
+      "category_confusion_matrix": [
+        [
+          161
+        ]
+      ]
+    },
+    "test-slow-3170-1795386257557375326": {
+      "flows": 140,
+      "binary_confusion_matrix": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          140
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": null,
+      "false_negative_rate": 0.0,
+      "macro_detection_rate": 1.0,
+      "category_macro_f1": 1.0,
+      "categories": {
+        "SLOW_HTTP": {
+          "flows": 140,
+          "detection_rate": 1.0,
+          "correct_type_rate": 1.0
+        }
+      },
+      "class_metrics": {
+        "SLOW_HTTP": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 140
+        }
+      },
+      "category_confusion_labels": [
+        "SLOW_HTTP"
+      ],
+      "category_confusion_matrix": [
+        [
+          140
+        ]
+      ]
+    },
+    "test-slow-3187-1795386289137423940": {
+      "flows": 148,
+      "binary_confusion_matrix": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          148
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": null,
+      "false_negative_rate": 0.0,
+      "macro_detection_rate": 1.0,
+      "category_macro_f1": 1.0,
+      "categories": {
+        "SLOW_HTTP": {
+          "flows": 148,
+          "detection_rate": 1.0,
+          "correct_type_rate": 1.0
+        }
+      },
+      "class_metrics": {
+        "SLOW_HTTP": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 148
+        }
+      },
+      "category_confusion_labels": [
+        "SLOW_HTTP"
+      ],
+      "category_confusion_matrix": [
+        [
+          148
+        ]
+      ]
+    }
+  },
+  "all_independent_session_rows_secondary": {
+    "flows": 70061,
+    "binary_confusion_matrix": [
+      [
+        2728,
+        5
+      ],
+      [
+        88,
+        67240
+      ]
+    ],
+    "precision": 0.9999256450293702,
+    "recall": 0.9986929657794676,
+    "f1": 0.9993089252673271,
+    "false_positive_rate": 0.0018294914013904135,
+    "false_negative_rate": 0.0013070342205323193,
+    "macro_detection_rate": 0.9995354607121176,
+    "category_macro_f1": 0.9956258347054473,
+    "categories": {
+      "BENIGN": {
+        "flows": 2733,
+        "detection_rate": 0.0018294914013904135,
+        "correct_type_rate": 0.9981705085986096
+      },
+      "HTTP_FLOOD": {
+        "flows": 63145,
+        "detection_rate": 0.9986063821363529,
+        "correct_type_rate": 0.9986063821363529
+      },
+      "PORT_SCAN": {
+        "flows": 3895,
+        "detection_rate": 1.0,
+        "correct_type_rate": 1.0
+      },
+      "SLOW_HTTP": {
+        "flows": 288,
+        "detection_rate": 1.0,
+        "correct_type_rate": 1.0
+      }
+    },
+    "class_metrics": {
+      "BENIGN": {
+        "precision": 0.96875,
+        "recall": 0.9981705085986096,
+        "f1": 0.9832402234636871,
+        "support": 2733
+      },
+      "HTTP_FLOOD": {
+        "precision": 0.9999207129491612,
+        "recall": 0.9986063821363529,
+        "f1": 0.9992631153581022,
+        "support": 63145
+      },
+      "PORT_SCAN": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 3895
+      },
+      "SLOW_HTTP": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 288
+      }
+    },
+    "category_confusion_labels": [
+      "BENIGN",
+      "HTTP_FLOOD",
+      "PORT_SCAN",
+      "SLOW_HTTP"
+    ],
+    "category_confusion_matrix": [
+      [
+        2728,
+        5,
+        0,
+        0
+      ],
+      [
+        88,
+        63057,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        3895,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        288
+      ]
+    ],
+    "false_positive_rate_95pct_wilson": [
+      0.0007816831357901671,
+      0.004275825490211425
+    ],
+    "sessions": {
+      "test-benign-3000-1795385968190636635": {
+        "flows": 440,
+        "binary_confusion_matrix": [
+          [
+            440,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": null,
+        "macro_detection_rate": null,
+        "category_macro_f1": 1.0,
+        "categories": {
+          "BENIGN": {
+            "flows": 440,
+            "detection_rate": 0.0,
+            "correct_type_rate": 1.0
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 440
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN"
+        ],
+        "category_confusion_matrix": [
+          [
+            440
+          ]
+        ],
+        "false_positive_rate_95pct_wilson": [
+          0.0,
+          0.008655340103316136
+        ]
+      },
+      "test-benign-3017-1795386000381605742": {
+        "flows": 437,
+        "binary_confusion_matrix": [
+          [
+            437,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": null,
+        "macro_detection_rate": null,
+        "category_macro_f1": 1.0,
+        "categories": {
+          "BENIGN": {
+            "flows": 437,
+            "detection_rate": 0.0,
+            "correct_type_rate": 1.0
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 437
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN"
+        ],
+        "category_confusion_matrix": [
+          [
+            437
+          ]
+        ],
+        "false_positive_rate_95pct_wilson": [
+          -8.673617379884035e-19,
+          0.008714241124249615
+        ]
+      },
+      "test-benign-3034-1795386032611316010": {
+        "flows": 456,
+        "binary_confusion_matrix": [
+          [
+            456,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": null,
+        "macro_detection_rate": null,
+        "category_macro_f1": 1.0,
+        "categories": {
+          "BENIGN": {
+            "flows": 456,
+            "detection_rate": 0.0,
+            "correct_type_rate": 1.0
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 456
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN"
+        ],
+        "category_confusion_matrix": [
+          [
+            456
+          ]
+        ],
+        "false_positive_rate_95pct_wilson": [
+          0.0,
+          0.008354181091923828
+        ]
+      },
+      "test-benign-3051-1795386065255418346": {
+        "flows": 456,
+        "binary_confusion_matrix": [
+          [
+            456,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": null,
+        "macro_detection_rate": null,
+        "category_macro_f1": 1.0,
+        "categories": {
+          "BENIGN": {
+            "flows": 456,
+            "detection_rate": 0.0,
+            "correct_type_rate": 1.0
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 456
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN"
+        ],
+        "category_confusion_matrix": [
+          [
+            456
+          ]
+        ],
+        "false_positive_rate_95pct_wilson": [
+          0.0,
+          0.008354181091923828
+        ]
+      },
+      "test-flood-3136-1795386194172937048": {
+        "flows": 15000,
+        "binary_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            22,
+            14978
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 0.9985333333333334,
+        "f1": 0.9992661284942291,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.0014666666666666667,
+        "macro_detection_rate": 0.9985333333333334,
+        "category_macro_f1": 0.49963306424711457,
+        "categories": {
+          "HTTP_FLOOD": {
+            "flows": 15000,
+            "detection_rate": 0.9985333333333334,
+            "correct_type_rate": 0.9985333333333334
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "HTTP_FLOOD": {
+            "precision": 1.0,
+            "recall": 0.9985333333333334,
+            "f1": 0.9992661284942291,
+            "support": 15000
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN",
+          "HTTP_FLOOD"
+        ],
+        "category_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            22,
+            14978
+          ]
+        ]
+      },
+      "test-flood-3153-1795386225857323845": {
+        "flows": 17772,
+        "binary_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            22,
+            17750
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 0.9987620976817466,
+        "f1": 0.9993806655030685,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.0012379023182534324,
+        "macro_detection_rate": 0.9987620976817466,
+        "category_macro_f1": 0.49969033275153424,
+        "categories": {
+          "HTTP_FLOOD": {
+            "flows": 17772,
+            "detection_rate": 0.9987620976817466,
+            "correct_type_rate": 0.9987620976817466
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "HTTP_FLOOD": {
+            "precision": 1.0,
+            "recall": 0.9987620976817466,
+            "f1": 0.9993806655030685,
+            "support": 17772
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN",
+          "HTTP_FLOOD"
+        ],
+        "category_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            22,
+            17750
+          ]
+        ]
+      },
+      "test-mixed-3068-1795386097539253620": {
+        "flows": 14864,
+        "binary_confusion_matrix": [
+          [
+            460,
+            0
+          ],
+          [
+            22,
+            14382
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 0.9984726464870869,
+        "f1": 0.9992357395956367,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.0015273535129130798,
+        "macro_detection_rate": 0.9984726464870869,
+        "category_macro_f1": 0.987940587419899,
+        "categories": {
+          "BENIGN": {
+            "flows": 460,
+            "detection_rate": 0.0,
+            "correct_type_rate": 1.0
+          },
+          "HTTP_FLOOD": {
+            "flows": 14404,
+            "detection_rate": 0.9984726464870869,
+            "correct_type_rate": 0.9984726464870869
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 0.9543568464730291,
+            "recall": 1.0,
+            "f1": 0.9766454352441614,
+            "support": 460
+          },
+          "HTTP_FLOOD": {
+            "precision": 1.0,
+            "recall": 0.9984726464870869,
+            "f1": 0.9992357395956367,
+            "support": 14404
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN",
+          "HTTP_FLOOD"
+        ],
+        "category_confusion_matrix": [
+          [
+            460,
+            0
+          ],
+          [
+            22,
+            14382
+          ]
+        ],
+        "false_positive_rate_95pct_wilson": [
+          -8.673617379884035e-19,
+          0.008282137695282184
+        ]
+      },
+      "test-mixed-3085-1795386129889266456": {
+        "flows": 16453,
+        "binary_confusion_matrix": [
+          [
+            479,
+            5
+          ],
+          [
+            22,
+            15947
+          ]
+        ],
+        "precision": 0.9996865596790371,
+        "recall": 0.9986223307658588,
+        "f1": 0.9991541618370352,
+        "false_positive_rate": 0.010330578512396695,
+        "false_negative_rate": 0.0013776692341411485,
+        "macro_detection_rate": 0.9986223307658588,
+        "category_macro_f1": 0.9858714971621725,
+        "categories": {
+          "BENIGN": {
+            "flows": 484,
+            "detection_rate": 0.010330578512396695,
+            "correct_type_rate": 0.9896694214876033
+          },
+          "HTTP_FLOOD": {
+            "flows": 15969,
+            "detection_rate": 0.9986223307658588,
+            "correct_type_rate": 0.9986223307658588
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 0.9560878243512974,
+            "recall": 0.9896694214876033,
+            "f1": 0.9725888324873097,
+            "support": 484
+          },
+          "HTTP_FLOOD": {
+            "precision": 0.9996865596790371,
+            "recall": 0.9986223307658588,
+            "f1": 0.9991541618370352,
+            "support": 15969
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN",
+          "HTTP_FLOOD"
+        ],
+        "category_confusion_matrix": [
+          [
+            479,
+            5
+          ],
+          [
+            22,
+            15947
+          ]
+        ],
+        "false_positive_rate_95pct_wilson": [
+          0.004420387159017235,
+          0.023952756910697197
+        ]
+      },
+      "test-scan-3102-1795386162727219711": {
+        "flows": 1958,
+        "binary_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1958
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.0,
+        "macro_detection_rate": 1.0,
+        "category_macro_f1": 1.0,
+        "categories": {
+          "PORT_SCAN": {
+            "flows": 1958,
+            "detection_rate": 1.0,
+            "correct_type_rate": 1.0
+          }
+        },
+        "class_metrics": {
+          "PORT_SCAN": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1958
+          }
+        },
+        "category_confusion_labels": [
+          "PORT_SCAN"
+        ],
+        "category_confusion_matrix": [
+          [
+            1958
+          ]
+        ]
+      },
+      "test-scan-3119-1795386178364457225": {
+        "flows": 1937,
+        "binary_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1937
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.0,
+        "macro_detection_rate": 1.0,
+        "category_macro_f1": 1.0,
+        "categories": {
+          "PORT_SCAN": {
+            "flows": 1937,
+            "detection_rate": 1.0,
+            "correct_type_rate": 1.0
+          }
+        },
+        "class_metrics": {
+          "PORT_SCAN": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1937
+          }
+        },
+        "category_confusion_labels": [
+          "PORT_SCAN"
+        ],
+        "category_confusion_matrix": [
+          [
+            1937
+          ]
+        ]
+      },
+      "test-slow-3170-1795386257557375326": {
+        "flows": 140,
+        "binary_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            140
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.0,
+        "macro_detection_rate": 1.0,
+        "category_macro_f1": 1.0,
+        "categories": {
+          "SLOW_HTTP": {
+            "flows": 140,
+            "detection_rate": 1.0,
+            "correct_type_rate": 1.0
+          }
+        },
+        "class_metrics": {
+          "SLOW_HTTP": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 140
+          }
+        },
+        "category_confusion_labels": [
+          "SLOW_HTTP"
+        ],
+        "category_confusion_matrix": [
+          [
+            140
+          ]
+        ]
+      },
+      "test-slow-3187-1795386289137423940": {
+        "flows": 148,
+        "binary_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            148
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.0,
+        "macro_detection_rate": 1.0,
+        "category_macro_f1": 1.0,
+        "categories": {
+          "SLOW_HTTP": {
+            "flows": 148,
+            "detection_rate": 1.0,
+            "correct_type_rate": 1.0
+          }
+        },
+        "class_metrics": {
+          "SLOW_HTTP": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 148
+          }
+        },
+        "category_confusion_labels": [
+          "SLOW_HTTP"
+        ],
+        "category_confusion_matrix": [
+          [
+            148
+          ]
+        ]
+      }
+    }
+  },
+  "latency_single_flow": {
+    "mean_ms": 7.3097875,
+    "p50_ms": 7.0463000000000005,
+    "p95_ms": 9.35159,
+    "p99_ms": 14.626422999999999,
+    "max_ms": 17.9176
+  },
+  "overlap": {
+    "reference_rows": 142240,
+    "target_rows": 70061,
+    "overlap_rows": 21045,
+    "novel_rows": 49016,
+    "rounding_decimals": 3,
+    "policy": "primary metrics exclude signed-log1p feature fingerprints rounded to 3 decimals matching earlier roles",
+    "limitation": "quantized near-duplicate screening is not an exhaustive nearest-neighbor search"
+  },
+  "acceptance": {
+    "fpr_point_estimate_at_most_3pct": true,
+    "macro_detection_at_least_70pct": true,
+    "p95_single_flow_at_most_15ms": true,
+    "scope": "independent synthetic Docker sessions; sample uncertainty and external validation remain",
+    "passed": true
+  },
+  "reload_predictions_identical": true
+}

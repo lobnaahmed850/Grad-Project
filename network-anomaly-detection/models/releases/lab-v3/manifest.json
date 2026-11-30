@@ -1,0 +1,2803 @@
+{
+  "bundle_format": 1,
+  "model_version": "lab-v3",
+  "feature_version": "stream-v2-causal-start-rate",
+  "created_unix": 1796056980.9980478,
+  "environment": {
+    "python": "3.11.18",
+    "sklearn": "1.9.1",
+    "numpy": "2.4.6",
+    "joblib": "1.5.3",
+    "pandas": "3.0.6"
+  },
+  "features": [
+    {
+      "name": "total fwd packets",
+      "unit": "packets"
+    },
+    {
+      "name": "total backward packets",
+      "unit": "packets"
+    },
+    {
+      "name": "total length of fwd packets",
+      "unit": "bytes"
+    },
+    {
+      "name": "total length of bwd packets",
+      "unit": "bytes"
+    },
+    {
+      "name": "fwd packet length max",
+      "unit": "bytes"
+    },
+    {
+      "name": "fwd packet length min",
+      "unit": "bytes"
+    },
+    {
+      "name": "fwd packet length mean",
+      "unit": "bytes"
+    },
+    {
+      "name": "fwd packet length std",
+      "unit": "bytes"
+    },
+    {
+      "name": "bwd packet length mean",
+      "unit": "bytes"
+    },
+    {
+      "name": "bwd packet length std",
+      "unit": "bytes"
+    },
+    {
+      "name": "min packet length",
+      "unit": "bytes"
+    },
+    {
+      "name": "max packet length",
+      "unit": "bytes"
+    },
+    {
+      "name": "packet length mean",
+      "unit": "bytes"
+    },
+    {
+      "name": "packet length std",
+      "unit": "bytes"
+    },
+    {
+      "name": "packet length variance",
+      "unit": "bytes"
+    },
+    {
+      "name": "average packet size",
+      "unit": "bytes"
+    },
+    {
+      "name": "down/up ratio",
+      "unit": "whole number"
+    },
+    {
+      "name": "act_data_pkt_fwd",
+      "unit": "packets"
+    },
+    {
+      "name": "fin flag count",
+      "unit": "0 or 1"
+    },
+    {
+      "name": "syn flag count",
+      "unit": "0 or 1"
+    },
+    {
+      "name": "psh flag count",
+      "unit": "0 or 1"
+    },
+    {
+      "name": "ack flag count",
+      "unit": "0 or 1"
+    },
+    {
+      "name": "urg flag count",
+      "unit": "0 or 1"
+    },
+    {
+      "name": "source flow rate",
+      "unit": "starts/second"
+    }
+  ],
+  "implementation_sha256": {
+    "flow_extractor.py": "76ca19d77d1cde4b9d1041c3942882d804ca97f73dbfc7784ed2ab335a5bf43e",
+    "streaming.py": "8818b3216c4f3809e6c205cbe3fadc1ebc03e1f8e61c7923c540cfe09bd559eb",
+    "release.py": "c43c9bd124d7c4f2afe2c9adde44e5cc4acd8e6b67fddf09ed666d68b4a62357"
+  },
+  "classes": [
+    "BENIGN",
+    "HTTP_FLOOD",
+    "PORT_SCAN",
+    "SLOW_HTTP"
+  ],
+  "flow_config": {
+    "idle_seconds": 1.0,
+    "active_seconds": 8.0,
+    "rate_window_seconds": 1.0,
+    "max_flows": 10000,
+    "max_sources": 4096,
+    "max_rate_events": 100000
+  },
+  "min_confidence": 0.5,
+  "unknown_score_threshold": null,
+  "detector_features": [],
+  "detector_threshold": null,
+  "model_sha256": "72b8156d284088d0a5c00eaeeb92c8e2573d019a8a352910edfafe85226fcdde",
+  "provenance": {
+    "manifest_sha256": "64835447396d61ccaf2f53b205a30b77afd3d147c6d41d9ed74daa8367fd1565",
+    "manifest": {
+      "schema": "netguard-sessions-v1",
+      "scope": "synthetic isolated Docker lab",
+      "sessions": [
+        {
+          "session_id": "train-benign-1000-1795385262495060048",
+          "role": "train",
+          "scenario": "benign",
+          "label": "BENIGN",
+          "pcap": "artifacts/sessions/train-benign-1000-1795385262495060048.pcap",
+          "sha256": "88ac4b02b29a825bac3d7e4db202fb0ac587464d5500bc84d8798361ed30be5f",
+          "bytes": 61251756,
+          "actor_ips": [
+            "10.77.0.20"
+          ],
+          "server_ip": "10.77.0.10",
+          "metadata": {
+            "scenario": "benign",
+            "seed": 1000,
+            "target": "10.77.0.10",
+            "started_unix": 1795385263.2413476,
+            "ended_unix": 1795385293.252787,
+            "operations": 284,
+            "errors": 0,
+            "tools": {
+              "python": "3.12.13 (main, Apr 10 2026, 14:16:31) [GCC 13.2.1 20240309]"
+            }
+          },
+          "capture_statistics": "dropped privs to root\ntcpdump: listening on lab0, link-type EN10MB (Ethernet), snapshot length 262144 bytes\n61475 packets captured\n61766 packets received by filter\n0 packets dropped by kernel",
+          "capture_dropped_packets": 0,
+          "requested_capture_buffer_kib": 16384
+        },
+        {
+          "session_id": "train-benign-1017-1795385294367704804",
+          "role": "train",
+          "scenario": "benign",
+          "label": "BENIGN",
+          "pcap": "artifacts/sessions/train-benign-1017-1795385294367704804.pcap",
+          "sha256": "38530aac0e56a3620d6513cce6cb243f2f57ce88a070e5d827a8d16f3d3b9d2a",
+          "bytes": 58832258,
+          "actor_ips": [
+            "10.77.0.21"
+          ],
+          "server_ip": "10.77.0.10",
+          "metadata": {
+            "scenario": "benign",
+            "seed": 1017,
+            "target": "10.77.0.10",
+            "started_unix": 1795385295.174207,
+            "ended_unix": 1795385325.2294252,
+            "operations": 284,
+            "errors": 0,
+            "tools": {
+              "python": "3.12.13 (main, Apr 10 2026, 14:16:31) [GCC 13.2.1 20240309]"
+            }
+          },
+          "capture_statistics": "dropped privs to root\ntcpdump: listening on lab0, link-type EN10MB (Ethernet), snapshot length 262144 bytes\n58887 packets captured\n59096 packets received by filter\n0 packets dropped by kernel",
+          "capture_dropped_packets": 0,
+          "requested_capture_buffer_kib": 16384
+        },
+        {
+          "session_id": "train-benign-1034-1795385326724200118",
+          "role": "train",
+          "scenario": "benign",
+          "label": "BENIGN",
+          "pcap": "artifacts/sessions/train-benign-1034-1795385326724200118.pcap",
+          "sha256": "4b957a6f5a422e50fc1d180f842c0844297d81b9bf79e5b131d97282b3ccaa5c",
+          "bytes": 53428986,
+          "actor_ips": [
+            "10.77.0.20"
+          ],
+          "server_ip": "10.77.0.10",
+          "metadata": {
+            "scenario": "benign",
+            "seed": 1034,
+            "target": "10.77.0.10",
+            "started_unix": 1795385327.4909382,
+            "ended_unix": 1795385357.7101402,
+            "operations": 285,
+            "errors": 0,
+            "tools": {
+              "python": "3.12.13 (main, Apr 10 2026, 14:16:31) [GCC 13.2.1 20240309]"
+            }
+          },
+          "capture_statistics": "dropped privs to root\ntcpdump: listening on lab0, link-type EN10MB (Ethernet), snapshot length 262144 bytes\n53656 packets captured\n53798 packets received by filter\n0 packets dropped by kernel",
+          "capture_dropped_packets": 0,
+          "requested_capture_buffer_kib": 16384
+        },
+        {
+          "session_id": "train-benign-1051-1795385359098458188",
+          "role": "train",
+          "scenario": "benign",
+          "label": "BENIGN",
+          "pcap": "artifacts/sessions/train-benign-1051-1795385359098458188.pcap",
+          "sha256": "2e03f436db06ce209715b2897660639a3ca3ab62da32d3777c5d3bc45b473702",
+          "bytes": 62193546,
+          "actor_ips": [
+            "10.77.0.21"
+          ],
+          "server_ip": "10.77.0.10",
+          "metadata": {
+            "scenario": "benign",
+            "seed": 1051,
+            "target": "10.77.0.10",
+            "started_unix": 1795385359.9388494,
+            "ended_unix": 1795385390.0415723,
+            "operations": 285,
+            "errors": 0,
+            "tools": {
+              "python": "3.12.13 (main, Apr 10 2026, 14:16:31) [GCC 13.2.1 20240309]"
+            }
+          },
+          "capture_statistics": "dropped privs to root\ntcpdump: listening on lab0, link-type EN10MB (Ethernet), snapshot length 262144 bytes\n62799 packets captured\n62936 packets received by filter\n0 packets dropped by kernel",
+          "capture_dropped_packets": 0,
+          "requested_capture_buffer_kib": 16384
+        },
+        {
+          "session_id": "train-mixed-1068-1795385391431355458",
+          "role": "train",
+          "scenario": "mixed",
+          "label": "MIXED",
+          "pcap": "artifacts/sessions/train-mixed-1068-1795385391431355458.pcap",
+          "sha256": "bd12f8d0d6b249577663d9e781eccda2c719538a716bd3ee077412c3a0c36ee3",
+          "bytes": 71852244,
+          "actor_ips": [
+            "10.77.0.20",
+            "10.77.0.21"
+          ],
+          "server_ip": "10.77.0.10",
+          "metadata": {
+            "scenario": "mixed",
+            "seed": 1068,
+            "actors": [
+              {
+                "scenario": "benign",
+                "seed": 1068,
+                "target": "10.77.0.10",
+                "started_unix": 1795385392.3090553,
+                "ended_unix": 1795385422.3372917,
+                "operations": 269,
+                "errors": 0,
+                "tools": {
+                  "python": "3.12.13 (main, Apr 10 2026, 14:16:31) [GCC 13.2.1 20240309]"
+                }
+              },
+              {
+                "scenario": "flood",
+                "seed": 1068,
+                "target": "10.77.0.10",
+                "started_unix": 1795385392.3046482,
+                "ended_unix": 1795385422.3186753,
+                "operations": 12336,
+                "errors": 0,
+                "tools": {
+                  "python": "3.12.13 (main, Apr 10 2026, 14:16:31) [GCC 13.2.1 20240309]"
+                }
+              }
+            ],
+            "started_unix": 1795385392.3046482,
+            "ended_unix": 1795385422.3372917,
+            "operations": 12605,
+            "errors": 0
+          },
+          "capture_statistics": "dropped privs to root\ntcpdump: listening on lab0, link-type EN10MB (Ethernet), snapshot length 262144 bytes\n204296 packets captured\n204909 packets received by filter\n0 packets dropped by kernel",
+          "capture_dropped_packets": 0,
+          "requested_capture_buffer_kib": 16384,
+          "actor_labels": {
+            "10.77.0.20": "BENIGN",
+            "10.77.0.21": "HTTP_FLOOD"
+          }
+        },
+        {
+          "session_id": "train-mixed-1085-1795385424309445212",
+          "role": "train",
+          "scenario": "mixed",
+          "label": "MIXED",
+          "pcap": "artifacts/sessions/train-mixed-1085-1795385424309445212.pcap",
+          "sha256": "111cc115114beebb33661efd0ac06ac55a566a9ebeb18ab43ea33c47a9b06566",
+          "bytes": 63950018,
+          "actor_ips": [
+            "10.77.0.21",
+            "10.77.0.20"
+          ],
+          "server_ip": "10.77.0.10",
+          "metadata": {
+            "scenario": "mixed",
+            "seed": 1085,
+            "actors": [
+              {
+                "scenario": "benign",
+                "seed": 1085,
+                "target": "10.77.0.10",
+                "started_unix": 1795385425.2817135,
+                "ended_unix": 1795385455.3159595,
+                "operations": 278,
+                "errors": 0,
+                "tools": {
+                  "python": "3.12.13 (main, Apr 10 2026, 14:16:31) [GCC 13.2.1 20240309]"
+                }
+              },
+              {
+                "scenario": "flood",
+                "seed": 1085,
+                "target": "10.77.0.10",
+                "started_unix": 1795385425.3062475,
+                "ended_unix": 1795385455.3159595,
+                "operations": 10716,
+                "errors": 0,
+                "tools": {
+                  "python": "3.12.13 (main, Apr 10 2026, 14:16:31) [GCC 13.2.1 20240309]"
+                }
+              }
+            ],
+            "started_unix": 1795385425.2817135,
+            "ended_unix": 1795385455.3159595,
+            "operations": 10994,
+            "errors": 0
+          },
+          "capture_statistics": "dropped privs to root\ntcpdump: listening on lab0, link-type EN10MB (Ethernet), snapshot length 262144 bytes\n179068 packets captured\n179618 packets received by filter\n0 packets dropped by kernel",
+          "capture_dropped_packets": 0,
+          "requested_capture_buffer_kib": 16384,
+          "actor_labels": {
+            "10.77.0.21": "BENIGN",
+            "10.77.0.20": "HTTP_FLOOD"
+          }
+        },
+        {
+          "session_id": "train-scan-1102-1795385456719834421",
+          "role": "train",
+          "scenario": "scan",
+          "label": "PORT_SCAN",
+          "pcap": "artifacts/sessions/train-scan-1102-1795385456719834421.pcap",
+          "sha256": "34c9fb6a4d4750e8144a3c7ad2dacabddac42ffb8ad4fe123b674525eca29549",
+          "bytes": 310744,
+          "actor_ips": [
+            "10.77.0.20"
+          ],
+          "server_ip": "10.77.0.10",
+          "metadata": {
+            "scenario": "scan",
+            "seed": 1102,
+            "target": "10.77.0.10",
+            "started_unix": 1795385457.498343,
+            "ended_unix": 1795385471.6943908,
+            "operations": 2000,
+            "errors": 0,
+            "tools": {
+              "python": "3.12.13 (main, Apr 10 2026, 14:16:31) [GCC 13.2.1 20240309]"
+            }
+          },
+          "capture_statistics": "dropped privs to root\ntcpdump: listening on lab0, link-type EN10MB (Ethernet), snapshot length 262144 bytes\n3884 packets captured\n4000 packets received by filter\n0 packets dropped by kernel",
+          "capture_dropped_packets": 0,
+          "requested_capture_buffer_kib": 16384
+        },
+        {
+          "session_id": "train-scan-1119-1795385472312664396",
+          "role": "train",
+          "scenario": "scan",
+          "label": "PORT_SCAN",
+          "pcap": "artifacts/sessions/train-scan-1119-1795385472312664396.pcap",
+          "sha256": "9df7ff0f13d281551cadac706d87e63515a0fd26ab4a59689282cc3cfa525ff0",
+          "bytes": 308664,
+          "actor_ips": [
+            "10.77.0.21"
+          ],
+          "server_ip": "10.77.0.10",
+          "metadata": {
+            "scenario": "scan",
+            "seed": 1119,
+            "target": "10.77.0.10",
+            "started_unix": 1795385473.1002786,
+            "ended_unix": 1795385487.422286,
+            "operations": 2000,
+            "errors": 0,
+            "tools": {
+              "python": "3.12.13 (main, Apr 10 2026, 14:16:31) [GCC 13.2.1 20240309]"
+            }
+          },
+          "capture_statistics": "dropped privs to root\ntcpdump: listening on lab0, link-type EN10MB (Ethernet), snapshot length 262144 bytes\n3858 packets captured\n4000 packets received by filter\n0 packets dropped by kernel",
+          "capture_dropped_packets": 0,
+          "requested_capture_buffer_kib": 16384
+        },
+        {
+          "session_id": "train-flood-1136-1795385488087074690",
+          "role": "train",
+          "scenario": "flood",
+          "label": "HTTP_FLOOD",
+          "pcap": "artifacts/sessions/train-flood-1136-1795385488087074690.pcap",
+          "sha256": "8fabcd55d237836971513230ab3448373e25795d87f7e738e1d8f0fb29933464",
+          "bytes": 13408584,
+          "actor_ips": [
+            "10.77.0.20"
+          ],
+          "server_ip": "10.77.0.10",
+          "metadata": {
+            "scenario": "flood",
+            "seed": 1136,
+            "target": "10.77.0.10",
+            "started_unix": 1795385488.9440544,
+            "ended_unix": 1795385518.9585183,
+            "operations": 10092,
+            "errors": 0,
+            "tools": {
+              "python": "3.12.13 (main, Apr 10 2026, 14:16:31) [GCC 13.2.1 20240309]"
+            }
+          },
+          "capture_statistics": "dropped privs to root\ntcpdump: listening on lab0, link-type EN10MB (Ethernet), snapshot length 262144 bytes\n120857 packets captured\n121328 packets received by filter\n0 packets dropped by kernel",
+          "capture_dropped_packets": 0,
+          "requested_capture_buffer_kib": 16384
+        },
+        {
+          "session_id": "train-flood-1153-1795385519707739791",
+          "role": "train",
+          "scenario": "flood",
+          "label": "HTTP_FLOOD",
+          "pcap": "artifacts/sessions/train-flood-1153-1795385519707739791.pcap",
+          "sha256": "f18af20dcc726fb2e74929dbd8ffa8b9f996c24492d01e394f430e2f2f916279",
+          "bytes": 15977058,
+          "actor_ips": [
+            "10.77.0.21"
+          ],
+          "server_ip": "10.77.0.10",
+          "metadata": {
+            "scenario": "flood",
+            "seed": 1153,
+            "target": "10.77.0.10",
+            "started_unix": 1795385520.4627087,
+            "ended_unix": 1795385550.4704382,
+            "operations": 12096,
+            "errors": 0,
+            "tools": {
+              "python": "3.12.13 (main, Apr 10 2026, 14:16:31) [GCC 13.2.1 20240309]"
+            }
+          },
+          "capture_statistics": "dropped privs to root\ntcpdump: listening on lab0, link-type EN10MB (Ethernet), snapshot length 262144 bytes\n143999 packets captured\n145388 packets received by filter\n0 packets dropped by kernel",
+          "capture_dropped_packets": 0,
+          "requested_capture_buffer_kib": 16384
+        },
+        {
+          "session_id": "train-slow-1170-1795385551470770416",
+          "role": "train",
+          "scenario": "slow",
+          "label": "SLOW_HTTP",
+          "pcap": "artifacts/sessions/train-slow-1170-1795385551470770416.pcap",
+          "sha256": "4c89ba7dc2832dad8b22731e9b595f741255d1e7997270f39526c7f6634f5d5d",
+          "bytes": 417894,
+          "actor_ips": [
+            "10.77.0.20"
+          ],
+          "server_ip": "10.77.0.10",
+          "metadata": {
+            "scenario": "slow",
+            "seed": 1170,
+            "target": "10.77.0.10",
+            "started_unix": 1795385552.4553127,
+            "ended_unix": 1795385582.5213652,
+            "operations": 2220,
+            "errors": 0,
+            "tools": {
+              "python": "3.12.13 (main, Apr 10 2026, 14:16:31) [GCC 13.2.1 20240309]"
+            }
+          },
+          "capture_statistics": "dropped privs to root\ntcpdump: listening on lab0, link-type EN10MB (Ethernet), snapshot length 262144 bytes\n4590 packets captured\n4680 packets received by filter\n0 packets dropped by kernel",
+          "capture_dropped_packets": 0,
+          "requested_capture_buffer_kib": 16384
+        },
+        {
+          "session_id": "train-slow-1187-1795385583227355698",
+          "role": "train",
+          "scenario": "slow",
+          "label": "SLOW_HTTP",
+          "pcap": "artifacts/sessions/train-slow-1187-1795385583227355698.pcap",
+          "sha256": "fe8fa9ae283fc34811362d0de66be1baafecf0ff2bedcaedb7fdf4f522be7740",
+          "bytes": 445752,
+          "actor_ips": [
+            "10.77.0.21"
+          ],
+          "server_ip": "10.77.0.10",
+          "metadata": {
+            "scenario": "slow",
+            "seed": 1187,
+            "target": "10.77.0.10",
+            "started_unix": 1795385584.0967577,
+            "ended_unix": 1795385614.215591,
+            "operations": 2368,
+            "errors": 0,
+            "tools": {
+              "python": "3.12.13 (main, Apr 10 2026, 14:16:31) [GCC 13.2.1 20240309]"
+            }
+          },
+          "capture_statistics": "dropped privs to root\ntcpdump: listening on lab0, link-type EN10MB (Ethernet), snapshot length 262144 bytes\n4896 packets captured\n5023 packets received by filter\n0 packets dropped by kernel",
+          "capture_dropped_packets": 0,
+          "requested_capture_buffer_kib": 16384
+        },
+        {
+          "session_id": "calibration-benign-2000-1795385615031512013",
+          "role": "calibration",
+          "scenario": "benign",
+          "label": "BENIGN",
+          "pcap": "artifacts/sessions/calibration-benign-2000-1795385615031512013.pcap",
+          "sha256": "b9dc29bceb161de7e1b75c7257f25398941c7262de52338bdf232bbea5ea663e",
+          "bytes": 54385322,
+          "actor_ips": [
+            "10.77.0.21"
+          ],
+          "server_ip": "10.77.0.10",
+          "metadata": {
+            "scenario": "benign",
+            "seed": 2000,
+            "target": "10.77.0.10",
+            "started_unix": 1795385615.9307876,
+            "ended_unix": 1795385646.031735,
+            "operations": 297,
+            "errors": 0,
+            "tools": {
+              "python": "3.12.13 (main, Apr 10 2026, 14:16:31) [GCC 13.2.1 20240309]"
+            }
+          },
+          "capture_statistics": "dropped privs to root\ntcpdump: listening on lab0, link-type EN10MB (Ethernet), snapshot length 262144 bytes\n55740 packets captured\n55983 packets received by filter\n0 packets dropped by kernel",
+          "capture_dropped_packets": 0,
+          "requested_capture_buffer_kib": 16384
+        },
+        {
+          "session_id": "calibration-benign-2017-1795385647491654403",
+          "role": "calibration",
+          "scenario": "benign",
+          "label": "BENIGN",
+          "pcap": "artifacts/sessions/calibration-benign-2017-1795385647491654403.pcap",
+          "sha256": "da73a779ff6127d5e3f4ae19fd3f34c652ec9200490bb0b2d210ab684e421293",
+          "bytes": 56865168,
+          "actor_ips": [
+            "10.77.0.20"
+          ],
+          "server_ip": "10.77.0.10",
+          "metadata": {
+            "scenario": "benign",
+            "seed": 2017,
+            "target": "10.77.0.10",
+            "started_unix": 1795385648.3596778,
+            "ended_unix": 1795385678.464353,
+            "operations": 275,
+            "errors": 0,
+            "tools": {
+              "python": "3.12.13 (main, Apr 10 2026, 14:16:31) [GCC 13.2.1 20240309]"
+            }
+          },
+          "capture_statistics": "dropped privs to root\ntcpdump: listening on lab0, link-type EN10MB (Ethernet), snapshot length 262144 bytes\n57518 packets captured\n57544 packets received by filter\n0 packets dropped by kernel",
+          "capture_dropped_packets": 0,
+          "requested_capture_buffer_kib": 16384
+        },
+        {
+          "session_id": "calibration-benign-2034-1795385679664378779",
+          "role": "calibration",
+          "scenario": "benign",
+          "label": "BENIGN",
+          "pcap": "artifacts/sessions/calibration-benign-2034-1795385679664378779.pcap",
+          "sha256": "7132dfff8f7eb51465f3f846a05aee907d757a15bf19bdb17a5d695acd2f5cb8",
+          "bytes": 61871218,
+          "actor_ips": [
+            "10.77.0.21"
+          ],
+          "server_ip": "10.77.0.10",
+          "metadata": {
+            "scenario": "benign",
+            "seed": 2034,
+            "target": "10.77.0.10",
+            "started_unix": 1795385680.5492508,
+            "ended_unix": 1795385710.5667188,
+            "operations": 284,
+            "errors": 0,
+            "tools": {
+              "python": "3.12.13 (main, Apr 10 2026, 14:16:31) [GCC 13.2.1 20240309]"
+            }
+          },
+          "capture_statistics": "dropped privs to root\ntcpdump: listening on lab0, link-type EN10MB (Ethernet), snapshot length 262144 bytes\n62839 packets captured\n63053 packets received by filter\n0 packets dropped by kernel",
+          "capture_dropped_packets": 0,
+          "requested_capture_buffer_kib": 16384
+        },
+        {
+          "session_id": "calibration-benign-2051-1795385712087174885",
+          "role": "calibration",
+          "scenario": "benign",
+          "label": "BENIGN",
+          "pcap": "artifacts/sessions/calibration-benign-2051-1795385712087174885.pcap",
+          "sha256": "bf295439044710310316b45188bfe2715e1217ca2ebd5c57cf7ed1769827e20b",
+          "bytes": 54745474,
+          "actor_ips": [
+            "10.77.0.20"
+          ],
+          "server_ip": "10.77.0.10",
+          "metadata": {
+            "scenario": "benign",
+            "seed": 2051,
+            "target": "10.77.0.10",
+            "started_unix": 1795385713.0456276,
+            "ended_unix": 1795385743.1096761,
+            "operations": 290,
+            "errors": 0,
+            "tools": {
+              "python": "3.12.13 (main, Apr 10 2026, 14:16:31) [GCC 13.2.1 20240309]"
+            }
+          },
+          "capture_statistics": "dropped privs to root\ntcpdump: listening on lab0, link-type EN10MB (Ethernet), snapshot length 262144 bytes\n56189 packets captured\n56189 packets received by filter\n0 packets dropped by kernel",
+          "capture_dropped_packets": 0,
+          "requested_capture_buffer_kib": 16384
+        },
+        {
+          "session_id": "calibration-mixed-2068-1795385744280707523",
+          "role": "calibration",
+          "scenario": "mixed",
+          "label": "MIXED",
+          "pcap": "artifacts/sessions/calibration-mixed-2068-1795385744280707523.pcap",
+          "sha256": "70d78de11bad97173e9d9370b7409264033b89aa41d6fc59a03ce90e9b08146f",
+          "bytes": 84066422,
+          "actor_ips": [
+            "10.77.0.21",
+            "10.77.0.20"
+          ],
+          "server_ip": "10.77.0.10",
+          "metadata": {
+            "scenario": "mixed",
+            "seed": 2068,
+            "actors": [
+              {
+                "scenario": "benign",
+                "seed": 2068,
+                "target": "10.77.0.10",
+                "started_unix": 1795385745.3393707,
+                "ended_unix": 1795385775.5353703,
+                "operations": 270,
+                "errors": 0,
+                "tools": {
+                  "python": "3.12.13 (main, Apr 10 2026, 14:16:31) [GCC 13.2.1 20240309]"
+                }
+              },
+              {
+                "scenario": "flood",
+                "seed": 2068,
+                "target": "10.77.0.10",
+                "started_unix": 1795385745.3722522,
+                "ended_unix": 1795385775.3764913,
+                "operations": 11688,
+                "errors": 0,
+                "tools": {
+                  "python": "3.12.13 (main, Apr 10 2026, 14:16:31) [GCC 13.2.1 20240309]"
+                }
+              }
+            ],
+            "started_unix": 1795385745.3393707,
+            "ended_unix": 1795385775.5353703,
+            "operations": 11958,
+            "errors": 0
+          },
+          "capture_statistics": "dropped privs to root\ntcpdump: listening on lab0, link-type EN10MB (Ethernet), snapshot length 262144 bytes\n209145 packets captured\n210008 packets received by filter\n0 packets dropped by kernel",
+          "capture_dropped_packets": 0,
+          "requested_capture_buffer_kib": 16384,
+          "actor_labels": {
+            "10.77.0.21": "BENIGN",
+            "10.77.0.20": "HTTP_FLOOD"
+          }
+        },
+        {
+          "session_id": "calibration-mixed-2085-1795385777451642680",
+          "role": "calibration",
+          "scenario": "mixed",
+          "label": "MIXED",
+          "pcap": "artifacts/sessions/calibration-mixed-2085-1795385777451642680.pcap",
+          "sha256": "55131fcc59a0eeef56470b956dbcab333f098706c04617f16e2c2b05858bcb8a",
+          "bytes": 78449484,
+          "actor_ips": [
+            "10.77.0.20",
+            "10.77.0.21"
+          ],
+          "server_ip": "10.77.0.10",
+          "metadata": {
+            "scenario": "mixed",
+            "seed": 2085,
+            "actors": [
+              {
+                "scenario": "benign",
+                "seed": 2085,
+                "target": "10.77.0.10",
+                "started_unix": 1795385778.280157,
+                "ended_unix": 1795385808.3308027,
+                "operations": 274,
+                "errors": 0,
+                "tools": {
+                  "python": "3.12.13 (main, Apr 10 2026, 14:16:31) [GCC 13.2.1 20240309]"
+                }
+              },
+              {
+                "scenario": "flood",
+                "seed": 2085,
+                "target": "10.77.0.10",
+                "started_unix": 1795385778.30763,
+                "ended_unix": 1795385808.3186824,
+                "operations": 13716,
+                "errors": 0,
+                "tools": {
+                  "python": "3.12.13 (main, Apr 10 2026, 14:16:31) [GCC 13.2.1 20240309]"
+                }
+              }
+            ],
+            "started_unix": 1795385778.280157,
+            "ended_unix": 1795385808.3308027,
+            "operations": 13990,
+            "errors": 0
+          },
+          "capture_statistics": "dropped privs to root\ntcpdump: listening on lab0, link-type EN10MB (Ethernet), snapshot length 262144 bytes\n225464 packets captured\n226144 packets received by filter\n0 packets dropped by kernel",
+          "capture_dropped_packets": 0,
+          "requested_capture_buffer_kib": 16384,
+          "actor_labels": {
+            "10.77.0.20": "BENIGN",
+            "10.77.0.21": "HTTP_FLOOD"
+          }
+        },
+        {
+          "session_id": "calibration-scan-2102-1795385809896700268",
+          "role": "calibration",
+          "scenario": "scan",
+          "label": "PORT_SCAN",
+          "pcap": "artifacts/sessions/calibration-scan-2102-1795385809896700268.pcap",
+          "sha256": "acce255e163fa82ea8f3b84fa32e537b9735ee887787f182e1e020d81b9aa8ed",
+          "bytes": 310264,
+          "actor_ips": [
+            "10.77.0.21"
+          ],
+          "server_ip": "10.77.0.10",
+          "metadata": {
+            "scenario": "scan",
+            "seed": 2102,
+            "target": "10.77.0.10",
+            "started_unix": 1795385810.7075336,
+            "ended_unix": 1795385824.9431112,
+            "operations": 2000,
+            "errors": 0,
+            "tools": {
+              "python": "3.12.13 (main, Apr 10 2026, 14:16:31) [GCC 13.2.1 20240309]"
+            }
+          },
+          "capture_statistics": "dropped privs to root\ntcpdump: listening on lab0, link-type EN10MB (Ethernet), snapshot length 262144 bytes\n3878 packets captured\n4000 packets received by filter\n0 packets dropped by kernel",
+          "capture_dropped_packets": 0,
+          "requested_capture_buffer_kib": 16384
+        },
+        {
+          "session_id": "calibration-scan-2119-1795385825631402840",
+          "role": "calibration",
+          "scenario": "scan",
+          "label": "PORT_SCAN",
+          "pcap": "artifacts/sessions/calibration-scan-2119-1795385825631402840.pcap",
+          "sha256": "4e484668e2f2756ca33863096bc65d10358354e79dc151c1f95ff395e36cfd65",
+          "bytes": 309624,
+          "actor_ips": [
+            "10.77.0.20"
+          ],
+          "server_ip": "10.77.0.10",
+          "metadata": {
+            "scenario": "scan",
+            "seed": 2119,
+            "target": "10.77.0.10",
+            "started_unix": 1795385826.4900942,
+            "ended_unix": 1795385840.6445806,
+            "operations": 2000,
+            "errors": 0,
+            "tools": {
+              "python": "3.12.13 (main, Apr 10 2026, 14:16:31) [GCC 13.2.1 20240309]"
+            }
+          },
+          "capture_statistics": "dropped privs to root\ntcpdump: listening on lab0, link-type EN10MB (Ethernet), snapshot length 262144 bytes\n3870 packets captured\n4000 packets received by filter\n0 packets dropped by kernel",
+          "capture_dropped_packets": 0,
+          "requested_capture_buffer_kib": 16384
+        },
+        {
+          "session_id": "calibration-flood-2136-1795385841335639889",
+          "role": "calibration",
+          "scenario": "flood",
+          "label": "HTTP_FLOOD",
+          "pcap": "artifacts/sessions/calibration-flood-2136-1795385841335639889.pcap",
+          "sha256": "5189ab9ab0cd51b339153de074cbbf96cba9deffe5338baa44dc77377b5361f5",
+          "bytes": 18052576,
+          "actor_ips": [
+            "10.77.0.21"
+          ],
+          "server_ip": "10.77.0.10",
+          "metadata": {
+            "scenario": "flood",
+            "seed": 2136,
+            "target": "10.77.0.10",
+            "started_unix": 1795385842.1719546,
+            "ended_unix": 1795385872.1905177,
+            "operations": 13644,
+            "errors": 0,
+            "tools": {
+              "python": "3.12.13 (main, Apr 10 2026, 14:16:31) [GCC 13.2.1 20240309]"
+            }
+          },
+          "capture_statistics": "dropped privs to root\ntcpdump: listening on lab0, link-type EN10MB (Ethernet), snapshot length 262144 bytes\n162722 packets captured\n164060 packets received by filter\n0 packets dropped by kernel",
+          "capture_dropped_packets": 0,
+          "requested_capture_buffer_kib": 16384
+        },
+        {
+          "session_id": "calibration-flood-2153-1795385873032954151",
+          "role": "calibration",
+          "scenario": "flood",
+          "label": "HTTP_FLOOD",
+          "pcap": "artifacts/sessions/calibration-flood-2153-1795385873032954151.pcap",
+          "sha256": "36865ac3fea9806f4bc6df08488e94d9af2769c793f27232a91a8f1c56996875",
+          "bytes": 13419954,
+          "actor_ips": [
+            "10.77.0.20"
+          ],
+          "server_ip": "10.77.0.10",
+          "metadata": {
+            "scenario": "flood",
+            "seed": 2153,
+            "target": "10.77.0.10",
+            "started_unix": 1795385873.846842,
+            "ended_unix": 1795385903.8786156,
+            "operations": 10164,
+            "errors": 0,
+            "tools": {
+              "python": "3.12.13 (main, Apr 10 2026, 14:16:31) [GCC 13.2.1 20240309]"
+            }
+          },
+          "capture_statistics": "dropped privs to root\ntcpdump: listening on lab0, link-type EN10MB (Ethernet), snapshot length 262144 bytes\n120963 packets captured\n122213 packets received by filter\n0 packets dropped by kernel",
+          "capture_dropped_packets": 0,
+          "requested_capture_buffer_kib": 16384
+        },
+        {
+          "session_id": "calibration-slow-2170-1795385904624989821",
+          "role": "calibration",
+          "scenario": "slow",
+          "label": "SLOW_HTTP",
+          "pcap": "artifacts/sessions/calibration-slow-2170-1795385904624989821.pcap",
+          "sha256": "74928a1cd86c01d57c4830c72e512502bc57233e83370401fb83e6ebb6adefce",
+          "bytes": 557184,
+          "actor_ips": [
+            "10.77.0.21"
+          ],
+          "server_ip": "10.77.0.10",
+          "metadata": {
+            "scenario": "slow",
+            "seed": 2170,
+            "target": "10.77.0.10",
+            "started_unix": 1795385905.3889997,
+            "ended_unix": 1795385935.6678872,
+            "operations": 2960,
+            "errors": 0,
+            "tools": {
+              "python": "3.12.13 (main, Apr 10 2026, 14:16:31) [GCC 13.2.1 20240309]"
+            }
+          },
+          "capture_statistics": "dropped privs to root\ntcpdump: listening on lab0, link-type EN10MB (Ethernet), snapshot length 262144 bytes\n6120 packets captured\n6240 packets received by filter\n0 packets dropped by kernel",
+          "capture_dropped_packets": 0,
+          "requested_capture_buffer_kib": 16384
+        },
+        {
+          "session_id": "calibration-slow-2187-1795385936309585945",
+          "role": "calibration",
+          "scenario": "slow",
+          "label": "SLOW_HTTP",
+          "pcap": "artifacts/sessions/calibration-slow-2187-1795385936309585945.pcap",
+          "sha256": "23b89eaa759f0f15f9a1ae6170913acd1c362874cf800d7a80ff06c5f07cf40e",
+          "bytes": 585042,
+          "actor_ips": [
+            "10.77.0.20"
+          ],
+          "server_ip": "10.77.0.10",
+          "metadata": {
+            "scenario": "slow",
+            "seed": 2187,
+            "target": "10.77.0.10",
+            "started_unix": 1795385937.1031632,
+            "ended_unix": 1795385967.3123746,
+            "operations": 3108,
+            "errors": 0,
+            "tools": {
+              "python": "3.12.13 (main, Apr 10 2026, 14:16:31) [GCC 13.2.1 20240309]"
+            }
+          },
+          "capture_statistics": "dropped privs to root\ntcpdump: listening on lab0, link-type EN10MB (Ethernet), snapshot length 262144 bytes\n6426 packets captured\n6552 packets received by filter\n0 packets dropped by kernel",
+          "capture_dropped_packets": 0,
+          "requested_capture_buffer_kib": 16384
+        },
+        {
+          "session_id": "test-benign-3000-1795385968190636635",
+          "role": "test",
+          "scenario": "benign",
+          "label": "BENIGN",
+          "pcap": "artifacts/sessions/test-benign-3000-1795385968190636635.pcap",
+          "sha256": "3223877a5e8204aaee69e8d110b5e850c7bec80cb3f8bcacf6b77fa97d82ff91",
+          "bytes": 70760678,
+          "actor_ips": [
+            "10.77.0.20"
+          ],
+          "server_ip": "10.77.0.10",
+          "metadata": {
+            "scenario": "benign",
+            "seed": 3000,
+            "target": "10.77.0.10",
+            "started_unix": 1795385968.9739795,
+            "ended_unix": 1795385999.0252106,
+            "operations": 279,
+            "errors": 0,
+            "tools": {
+              "python": "3.12.13 (main, Apr 10 2026, 14:16:31) [GCC 13.2.1 20240309]"
+            }
+          },
+          "capture_statistics": "dropped privs to root\ntcpdump: listening on lab0, link-type EN10MB (Ethernet), snapshot length 262144 bytes\n70516 packets captured\n70516 packets received by filter\n0 packets dropped by kernel",
+          "capture_dropped_packets": 0,
+          "requested_capture_buffer_kib": 16384
+        },
+        {
+          "session_id": "test-benign-3017-1795386000381605742",
+          "role": "test",
+          "scenario": "benign",
+          "label": "BENIGN",
+          "pcap": "artifacts/sessions/test-benign-3017-1795386000381605742.pcap",
+          "sha256": "9c2a68e212bb53a1ed28a53c0ef2fe8cee27cd64bdb93531f3022c17a4db2e04",
+          "bytes": 53192490,
+          "actor_ips": [
+            "10.77.0.21"
+          ],
+          "server_ip": "10.77.0.10",
+          "metadata": {
+            "scenario": "benign",
+            "seed": 3017,
+            "target": "10.77.0.10",
+            "started_unix": 1795386001.2369792,
+            "ended_unix": 1795386031.2855024,
+            "operations": 284,
+            "errors": 0,
+            "tools": {
+              "python": "3.12.13 (main, Apr 10 2026, 14:16:31) [GCC 13.2.1 20240309]"
+            }
+          },
+          "capture_statistics": "dropped privs to root\ntcpdump: listening on lab0, link-type EN10MB (Ethernet), snapshot length 262144 bytes\n53875 packets captured\n54156 packets received by filter\n0 packets dropped by kernel",
+          "capture_dropped_packets": 0,
+          "requested_capture_buffer_kib": 16384
+        },
+        {
+          "session_id": "test-benign-3034-1795386032611316010",
+          "role": "test",
+          "scenario": "benign",
+          "label": "BENIGN",
+          "pcap": "artifacts/sessions/test-benign-3034-1795386032611316010.pcap",
+          "sha256": "7c0c616e636254a1cc7ba955f1a62b895750414d969c829eb0765a47f26e4942",
+          "bytes": 60239052,
+          "actor_ips": [
+            "10.77.0.20"
+          ],
+          "server_ip": "10.77.0.10",
+          "metadata": {
+            "scenario": "benign",
+            "seed": 3034,
+            "target": "10.77.0.10",
+            "started_unix": 1795386033.4517286,
+            "ended_unix": 1795386063.4626493,
+            "operations": 291,
+            "errors": 0,
+            "tools": {
+              "python": "3.12.13 (main, Apr 10 2026, 14:16:31) [GCC 13.2.1 20240309]"
+            }
+          },
+          "capture_statistics": "dropped privs to root\ntcpdump: listening on lab0, link-type EN10MB (Ethernet), snapshot length 262144 bytes\n61811 packets captured\n61998 packets received by filter\n0 packets dropped by kernel",
+          "capture_dropped_packets": 0,
+          "requested_capture_buffer_kib": 16384
+        },
+        {
+          "session_id": "test-benign-3051-1795386065255418346",
+          "role": "test",
+          "scenario": "benign",
+          "label": "BENIGN",
+          "pcap": "artifacts/sessions/test-benign-3051-1795386065255418346.pcap",
+          "sha256": "774cee3e1105dca0c3fa6a9fd0315cc7a8c5f4a51fad94f8128c102c1fb990f1",
+          "bytes": 58309128,
+          "actor_ips": [
+            "10.77.0.21"
+          ],
+          "server_ip": "10.77.0.10",
+          "metadata": {
+            "scenario": "benign",
+            "seed": 3051,
+            "target": "10.77.0.10",
+            "started_unix": 1795386066.1033916,
+            "ended_unix": 1795386096.1287372,
+            "operations": 288,
+            "errors": 0,
+            "tools": {
+              "python": "3.12.13 (main, Apr 10 2026, 14:16:31) [GCC 13.2.1 20240309]"
+            }
+          },
+          "capture_statistics": "dropped privs to root\ntcpdump: listening on lab0, link-type EN10MB (Ethernet), snapshot length 262144 bytes\n57914 packets captured\n58151 packets received by filter\n0 packets dropped by kernel",
+          "capture_dropped_packets": 0,
+          "requested_capture_buffer_kib": 16384
+        },
+        {
+          "session_id": "test-mixed-3068-1795386097539253620",
+          "role": "test",
+          "scenario": "mixed",
+          "label": "MIXED",
+          "pcap": "artifacts/sessions/test-mixed-3068-1795386097539253620.pcap",
+          "sha256": "9a58932851ec4ae69b67d813ae7e9f41d32cff55008a1d75255ef30f7a67c55a",
+          "bytes": 65465452,
+          "actor_ips": [
+            "10.77.0.20",
+            "10.77.0.21"
+          ],
+          "server_ip": "10.77.0.10",
+          "metadata": {
+            "scenario": "mixed",
+            "seed": 3068,
+            "actors": [
+              {
+                "scenario": "benign",
+                "seed": 3068,
+                "target": "10.77.0.10",
+                "started_unix": 1795386098.432794,
+                "ended_unix": 1795386128.4616795,
+                "operations": 274,
+                "errors": 0,
+                "tools": {
+                  "python": "3.12.13 (main, Apr 10 2026, 14:16:31) [GCC 13.2.1 20240309]"
+                }
+              },
+              {
+                "scenario": "flood",
+                "seed": 3068,
+                "target": "10.77.0.10",
+                "started_unix": 1795386098.4505,
+                "ended_unix": 1795386128.4694793,
+                "operations": 10560,
+                "errors": 0,
+                "tools": {
+                  "python": "3.12.13 (main, Apr 10 2026, 14:16:31) [GCC 13.2.1 20240309]"
+                }
+              }
+            ],
+            "started_unix": 1795386098.432794,
+            "ended_unix": 1795386128.4694793,
+            "operations": 10834,
+            "errors": 0
+          },
+          "capture_statistics": "dropped privs to root\ntcpdump: listening on lab0, link-type EN10MB (Ethernet), snapshot length 262144 bytes\n178963 packets captured\n179027 packets received by filter\n0 packets dropped by kernel",
+          "capture_dropped_packets": 0,
+          "requested_capture_buffer_kib": 16384,
+          "actor_labels": {
+            "10.77.0.20": "BENIGN",
+            "10.77.0.21": "HTTP_FLOOD"
+          }
+        },
+        {
+          "session_id": "test-mixed-3085-1795386129889266456",
+          "role": "test",
+          "scenario": "mixed",
+          "label": "MIXED",
+          "pcap": "artifacts/sessions/test-mixed-3085-1795386129889266456.pcap",
+          "sha256": "83436dd490739171ca8cb2bdc97cab315ece17822eebb3d4e6c370388458997e",
+          "bytes": 81207030,
+          "actor_ips": [
+            "10.77.0.21",
+            "10.77.0.20"
+          ],
+          "server_ip": "10.77.0.10",
+          "metadata": {
+            "scenario": "mixed",
+            "seed": 3085,
+            "actors": [
+              {
+                "scenario": "benign",
+                "seed": 3085,
+                "target": "10.77.0.10",
+                "started_unix": 1795386130.850175,
+                "ended_unix": 1795386160.8924947,
+                "operations": 283,
+                "errors": 0,
+                "tools": {
+                  "python": "3.12.13 (main, Apr 10 2026, 14:16:31) [GCC 13.2.1 20240309]"
+                }
+              },
+              {
+                "scenario": "flood",
+                "seed": 3085,
+                "target": "10.77.0.10",
+                "started_unix": 1795386130.9200418,
+                "ended_unix": 1795386160.9314053,
+                "operations": 11892,
+                "errors": 0,
+                "tools": {
+                  "python": "3.12.13 (main, Apr 10 2026, 14:16:31) [GCC 13.2.1 20240309]"
+                }
+              }
+            ],
+            "started_unix": 1795386130.850175,
+            "ended_unix": 1795386160.9314053,
+            "operations": 12175,
+            "errors": 0
+          },
+          "capture_statistics": "dropped privs to root\ntcpdump: listening on lab0, link-type EN10MB (Ethernet), snapshot length 262144 bytes\n209109 packets captured\n210502 packets received by filter\n0 packets dropped by kernel",
+          "capture_dropped_packets": 0,
+          "requested_capture_buffer_kib": 16384,
+          "actor_labels": {
+            "10.77.0.21": "BENIGN",
+            "10.77.0.20": "HTTP_FLOOD"
+          }
+        },
+        {
+          "session_id": "test-scan-3102-1795386162727219711",
+          "role": "test",
+          "scenario": "scan",
+          "label": "PORT_SCAN",
+          "pcap": "artifacts/sessions/test-scan-3102-1795386162727219711.pcap",
+          "sha256": "5a6a0b6d78fd29b5e7ef86c8444bceb8571d9235183eb0428a97330aba50e997",
+          "bytes": 313304,
+          "actor_ips": [
+            "10.77.0.20"
+          ],
+          "server_ip": "10.77.0.10",
+          "metadata": {
+            "scenario": "scan",
+            "seed": 3102,
+            "target": "10.77.0.10",
+            "started_unix": 1795386163.5811384,
+            "ended_unix": 1795386177.638509,
+            "operations": 2000,
+            "errors": 0,
+            "tools": {
+              "python": "3.12.13 (main, Apr 10 2026, 14:16:31) [GCC 13.2.1 20240309]"
+            }
+          },
+          "capture_statistics": "dropped privs to root\ntcpdump: listening on lab0, link-type EN10MB (Ethernet), snapshot length 262144 bytes\n3916 packets captured\n4000 packets received by filter\n0 packets dropped by kernel",
+          "capture_dropped_packets": 0,
+          "requested_capture_buffer_kib": 16384
+        },
+        {
+          "session_id": "test-scan-3119-1795386178364457225",
+          "role": "test",
+          "scenario": "scan",
+          "label": "PORT_SCAN",
+          "pcap": "artifacts/sessions/test-scan-3119-1795386178364457225.pcap",
+          "sha256": "8b4de191fd33fcaf84772b4954dde6e02f8e12e828a2d1a0a363083e1f5a38b8",
+          "bytes": 309944,
+          "actor_ips": [
+            "10.77.0.21"
+          ],
+          "server_ip": "10.77.0.10",
+          "metadata": {
+            "scenario": "scan",
+            "seed": 3119,
+            "target": "10.77.0.10",
+            "started_unix": 1795386179.184105,
+            "ended_unix": 1795386193.3977966,
+            "operations": 2000,
+            "errors": 0,
+            "tools": {
+              "python": "3.12.13 (main, Apr 10 2026, 14:16:31) [GCC 13.2.1 20240309]"
+            }
+          },
+          "capture_statistics": "dropped privs to root\ntcpdump: listening on lab0, link-type EN10MB (Ethernet), snapshot length 262144 bytes\n3874 packets captured\n4000 packets received by filter\n0 packets dropped by kernel",
+          "capture_dropped_packets": 0,
+          "requested_capture_buffer_kib": 16384
+        },
+        {
+          "session_id": "test-flood-3136-1795386194172937048",
+          "role": "test",
+          "scenario": "flood",
+          "label": "HTTP_FLOOD",
+          "pcap": "artifacts/sessions/test-flood-3136-1795386194172937048.pcap",
+          "sha256": "57b0a5997f7916b800b096da2ffa87971b6cf525da7e514251bb0fe58829bd5f",
+          "bytes": 14378448,
+          "actor_ips": [
+            "10.77.0.20"
+          ],
+          "server_ip": "10.77.0.10",
+          "metadata": {
+            "scenario": "flood",
+            "seed": 3136,
+            "target": "10.77.0.10",
+            "started_unix": 1795386195.0436919,
+            "ended_unix": 1795386225.059725,
+            "operations": 10896,
+            "errors": 0,
+            "tools": {
+              "python": "3.12.13 (main, Apr 10 2026, 14:16:31) [GCC 13.2.1 20240309]"
+            }
+          },
+          "capture_statistics": "dropped privs to root\ntcpdump: listening on lab0, link-type EN10MB (Ethernet), snapshot length 262144 bytes\n129605 packets captured\n131022 packets received by filter\n0 packets dropped by kernel",
+          "capture_dropped_packets": 0,
+          "requested_capture_buffer_kib": 16384
+        },
+        {
+          "session_id": "test-flood-3153-1795386225857323845",
+          "role": "test",
+          "scenario": "flood",
+          "label": "HTTP_FLOOD",
+          "pcap": "artifacts/sessions/test-flood-3153-1795386225857323845.pcap",
+          "sha256": "69da525375f1977299f0af86e98151565469bf12ef5382073c1b4b233c996006",
+          "bytes": 17094396,
+          "actor_ips": [
+            "10.77.0.21"
+          ],
+          "server_ip": "10.77.0.10",
+          "metadata": {
+            "scenario": "flood",
+            "seed": 3153,
+            "target": "10.77.0.10",
+            "started_unix": 1795386226.637669,
+            "ended_unix": 1795386256.703181,
+            "operations": 12900,
+            "errors": 0,
+            "tools": {
+              "python": "3.12.13 (main, Apr 10 2026, 14:16:31) [GCC 13.2.1 20240309]"
+            }
+          },
+          "capture_statistics": "dropped privs to root\ntcpdump: listening on lab0, link-type EN10MB (Ethernet), snapshot length 262144 bytes\n154084 packets captured\n155112 packets received by filter\n0 packets dropped by kernel",
+          "capture_dropped_packets": 0,
+          "requested_capture_buffer_kib": 16384
+        },
+        {
+          "session_id": "test-slow-3170-1795386257557375326",
+          "role": "test",
+          "scenario": "slow",
+          "label": "SLOW_HTTP",
+          "pcap": "artifacts/sessions/test-slow-3170-1795386257557375326.pcap",
+          "sha256": "ab66298128c3198c5d1a908110af30c22ab30664d21cafc4a5b8bf980934f34b",
+          "bytes": 495463,
+          "actor_ips": [
+            "10.77.0.20"
+          ],
+          "server_ip": "10.77.0.10",
+          "metadata": {
+            "scenario": "slow",
+            "seed": 3170,
+            "target": "10.77.0.10",
+            "started_unix": 1795386258.450797,
+            "ended_unix": 1795386288.4945467,
+            "operations": 2590,
+            "errors": 0,
+            "tools": {
+              "python": "3.12.13 (main, Apr 10 2026, 14:16:31) [GCC 13.2.1 20240309]"
+            }
+          },
+          "capture_statistics": "dropped privs to root\ntcpdump: listening on lab0, link-type EN10MB (Ethernet), snapshot length 262144 bytes\n5428 packets captured\n5460 packets received by filter\n0 packets dropped by kernel",
+          "capture_dropped_packets": 0,
+          "requested_capture_buffer_kib": 16384
+        },
+        {
+          "session_id": "test-slow-3187-1795386289137423940",
+          "role": "test",
+          "scenario": "slow",
+          "label": "SLOW_HTTP",
+          "pcap": "artifacts/sessions/test-slow-3187-1795386289137423940.pcap",
+          "sha256": "9ad45fabf8144c23024541d9593ce72efbf8234cacca5ececc853afe649bc817",
+          "bytes": 528273,
+          "actor_ips": [
+            "10.77.0.21"
+          ],
+          "server_ip": "10.77.0.10",
+          "metadata": {
+            "scenario": "slow",
+            "seed": 3187,
+            "target": "10.77.0.10",
+            "started_unix": 1795386289.8870025,
+            "ended_unix": 1795386320.0132313,
+            "operations": 2738,
+            "errors": 0,
+            "tools": {
+              "python": "3.12.13 (main, Apr 10 2026, 14:16:31) [GCC 13.2.1 20240309]"
+            }
+          },
+          "capture_statistics": "dropped privs to root\ntcpdump: listening on lab0, link-type EN10MB (Ethernet), snapshot length 262144 bytes\n5772 packets captured\n5772 packets received by filter\n0 packets dropped by kernel",
+          "capture_dropped_packets": 0,
+          "requested_capture_buffer_kib": 16384
+        }
+      ],
+      "environment": {
+        "image_id": "sha256:d480eaa4e838912e29f8e4d8f294985863dcc5dd49d1a5cd3ac6c5742b82204a",
+        "docker": "29.10.0",
+        "git_base": "60b7d67813d9a4d9e2aab0fcb5c20d1df4c83636",
+        "created_at": "2026-11-22T22:07:42.495028+00:00"
+      },
+      "collection_config": {
+        "normal_runs": 4,
+        "attack_runs": 2,
+        "mixed_runs": 2,
+        "seconds": 60.0
+      }
+    },
+    "selection_sha256": "c0b0db5901b4366edfb61c616d9b30b96ee9607a706baf2a67ff9b64fec3984c",
+    "chosen_candidate": "rf24-t32-d12-conf-0.5-unk-none",
+    "training_rows": 68299,
+    "calibration_rows": 52463,
+    "test_rows": 49016,
+    "excluded_reverse_or_unrelated_rows": {
+      "train-benign-1000-1795385262495060048": 256,
+      "train-benign-1017-1795385294367704804": 260,
+      "train-benign-1034-1795385326724200118": 257,
+      "train-benign-1051-1795385359098458188": 255,
+      "train-mixed-1068-1795385391431355458": 7748,
+      "train-mixed-1085-1795385424309445212": 7016,
+      "train-scan-1102-1795385456719834421": 0,
+      "train-scan-1119-1795385472312664396": 0,
+      "train-flood-1136-1795385488087074690": 6352,
+      "train-flood-1153-1795385519707739791": 7745,
+      "train-slow-1170-1795385551470770416": 0,
+      "train-slow-1187-1795385583227355698": 0,
+      "calibration-benign-2000-1795385615031512013": 269,
+      "calibration-benign-2017-1795385647491654403": 244,
+      "calibration-benign-2034-1795385679664378779": 253,
+      "calibration-benign-2051-1795385712087174885": 267,
+      "calibration-mixed-2068-1795385744280707523": 7549,
+      "calibration-mixed-2085-1795385777451642680": 8902,
+      "calibration-scan-2102-1795385809896700268": 0,
+      "calibration-scan-2119-1795385825631402840": 0,
+      "calibration-flood-2136-1795385841335639889": 8385,
+      "calibration-flood-2153-1795385873032954151": 6184,
+      "calibration-slow-2170-1795385904624989821": 0,
+      "calibration-slow-2187-1795385936309585945": 0,
+      "test-benign-3000-1795385968190636635": 247,
+      "test-benign-3017-1795386000381605742": 246,
+      "test-benign-3034-1795386032611316010": 259,
+      "test-benign-3051-1795386065255418346": 248,
+      "test-mixed-3068-1795386097539253620": 6920,
+      "test-mixed-3085-1795386129889266456": 7795,
+      "test-scan-3102-1795386162727219711": 0,
+      "test-scan-3119-1795386178364457225": 0,
+      "test-flood-3136-1795386194172937048": 6553,
+      "test-flood-3153-1795386225857323845": 7823,
+      "test-slow-3170-1795386257557375326": 0,
+      "test-slow-3187-1795386289137423940": 0
+    },
+    "preprocessing": "median imputation fitted on training sessions only; infinities become missing",
+    "labels": "scenario assignment; only actor-originating flows to the lab server are scored"
+  },
+  "evaluation": {
+    "flows": 49016,
+    "binary_confusion_matrix": [
+      [
+        2168,
+        4
+      ],
+      [
+        70,
+        46774
+      ]
+    ],
+    "precision": 0.9999144897173885,
+    "recall": 0.9985056784219964,
+    "f1": 0.9992095874901198,
+    "false_positive_rate": 0.001841620626151013,
+    "false_negative_rate": 0.0014943215780035865,
+    "macro_detection_rate": 0.9994950041481802,
+    "category_macro_f1": 0.9956046507950259,
+    "categories": {
+      "BENIGN": {
+        "flows": 2172,
+        "detection_rate": 0.001841620626151013,
+        "correct_type_rate": 0.998158379373849
+      },
+      "HTTP_FLOOD": {
+        "flows": 46205,
+        "detection_rate": 0.9984850124445407,
+        "correct_type_rate": 0.9984850124445407
+      },
+      "PORT_SCAN": {
+        "flows": 351,
+        "detection_rate": 1.0,
+        "correct_type_rate": 1.0
+      },
+      "SLOW_HTTP": {
+        "flows": 288,
+        "detection_rate": 1.0,
+        "correct_type_rate": 1.0
+      }
+    },
+    "class_metrics": {
+      "BENIGN": {
+        "precision": 0.968722073279714,
+        "recall": 0.998158379373849,
+        "f1": 0.9832199546485261,
+        "support": 2172
+      },
+      "HTTP_FLOOD": {
+        "precision": 0.9999133054465853,
+        "recall": 0.9984850124445407,
+        "f1": 0.9991986485315776,
+        "support": 46205
+      },
+      "PORT_SCAN": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 351
+      },
+      "SLOW_HTTP": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 288
+      }
+    },
+    "category_confusion_labels": [
+      "BENIGN",
+      "HTTP_FLOOD",
+      "PORT_SCAN",
+      "SLOW_HTTP"
+    ],
+    "category_confusion_matrix": [
+      [
+        2168,
+        4,
+        0,
+        0
+      ],
+      [
+        70,
+        46135,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        351,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        288
+      ]
+    ],
+    "false_positive_rate_95pct_wilson": [
+      0.0007163845469341178,
+      0.004725923385775691
+    ],
+    "sessions": {
+      "test-benign-3000-1795385968190636635": {
+        "flows": 353,
+        "binary_confusion_matrix": [
+          [
+            353,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": null,
+        "macro_detection_rate": null,
+        "category_macro_f1": 1.0,
+        "categories": {
+          "BENIGN": {
+            "flows": 353,
+            "detection_rate": 0.0,
+            "correct_type_rate": 1.0
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 353
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN"
+        ],
+        "category_confusion_matrix": [
+          [
+            353
+          ]
+        ],
+        "false_positive_rate_95pct_wilson": [
+          0.0,
+          0.010765560965986028
+        ]
+      },
+      "test-benign-3017-1795386000381605742": {
+        "flows": 356,
+        "binary_confusion_matrix": [
+          [
+            356,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": null,
+        "macro_detection_rate": null,
+        "category_macro_f1": 1.0,
+        "categories": {
+          "BENIGN": {
+            "flows": 356,
+            "detection_rate": 0.0,
+            "correct_type_rate": 1.0
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 356
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN"
+        ],
+        "category_confusion_matrix": [
+          [
+            356
+          ]
+        ],
+        "false_positive_rate_95pct_wilson": [
+          0.0,
+          0.01067580846683652
+        ]
+      },
+      "test-benign-3034-1795386032611316010": {
+        "flows": 368,
+        "binary_confusion_matrix": [
+          [
+            368,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": null,
+        "macro_detection_rate": null,
+        "category_macro_f1": 1.0,
+        "categories": {
+          "BENIGN": {
+            "flows": 368,
+            "detection_rate": 0.0,
+            "correct_type_rate": 1.0
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 368
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN"
+        ],
+        "category_confusion_matrix": [
+          [
+            368
+          ]
+        ],
+        "false_positive_rate_95pct_wilson": [
+          -8.673617379884035e-19,
+          0.010331280846467956
+        ]
+      },
+      "test-benign-3051-1795386065255418346": {
+        "flows": 367,
+        "binary_confusion_matrix": [
+          [
+            367,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": null,
+        "macro_detection_rate": null,
+        "category_macro_f1": 1.0,
+        "categories": {
+          "BENIGN": {
+            "flows": 367,
+            "detection_rate": 0.0,
+            "correct_type_rate": 1.0
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 367
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN"
+        ],
+        "category_confusion_matrix": [
+          [
+            367
+          ]
+        ],
+        "false_positive_rate_95pct_wilson": [
+          0.0,
+          0.010359139859174374
+        ]
+      },
+      "test-flood-3136-1795386194172937048": {
+        "flows": 10850,
+        "binary_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            19,
+            10831
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 0.9982488479262673,
+        "f1": 0.9991236566579033,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.001751152073732719,
+        "macro_detection_rate": 0.9982488479262673,
+        "category_macro_f1": 0.49956182832895163,
+        "categories": {
+          "HTTP_FLOOD": {
+            "flows": 10850,
+            "detection_rate": 0.9982488479262673,
+            "correct_type_rate": 0.9982488479262673
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "HTTP_FLOOD": {
+            "precision": 1.0,
+            "recall": 0.9982488479262673,
+            "f1": 0.9991236566579033,
+            "support": 10850
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN",
+          "HTTP_FLOOD"
+        ],
+        "category_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            19,
+            10831
+          ]
+        ]
+      },
+      "test-flood-3153-1795386225857323845": {
+        "flows": 12867,
+        "binary_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            15,
+            12852
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 0.9988342270925624,
+        "f1": 0.9994167735915083,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.0011657729074376311,
+        "macro_detection_rate": 0.9988342270925624,
+        "category_macro_f1": 0.49970838679575413,
+        "categories": {
+          "HTTP_FLOOD": {
+            "flows": 12867,
+            "detection_rate": 0.9988342270925624,
+            "correct_type_rate": 0.9988342270925624
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "HTTP_FLOOD": {
+            "precision": 1.0,
+            "recall": 0.9988342270925624,
+            "f1": 0.9994167735915083,
+            "support": 12867
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN",
+          "HTTP_FLOOD"
+        ],
+        "category_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            15,
+            12852
+          ]
+        ]
+      },
+      "test-mixed-3068-1795386097539253620": {
+        "flows": 10990,
+        "binary_confusion_matrix": [
+          [
+            361,
+            0
+          ],
+          [
+            17,
+            10612
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 0.9984006021262584,
+        "f1": 0.999199661032908,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.0015993978737416502,
+        "macro_detection_rate": 0.9984006021262584,
+        "category_macro_f1": 0.9880978007464947,
+        "categories": {
+          "BENIGN": {
+            "flows": 361,
+            "detection_rate": 0.0,
+            "correct_type_rate": 1.0
+          },
+          "HTTP_FLOOD": {
+            "flows": 10629,
+            "detection_rate": 0.9984006021262584,
+            "correct_type_rate": 0.9984006021262584
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 0.955026455026455,
+            "recall": 1.0,
+            "f1": 0.9769959404600812,
+            "support": 361
+          },
+          "HTTP_FLOOD": {
+            "precision": 1.0,
+            "recall": 0.9984006021262584,
+            "f1": 0.999199661032908,
+            "support": 10629
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN",
+          "HTTP_FLOOD"
+        ],
+        "category_confusion_matrix": [
+          [
+            361,
+            0
+          ],
+          [
+            17,
+            10612
+          ]
+        ],
+        "false_positive_rate_95pct_wilson": [
+          0.0,
+          0.010529501021813301
+        ]
+      },
+      "test-mixed-3085-1795386129889266456": {
+        "flows": 12226,
+        "binary_confusion_matrix": [
+          [
+            363,
+            4
+          ],
+          [
+            19,
+            11840
+          ]
+        ],
+        "precision": 0.999662276258021,
+        "recall": 0.9983978413019647,
+        "f1": 0.9990296586929924,
+        "false_positive_rate": 0.010899182561307902,
+        "false_negative_rate": 0.0016021586980352475,
+        "macro_detection_rate": 0.9983978413019647,
+        "category_macro_f1": 0.984161024273065,
+        "categories": {
+          "BENIGN": {
+            "flows": 367,
+            "detection_rate": 0.010899182561307902,
+            "correct_type_rate": 0.989100817438692
+          },
+          "HTTP_FLOOD": {
+            "flows": 11859,
+            "detection_rate": 0.9983978413019647,
+            "correct_type_rate": 0.9983978413019647
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 0.9502617801047121,
+            "recall": 0.989100817438692,
+            "f1": 0.9692923898531375,
+            "support": 367
+          },
+          "HTTP_FLOOD": {
+            "precision": 0.999662276258021,
+            "recall": 0.9983978413019647,
+            "f1": 0.9990296586929924,
+            "support": 11859
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN",
+          "HTTP_FLOOD"
+        ],
+        "category_confusion_matrix": [
+          [
+            363,
+            4
+          ],
+          [
+            19,
+            11840
+          ]
+        ],
+        "false_positive_rate_95pct_wilson": [
+          0.004246347476474769,
+          0.02768534519230889
+        ]
+      },
+      "test-scan-3102-1795386162727219711": {
+        "flows": 190,
+        "binary_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            190
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.0,
+        "macro_detection_rate": 1.0,
+        "category_macro_f1": 1.0,
+        "categories": {
+          "PORT_SCAN": {
+            "flows": 190,
+            "detection_rate": 1.0,
+            "correct_type_rate": 1.0
+          }
+        },
+        "class_metrics": {
+          "PORT_SCAN": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 190
+          }
+        },
+        "category_confusion_labels": [
+          "PORT_SCAN"
+        ],
+        "category_confusion_matrix": [
+          [
+            190
+          ]
+        ]
+      },
+      "test-scan-3119-1795386178364457225": {
+        "flows": 161,
+        "binary_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            161
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.0,
+        "macro_detection_rate": 1.0,
+        "category_macro_f1": 1.0,
+        "categories": {
+          "PORT_SCAN": {
+            "flows": 161,
+            "detection_rate": 1.0,
+            "correct_type_rate": 1.0
+          }
+        },
+        "class_metrics": {
+          "PORT_SCAN": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 161
+          }
+        },
+        "category_confusion_labels": [
+          "PORT_SCAN"
+        ],
+        "category_confusion_matrix": [
+          [
+            161
+          ]
+        ]
+      },
+      "test-slow-3170-1795386257557375326": {
+        "flows": 140,
+        "binary_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            140
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.0,
+        "macro_detection_rate": 1.0,
+        "category_macro_f1": 1.0,
+        "categories": {
+          "SLOW_HTTP": {
+            "flows": 140,
+            "detection_rate": 1.0,
+            "correct_type_rate": 1.0
+          }
+        },
+        "class_metrics": {
+          "SLOW_HTTP": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 140
+          }
+        },
+        "category_confusion_labels": [
+          "SLOW_HTTP"
+        ],
+        "category_confusion_matrix": [
+          [
+            140
+          ]
+        ]
+      },
+      "test-slow-3187-1795386289137423940": {
+        "flows": 148,
+        "binary_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            148
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.0,
+        "macro_detection_rate": 1.0,
+        "category_macro_f1": 1.0,
+        "categories": {
+          "SLOW_HTTP": {
+            "flows": 148,
+            "detection_rate": 1.0,
+            "correct_type_rate": 1.0
+          }
+        },
+        "class_metrics": {
+          "SLOW_HTTP": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 148
+          }
+        },
+        "category_confusion_labels": [
+          "SLOW_HTTP"
+        ],
+        "category_confusion_matrix": [
+          [
+            148
+          ]
+        ]
+      }
+    },
+    "all_independent_session_rows_secondary": {
+      "flows": 70061,
+      "binary_confusion_matrix": [
+        [
+          2728,
+          5
+        ],
+        [
+          88,
+          67240
+        ]
+      ],
+      "precision": 0.9999256450293702,
+      "recall": 0.9986929657794676,
+      "f1": 0.9993089252673271,
+      "false_positive_rate": 0.0018294914013904135,
+      "false_negative_rate": 0.0013070342205323193,
+      "macro_detection_rate": 0.9995354607121176,
+      "category_macro_f1": 0.9956258347054473,
+      "categories": {
+        "BENIGN": {
+          "flows": 2733,
+          "detection_rate": 0.0018294914013904135,
+          "correct_type_rate": 0.9981705085986096
+        },
+        "HTTP_FLOOD": {
+          "flows": 63145,
+          "detection_rate": 0.9986063821363529,
+          "correct_type_rate": 0.9986063821363529
+        },
+        "PORT_SCAN": {
+          "flows": 3895,
+          "detection_rate": 1.0,
+          "correct_type_rate": 1.0
+        },
+        "SLOW_HTTP": {
+          "flows": 288,
+          "detection_rate": 1.0,
+          "correct_type_rate": 1.0
+        }
+      },
+      "class_metrics": {
+        "BENIGN": {
+          "precision": 0.96875,
+          "recall": 0.9981705085986096,
+          "f1": 0.9832402234636871,
+          "support": 2733
+        },
+        "HTTP_FLOOD": {
+          "precision": 0.9999207129491612,
+          "recall": 0.9986063821363529,
+          "f1": 0.9992631153581022,
+          "support": 63145
+        },
+        "PORT_SCAN": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 3895
+        },
+        "SLOW_HTTP": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 288
+        }
+      },
+      "category_confusion_labels": [
+        "BENIGN",
+        "HTTP_FLOOD",
+        "PORT_SCAN",
+        "SLOW_HTTP"
+      ],
+      "category_confusion_matrix": [
+        [
+          2728,
+          5,
+          0,
+          0
+        ],
+        [
+          88,
+          63057,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          3895,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          288
+        ]
+      ],
+      "false_positive_rate_95pct_wilson": [
+        0.0007816831357901671,
+        0.004275825490211425
+      ],
+      "sessions": {
+        "test-benign-3000-1795385968190636635": {
+          "flows": 440,
+          "binary_confusion_matrix": [
+            [
+              440,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "macro_detection_rate": null,
+          "category_macro_f1": 1.0,
+          "categories": {
+            "BENIGN": {
+              "flows": 440,
+              "detection_rate": 0.0,
+              "correct_type_rate": 1.0
+            }
+          },
+          "class_metrics": {
+            "BENIGN": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 440
+            }
+          },
+          "category_confusion_labels": [
+            "BENIGN"
+          ],
+          "category_confusion_matrix": [
+            [
+              440
+            ]
+          ],
+          "false_positive_rate_95pct_wilson": [
+            0.0,
+            0.008655340103316136
+          ]
+        },
+        "test-benign-3017-1795386000381605742": {
+          "flows": 437,
+          "binary_confusion_matrix": [
+            [
+              437,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "macro_detection_rate": null,
+          "category_macro_f1": 1.0,
+          "categories": {
+            "BENIGN": {
+              "flows": 437,
+              "detection_rate": 0.0,
+              "correct_type_rate": 1.0
+            }
+          },
+          "class_metrics": {
+            "BENIGN": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 437
+            }
+          },
+          "category_confusion_labels": [
+            "BENIGN"
+          ],
+          "category_confusion_matrix": [
+            [
+              437
+            ]
+          ],
+          "false_positive_rate_95pct_wilson": [
+            -8.673617379884035e-19,
+            0.008714241124249615
+          ]
+        },
+        "test-benign-3034-1795386032611316010": {
+          "flows": 456,
+          "binary_confusion_matrix": [
+            [
+              456,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "macro_detection_rate": null,
+          "category_macro_f1": 1.0,
+          "categories": {
+            "BENIGN": {
+              "flows": 456,
+              "detection_rate": 0.0,
+              "correct_type_rate": 1.0
+            }
+          },
+          "class_metrics": {
+            "BENIGN": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 456
+            }
+          },
+          "category_confusion_labels": [
+            "BENIGN"
+          ],
+          "category_confusion_matrix": [
+            [
+              456
+            ]
+          ],
+          "false_positive_rate_95pct_wilson": [
+            0.0,
+            0.008354181091923828
+          ]
+        },
+        "test-benign-3051-1795386065255418346": {
+          "flows": 456,
+          "binary_confusion_matrix": [
+            [
+              456,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "macro_detection_rate": null,
+          "category_macro_f1": 1.0,
+          "categories": {
+            "BENIGN": {
+              "flows": 456,
+              "detection_rate": 0.0,
+              "correct_type_rate": 1.0
+            }
+          },
+          "class_metrics": {
+            "BENIGN": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 456
+            }
+          },
+          "category_confusion_labels": [
+            "BENIGN"
+          ],
+          "category_confusion_matrix": [
+            [
+              456
+            ]
+          ],
+          "false_positive_rate_95pct_wilson": [
+            0.0,
+            0.008354181091923828
+          ]
+        },
+        "test-flood-3136-1795386194172937048": {
+          "flows": 15000,
+          "binary_confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              22,
+              14978
+            ]
+          ],
+          "precision": 1.0,
+          "recall": 0.9985333333333334,
+          "f1": 0.9992661284942291,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0014666666666666667,
+          "macro_detection_rate": 0.9985333333333334,
+          "category_macro_f1": 0.49963306424711457,
+          "categories": {
+            "HTTP_FLOOD": {
+              "flows": 15000,
+              "detection_rate": 0.9985333333333334,
+              "correct_type_rate": 0.9985333333333334
+            }
+          },
+          "class_metrics": {
+            "BENIGN": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 0
+            },
+            "HTTP_FLOOD": {
+              "precision": 1.0,
+              "recall": 0.9985333333333334,
+              "f1": 0.9992661284942291,
+              "support": 15000
+            }
+          },
+          "category_confusion_labels": [
+            "BENIGN",
+            "HTTP_FLOOD"
+          ],
+          "category_confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              22,
+              14978
+            ]
+          ]
+        },
+        "test-flood-3153-1795386225857323845": {
+          "flows": 17772,
+          "binary_confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              22,
+              17750
+            ]
+          ],
+          "precision": 1.0,
+          "recall": 0.9987620976817466,
+          "f1": 0.9993806655030685,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0012379023182534324,
+          "macro_detection_rate": 0.9987620976817466,
+          "category_macro_f1": 0.49969033275153424,
+          "categories": {
+            "HTTP_FLOOD": {
+              "flows": 17772,
+              "detection_rate": 0.9987620976817466,
+              "correct_type_rate": 0.9987620976817466
+            }
+          },
+          "class_metrics": {
+            "BENIGN": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 0
+            },
+            "HTTP_FLOOD": {
+              "precision": 1.0,
+              "recall": 0.9987620976817466,
+              "f1": 0.9993806655030685,
+              "support": 17772
+            }
+          },
+          "category_confusion_labels": [
+            "BENIGN",
+            "HTTP_FLOOD"
+          ],
+          "category_confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              22,
+              17750
+            ]
+          ]
+        },
+        "test-mixed-3068-1795386097539253620": {
+          "flows": 14864,
+          "binary_confusion_matrix": [
+            [
+              460,
+              0
+            ],
+            [
+              22,
+              14382
+            ]
+          ],
+          "precision": 1.0,
+          "recall": 0.9984726464870869,
+          "f1": 0.9992357395956367,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0015273535129130798,
+          "macro_detection_rate": 0.9984726464870869,
+          "category_macro_f1": 0.987940587419899,
+          "categories": {
+            "BENIGN": {
+              "flows": 460,
+              "detection_rate": 0.0,
+              "correct_type_rate": 1.0
+            },
+            "HTTP_FLOOD": {
+              "flows": 14404,
+              "detection_rate": 0.9984726464870869,
+              "correct_type_rate": 0.9984726464870869
+            }
+          },
+          "class_metrics": {
+            "BENIGN": {
+              "precision": 0.9543568464730291,
+              "recall": 1.0,
+              "f1": 0.9766454352441614,
+              "support": 460
+            },
+            "HTTP_FLOOD": {
+              "precision": 1.0,
+              "recall": 0.9984726464870869,
+              "f1": 0.9992357395956367,
+              "support": 14404
+            }
+          },
+          "category_confusion_labels": [
+            "BENIGN",
+            "HTTP_FLOOD"
+          ],
+          "category_confusion_matrix": [
+            [
+              460,
+              0
+            ],
+            [
+              22,
+              14382
+            ]
+          ],
+          "false_positive_rate_95pct_wilson": [
+            -8.673617379884035e-19,
+            0.008282137695282184
+          ]
+        },
+        "test-mixed-3085-1795386129889266456": {
+          "flows": 16453,
+          "binary_confusion_matrix": [
+            [
+              479,
+              5
+            ],
+            [
+              22,
+              15947
+            ]
+          ],
+          "precision": 0.9996865596790371,
+          "recall": 0.9986223307658588,
+          "f1": 0.9991541618370352,
+          "false_positive_rate": 0.010330578512396695,
+          "false_negative_rate": 0.0013776692341411485,
+          "macro_detection_rate": 0.9986223307658588,
+          "category_macro_f1": 0.9858714971621725,
+          "categories": {
+            "BENIGN": {
+              "flows": 484,
+              "detection_rate": 0.010330578512396695,
+              "correct_type_rate": 0.9896694214876033
+            },
+            "HTTP_FLOOD": {
+              "flows": 15969,
+              "detection_rate": 0.9986223307658588,
+              "correct_type_rate": 0.9986223307658588
+            }
+          },
+          "class_metrics": {
+            "BENIGN": {
+              "precision": 0.9560878243512974,
+              "recall": 0.9896694214876033,
+              "f1": 0.9725888324873097,
+              "support": 484
+            },
+            "HTTP_FLOOD": {
+              "precision": 0.9996865596790371,
+              "recall": 0.9986223307658588,
+              "f1": 0.9991541618370352,
+              "support": 15969
+            }
+          },
+          "category_confusion_labels": [
+            "BENIGN",
+            "HTTP_FLOOD"
+          ],
+          "category_confusion_matrix": [
+            [
+              479,
+              5
+            ],
+            [
+              22,
+              15947
+            ]
+          ],
+          "false_positive_rate_95pct_wilson": [
+            0.004420387159017235,
+            0.023952756910697197
+          ]
+        },
+        "test-scan-3102-1795386162727219711": {
+          "flows": 1958,
+          "binary_confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1958
+            ]
+          ],
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "macro_detection_rate": 1.0,
+          "category_macro_f1": 1.0,
+          "categories": {
+            "PORT_SCAN": {
+              "flows": 1958,
+              "detection_rate": 1.0,
+              "correct_type_rate": 1.0
+            }
+          },
+          "class_metrics": {
+            "PORT_SCAN": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 1958
+            }
+          },
+          "category_confusion_labels": [
+            "PORT_SCAN"
+          ],
+          "category_confusion_matrix": [
+            [
+              1958
+            ]
+          ]
+        },
+        "test-scan-3119-1795386178364457225": {
+          "flows": 1937,
+          "binary_confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1937
+            ]
+          ],
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "macro_detection_rate": 1.0,
+          "category_macro_f1": 1.0,
+          "categories": {
+            "PORT_SCAN": {
+              "flows": 1937,
+              "detection_rate": 1.0,
+              "correct_type_rate": 1.0
+            }
+          },
+          "class_metrics": {
+            "PORT_SCAN": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 1937
+            }
+          },
+          "category_confusion_labels": [
+            "PORT_SCAN"
+          ],
+          "category_confusion_matrix": [
+            [
+              1937
+            ]
+          ]
+        },
+        "test-slow-3170-1795386257557375326": {
+          "flows": 140,
+          "binary_confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              140
+            ]
+          ],
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "macro_detection_rate": 1.0,
+          "category_macro_f1": 1.0,
+          "categories": {
+            "SLOW_HTTP": {
+              "flows": 140,
+              "detection_rate": 1.0,
+              "correct_type_rate": 1.0
+            }
+          },
+          "class_metrics": {
+            "SLOW_HTTP": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 140
+            }
+          },
+          "category_confusion_labels": [
+            "SLOW_HTTP"
+          ],
+          "category_confusion_matrix": [
+            [
+              140
+            ]
+          ]
+        },
+        "test-slow-3187-1795386289137423940": {
+          "flows": 148,
+          "binary_confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              148
+            ]
+          ],
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "macro_detection_rate": 1.0,
+          "category_macro_f1": 1.0,
+          "categories": {
+            "SLOW_HTTP": {
+              "flows": 148,
+              "detection_rate": 1.0,
+              "correct_type_rate": 1.0
+            }
+          },
+          "class_metrics": {
+            "SLOW_HTTP": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 148
+            }
+          },
+          "category_confusion_labels": [
+            "SLOW_HTTP"
+          ],
+          "category_confusion_matrix": [
+            [
+              148
+            ]
+          ]
+        }
+      }
+    },
+    "latency_single_flow": {
+      "mean_ms": 7.3097875,
+      "p50_ms": 7.0463000000000005,
+      "p95_ms": 9.35159,
+      "p99_ms": 14.626422999999999,
+      "max_ms": 17.9176
+    },
+    "overlap": {
+      "reference_rows": 142240,
+      "target_rows": 70061,
+      "overlap_rows": 21045,
+      "novel_rows": 49016,
+      "rounding_decimals": 3,
+      "policy": "primary metrics exclude signed-log1p feature fingerprints rounded to 3 decimals matching earlier roles",
+      "limitation": "quantized near-duplicate screening is not an exhaustive nearest-neighbor search"
+    },
+    "acceptance": {
+      "fpr_point_estimate_at_most_3pct": true,
+      "macro_detection_at_least_70pct": true,
+      "p95_single_flow_at_most_15ms": true,
+      "scope": "independent synthetic Docker sessions; sample uncertainty and external validation remain",
+      "passed": true
+    }
+  },
+  "scope": "isolated synthetic Docker laboratory; external validation required"
+}
