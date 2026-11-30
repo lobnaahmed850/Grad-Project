@@ -6,7 +6,7 @@ RUN apk add --no-cache bind-tools curl dnsmasq ethtool iproute2 iputils nginx op
 RUN apk add --no-cache nmap nmap-nping
 # slowhttptest (slow-HTTP DoS, the slowloris/GoldenEye class) is not in every Alpine mirror; take it if present.
 RUN apk add --no-cache slowhttptest 2>/dev/null || echo "slowhttptest not in this mirror; skipping"
-COPY nginx.conf /etc/nginx/nginx.conf
+COPY configs/nginx.conf /etc/nginx/nginx.conf
 # A key shared by both lab hosts, so they can open SSH sessions to each other.
 # It only works inside this isolated lab.
 RUN ssh-keygen -A \
@@ -24,6 +24,6 @@ RUN cd /srv/files \
          head -c "$((i * i * 900))" /dev/urandom > "assets/asset_$i.bin"; \
        done \
     && python3 -c "print('<html><body>' + 'lab page ' * 2000 + '</body></html>')" > index.html
-COPY host_start.sh benign_traffic.sh /usr/local/bin/
+COPY entrypoints/host_start.sh benign/benign_traffic.sh /usr/local/bin/
 RUN chmod +x /usr/local/bin/host_start.sh /usr/local/bin/benign_traffic.sh
 ENTRYPOINT ["/usr/local/bin/host_start.sh"]
