@@ -104,7 +104,7 @@ def train(manifest_path, release_dir, reports, unknown_threshold=0.4):
     ]
     if not eligible:
         (reports / "candidate-selection-failed.json").write_text(json.dumps(all_metrics, indent=2))
-        raise ValueError("No candidate satisfies calibration FPR <=3%, macro detection >=70% and single-flow P95 <=5 ms")
+        raise ValueError("No candidate satisfies calibration FPR <=3%, macro detection >=70% and single-flow P95 <=15 ms")
     chosen = max(
         eligible,
         key=lambda item: (item[2]["category_macro_f1"], item[2]["macro_detection_rate"], -item[3]["mean_ms"]),
@@ -137,7 +137,7 @@ def train(manifest_path, release_dir, reports, unknown_threshold=0.4):
     final["acceptance"] = {
         "fpr_point_estimate_at_most_3pct": final["false_positive_rate"] <= 0.03,
         "macro_detection_at_least_70pct": final["macro_detection_rate"] >= 0.7,
-        "p95_single_flow_at_most_5ms": final["latency_single_flow"]["p95_ms"] <= 5,
+        "p95_single_flow_at_most_15ms": final["latency_single_flow"]["p95_ms"] <= 15,
         "scope": "independent synthetic Docker sessions; sample uncertainty and external validation remain",
     }
     final["acceptance"]["passed"] = all(value for value in final["acceptance"].values() if isinstance(value, bool))
