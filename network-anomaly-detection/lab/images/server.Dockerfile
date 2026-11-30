@@ -23,6 +23,7 @@ RUN chmod 600 /root/.ssh/authorized_keys
 RUN adduser -D -s /bin/sh labuser \
     && echo 'labuser:Pass123' | chpasswd
 COPY configs/vsftpd.conf /etc/vsftpd/vsftpd.conf
+COPY configs/vsftpd.pam /etc/pam.d/vsftpd
 RUN mkdir -p /var/run/vsftpd/empty
 # Web content: a page, assets of mixed sizes, and downloads from 300 bytes to 20 MB.  
 RUN cd /srv/files \  

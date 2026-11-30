@@ -1,0 +1,6 @@
+# Alpine's vsftpd links against PAM (linux-pam is pulled in as its dependency) and has no
+# built-in fallback: with no /etc/pam.d/vsftpd, every login — correct password included —
+# is denied. This is the minimal service file, checking local accounts via /etc/shadow.
+auth    required pam_unix.so
+account required pam_unix.so
+session required pam_unix.so
