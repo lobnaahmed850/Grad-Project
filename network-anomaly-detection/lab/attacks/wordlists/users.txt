@@ -1,0 +1,10 @@
+admin
+root
+labuser
+ftp
+test
+user
+guest
+backup
+operator
+service

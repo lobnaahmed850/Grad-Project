@@ -8,6 +8,7 @@ ip route replace 10.10.0.0/16 via "$GATEWAY"
 /usr/sbin/sshd  
 if [ "${ROLE:-}" = "files" ]; then  
     smbd --daemon  
+    /usr/sbin/vsftpd /etc/vsftpd/vsftpd.conf &
 fi  
 if [ "$ROLE" = "db" ]; then  
     mkdir -p /run/postgresql /var/lib/postgresql/data  

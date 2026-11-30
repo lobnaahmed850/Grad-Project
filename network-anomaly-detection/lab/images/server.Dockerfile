@@ -5,16 +5,25 @@ FROM alpine:3.20
 # samba provides smbd for files.corp.lab (ROLE=files); postgresql provides  
 # the db.corp.lab database (ROLE=db).  
 RUN apk add --no-cache bind-tools curl ethtool iproute2 iputils nginx openssh \  
-    postgresql postgresql-client python3 samba tcpdump  
+     postgresql postgresql-client python3 samba shadow tcpdump vsftpd 
 COPY configs/nginx.conf /etc/nginx/nginx.conf 
 # A key shared by the lab hosts, so clients can open SSH sessions to the servers.  
 # It only works inside this isolated lab.  
 RUN ssh-keygen -A \  
     && mkdir -p /root/.ssh /srv/files/assets \  
     && printf 'StrictHostKeyChecking no\nUserKnownHostsFile /dev/null\nLogLevel ERROR\n' > /root/.ssh/config \  
-    && sed -i 's/^root:!:/root:*:/' /etc/shadow  
+    && sed -i 's/^root:!:/root::/' /etc/shadow \
+    && printf 'PasswordAuthentication yes\nPermitRootLogin no\n' >> /etc/ssh/sshd_config 
 COPY certs/lab_key.pub /root/.ssh/authorized_keys 
 RUN chmod 600 /root/.ssh/authorized_keys  
+# Throwaway low-privilege account with a deliberately weak, publicly-documented password.
+# Exists only so SSH-Patator/FTP-Patator have a real credential to brute-force inside this
+# isolated lab (CICIDS2017's own Patator captures work the same way). Never use this
+# password outside this lab.
+RUN adduser -D -s /bin/sh labuser \
+    && echo 'labuser:Pass123' | chpasswd
+COPY configs/vsftpd.conf /etc/vsftpd/vsftpd.conf
+RUN mkdir -p /var/run/vsftpd/empty
 # Web content: a page, assets of mixed sizes, and downloads from 300 bytes to 20 MB.  
 RUN cd /srv/files \  
     && for size in 300 800 1500 3000 6000 12000 25000 50000 100000 200000 500000 1000000 2000000 5000000 10000000 20000000; do \  
