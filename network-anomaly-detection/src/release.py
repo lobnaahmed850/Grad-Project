@@ -33,17 +33,35 @@ def sha256(path):
 
 
 def environment():
-    return {"python": platform.python_version(), "sklearn": sklearn.__version__,
-            "numpy": np.__version__, "joblib": joblib.__version__, "pandas": pd.__version__}
+    return {
+        "python": platform.python_version(),
+        "sklearn": sklearn.__version__,
+        "numpy": np.__version__,
+        "joblib": joblib.__version__,
+        "pandas": pd.__version__,
+    }
 
 
 def implementation_hashes():
-    return {name: sha256(Path(__file__).parent / name) for name in ("flow_extractor.py", "streaming.py", "release.py")}
+    return {
+        name: sha256(Path(__file__).parent / name)
+        for name in ("flow_extractor.py", "streaming.py", "release.py")
+    }
 
 
 class ReleaseModel:
-    def __init__(self, classifier, features, version, flow_config=None, confidence=0.9,
-                 detector=None, detector_features=None, detector_threshold=None):
+    def __init__(
+        self,
+        classifier,
+        features,
+        version,
+        flow_config=None,
+        confidence=0.9,
+        detector=None,
+        detector_features=None,
+        detector_threshold=None,
+        unknown_score_threshold=None,
+    ):
         self.classifier = classifier
         self.features = list(features)
         self.version = version
@@ -52,6 +70,9 @@ class ReleaseModel:
         self.detector = detector
         self.detector_features = list(detector_features or [])
         self.detector_threshold = detector_threshold
+        self.unknown_score_threshold = (
+            float(unknown_score_threshold) if unknown_score_threshold is not None else None
+        )
         self.manifest = {}
         self.type_classifier = None
         self.last_timings = {}
@@ -60,7 +81,9 @@ class ReleaseModel:
         if not isinstance(flows, pd.DataFrame):
             flows = pd.DataFrame.from_records(flows)
         if flows.empty:
-            return pd.DataFrame(columns=["decision", "attack_type", "anomaly_score", "is_anomaly", "confidence", "model_version"])
+            return pd.DataFrame(
+                columns=["decision", "attack_type", "anomaly_score", "is_anomaly", "confidence", "model_version"]
+            )
         missing = sorted(set(self.features + self.detector_features) - set(flows.columns))
         if missing:
             raise BundleError(f"Missing release features: {missing}")
@@ -70,6 +93,7 @@ class ReleaseModel:
             rate = pd.to_numeric(flows.get("source flow rate"), errors="coerce")
             if rate.isna().any() or (rate < 0).any() or not np.isfinite(rate).all():
                 raise BundleError("Invalid causal source flow rate")
+
         started = time.perf_counter_ns()
         try:
             values = flows[self.features].to_numpy(dtype=np.float64, copy=True)
@@ -77,40 +101,85 @@ class ReleaseModel:
             raise BundleError("Release features must be numeric; malformed values are not silently imputed") from exc
         values[~np.isfinite(values)] = np.nan
         prepared = time.perf_counter_ns()
+
         probabilities = self.classifier.predict_proba(values)
         inferred = time.perf_counter_ns()
+
         best = probabilities.argmax(axis=1)
         labels = self.classifier.classes_[best]
         confidence = probabilities.max(axis=1)
         confident_attack = (labels != "BENIGN") & (confidence >= self.confidence)
-        score = np.zeros(len(flows))
-        anomaly = np.zeros(len(flows), dtype=bool)
+
+        classes_list = list(self.classifier.classes_)
+        if "BENIGN" in classes_list:
+            benign_idx = classes_list.index("BENIGN")
+            non_benign_score = 1.0 - probabilities[:, benign_idx]
+        else:
+            non_benign_score = np.where(labels != "BENIGN", confidence, 0.0)
+
+        unknown_by_score = np.zeros(len(flows), dtype=bool)
+        if self.unknown_score_threshold is not None:
+            unknown_by_score = (~confident_attack) & (non_benign_score >= self.unknown_score_threshold)
+
+        score = np.where(unknown_by_score, non_benign_score, 0.0)
+        anomaly = unknown_by_score.copy()
         if self.detector is not None:
             detector_values = flows[self.detector_features].to_numpy(dtype=np.float64, copy=True)
             detector_values[~np.isfinite(detector_values)] = np.nan
-            score = -self.detector.score_samples(detector_values)
-            anomaly = score >= self.detector_threshold
-        attack_type = np.where(confident_attack, labels, np.where(anomaly, "Unknown anomaly", "BENIGN"))
-        self.last_timings = {"feature_preprocessing_ms": (prepared - started) / 1e6,
-                             "classifier_inference_ms": (inferred - prepared) / 1e6}
-        return pd.DataFrame({"decision": np.where(confident_attack | anomaly, "alert", "benign"),
-                             "attack_type": attack_type, "anomaly_score": score, "is_anomaly": anomaly,
-                             "confidence": confidence, "model_version": self.version}, index=flows.index)
+            det_score = -self.detector.score_samples(detector_values)
+            det_anomaly = det_score >= self.detector_threshold
+            score = np.maximum(score, det_score)
+            anomaly = anomaly | det_anomaly
+
+        attack_type = np.where(
+            confident_attack,
+            labels,
+            np.where(anomaly, "Unknown anomaly", "BENIGN"),
+        )
+        out_confidence = np.where(unknown_by_score, non_benign_score, confidence)
+
+        self.last_timings = {
+            "feature_preprocessing_ms": (prepared - started) / 1e6,
+            "classifier_inference_ms": (inferred - prepared) / 1e6,
+        }
+        return pd.DataFrame(
+            {
+                "decision": np.where(confident_attack | anomaly, "alert", "benign"),
+                "attack_type": attack_type,
+                "anomaly_score": score,
+                "is_anomaly": anomaly,
+                "confidence": out_confidence,
+                "model_version": self.version,
+            },
+            index=flows.index,
+        )
 
     def save(self, directory, provenance, evaluation):
         directory = Path(directory)
         directory.mkdir(parents=True, exist_ok=False)
         model_path = directory / "model.joblib"
         joblib.dump(self, model_path, compress=3)
-        schema = [{"name": feature, "unit": CONTRACT[feature].unit if feature in CONTRACT else "starts/second"}
-                  for feature in self.features]
+        schema = [
+            {"name": feature, "unit": CONTRACT[feature].unit if feature in CONTRACT else "starts/second"}
+            for feature in self.features
+        ]
         manifest = {
-            "bundle_format": BUNDLE_FORMAT, "model_version": self.version, "feature_version": FEATURE_VERSION,
-            "created_unix": time.time(), "environment": environment(), "features": schema,
-            "implementation_sha256": implementation_hashes(), "classes": self.classifier.classes_.tolist(),
-            "flow_config": asdict(self.flow_config), "min_confidence": self.confidence,
-            "detector_features": self.detector_features, "detector_threshold": self.detector_threshold,
-            "model_sha256": sha256(model_path), "provenance": provenance, "evaluation": evaluation,
+            "bundle_format": BUNDLE_FORMAT,
+            "model_version": self.version,
+            "feature_version": FEATURE_VERSION,
+            "created_unix": time.time(),
+            "environment": environment(),
+            "features": schema,
+            "implementation_sha256": implementation_hashes(),
+            "classes": self.classifier.classes_.tolist(),
+            "flow_config": asdict(self.flow_config),
+            "min_confidence": self.confidence,
+            "unknown_score_threshold": self.unknown_score_threshold,
+            "detector_features": self.detector_features,
+            "detector_threshold": self.detector_threshold,
+            "model_sha256": sha256(model_path),
+            "provenance": provenance,
+            "evaluation": evaluation,
             "scope": "isolated synthetic Docker laboratory; external validation required",
         }
         (directory / "manifest.json").write_text(json.dumps(manifest, indent=2, allow_nan=False) + "\n")
@@ -128,7 +197,9 @@ class ReleaseModel:
                 raise BundleError("Feature/serving implementation differs from the evaluated release")
             for package in ("sklearn", "numpy", "joblib", "pandas"):
                 if manifest["environment"][package] != environment()[package]:
-                    raise BundleError(f"{package} version mismatch: bundle {manifest['environment'][package]}, runtime {environment()[package]}")
+                    raise BundleError(
+                        f"{package} version mismatch: bundle {manifest['environment'][package]}, runtime {environment()[package]}"
+                    )
             if manifest["environment"]["python"].split(".")[:2] != environment()["python"].split(".")[:2]:
                 raise BundleError("Python major/minor version differs from training")
             if sha256(directory / "model.joblib") != manifest["model_sha256"]:
@@ -141,7 +212,12 @@ class ReleaseModel:
                 raise BundleError("Feature ordering differs from model manifest")
             if model.version != manifest["model_version"] or asdict(model.flow_config) != manifest["flow_config"]:
                 raise BundleError("Model/configuration metadata mismatch")
-            if model.confidence != manifest["min_confidence"] or model.detector_threshold != manifest["detector_threshold"]:
+            expected_unk = manifest.get("unknown_score_threshold")
+            if (
+                model.confidence != manifest["min_confidence"]
+                or model.detector_threshold != manifest["detector_threshold"]
+                or getattr(model, "unknown_score_threshold", None) != expected_unk
+            ):
                 raise BundleError("Calibration metadata mismatch")
             if model.detector_features != manifest["detector_features"]:
                 raise BundleError("Detector feature metadata mismatch")
