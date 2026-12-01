@@ -3,7 +3,7 @@ x-traffic: &traffic
   image: netguard-lab-host:1
   build:
     context: ..
-    dockerfile: host.Dockerfile
+    dockerfile: images/host.Dockerfile
   entrypoint: ["python3", "/lab/traffic.py"]
   volumes:
     - ./traffic.py:/lab/traffic.py:ro
