@@ -1,4 +1,4 @@
-"""
+﻿"""
 General multi-day CIC-IDS2017 session builder (Monday - Friday).
 Supports block windows (ARES, LOIT, DoS), discrete intervals (Port Scan, Web),
 and safe-zone BENIGN extraction, plus manifest merging.
@@ -387,7 +387,7 @@ def merge_manifests(args):
     out = args.out.resolve()
     if out.exists():
         raise FileExistsError(f"Refusing to overwrite {out}")
-    combined = {"schema": "netguard-sessions-v2", "scope": " + ".join(scopes), "sessions": merged}
+    combined = {"schema": "netguard-sessions-v1", "scope": " + ".join(scopes), "sessions": merged}
     out.write_text(json.dumps(combined, indent=2) + "\n", encoding="utf-8")
     read_manifest(out, ROOT)
     print(f"Merged {len(merged)} sessions into {out}")
