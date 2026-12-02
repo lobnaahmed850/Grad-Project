@@ -181,6 +181,13 @@ services:
     cap_add: [NET_ADMIN]  
     entrypoint: ["sleep", "infinity"]  
     depends_on: [r3]  
+    
+  victim-tls:
+    image: vulnerables/cve-2014-0160
+    hostname: victim-tls
+    networks:
+      servers: {ipv4_address: 10.10.10.30}
+    
   
 networks:  
   lan_a:  
