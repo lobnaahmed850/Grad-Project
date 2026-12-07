@@ -1,8 +1,8 @@
 #!/bin/sh  
 # Normal traffic to a lab server, by name: HTTPS browsing, downloads, API calls,  
 # DNS lookups and SSH. Usage: benign_traffic.sh <peer name> <activities>  
-# Peers are names like web.corp.lab — TLS verification requires the name,  
-# and resolution goes through the lab DNS (10.10.10.53 via /etc/resolv.conf).  
+# Peers are names like web.corp.lab — resolution goes through the lab DNS  
+# (10.10.10.53 via /etc/resolv.conf).  
 peer="$1"  
 activities="$2"  
 base="https://$peer"  
@@ -20,7 +20,7 @@ pause() {
 }  
   
 browse() {  
-    set -- -s -o /dev/null "$base/index.html"  
+    set -- -sk -o /dev/null "$base/index.html"  
     count=$((3 + $(random_int 6)))  
     while [ "$count" -gt 0 ]; do  
         set -- "$@" -o /dev/null "$base/assets/asset_$((1 + $(random_int 12))).bin"  
@@ -33,14 +33,15 @@ download() {
     index=$(random_int 16)  
     [ "$index" -ge 13 ] && [ "$(random_int 4)" -ne 0 ] && index=$(random_int 13)  
     size=$(echo "$sizes" | awk -v i="$((index + 1))" '{ print $i }')  
-    curl -s -o /dev/null "$base/file_$size.bin"  
+    curl -sk -o /dev/null "$base/file_$size.bin"  
 }  
   
 api_calls() {  
     count=$((1 + $(random_int 4)))  
     while [ "$count" -gt 0 ]; do  
-        curl -s -o /dev/null -X POST -H 'Content-Type: application/json' \  
-            --data "{\"id\":$(random_int 1000)}" "$base/api/items"  
+        set -- -sk -o /dev/null -X POST -H 'Content-Type: application/json'  
+        set -- "$@" --data "{\"id\":$(random_int 1000)}" "$base/api/items"  
+        curl "$@"  
         pause  
         count=$((count - 1))  
     done  
@@ -49,12 +50,16 @@ api_calls() {
 dns_lookups() {  
     # Use the system resolver (the lab DNS), not the peer — that's what real clients do.  
     for name in web.corp.lab files.corp.lab db.corp.lab; do  
-        dig +short +time=1 +tries=1 "$name" > /dev/null  
+        if command -v dig >/dev/null 2>&1; then  
+            dig +short +time=1 +tries=1 "$name" > /dev/null  
+        else  
+            getent hosts "$name" > /dev/null 2>&1 || true  
+        fi  
     done  
 }  
   
 ssh_session() {  
-    ssh -o ConnectTimeout=3 "root@$peer" 'uname -a; ls -la /srv/files; cat /srv/files/file_3000.bin' > /dev/null 2>&1  
+    ssh -o ConnectTimeout=3 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o BatchMode=yes "root@$peer" 'uname -a; ls -la /srv/files; cat /srv/files/file_3000.bin' > /dev/null 2>&1 || true  
 }  
   
 i=0  

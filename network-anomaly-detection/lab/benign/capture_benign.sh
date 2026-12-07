@@ -1,30 +1,27 @@
 #!/usr/bin/env bash  
-# Generate normal traffic from lab clients toward the server farm and capture it on r1's  
-# servers-facing interface — the same vantage point the other capture scripts use.  
-# The filter keeps only traffic to/from the servers segment, which excludes multicast  
-# and other noise on the interface.  
-# Usage: lab/capture_benign.sh <name> [activities per worker] [workers per client]  
-# Writes lab/captures/<name>.pcap  
 set -euo pipefail  
-cd "$(dirname "$0")"  
+cd "$(dirname "$0")/.."  
 name="$1"  
 activities="${2:-20}"  
 workers="${3:-2}"  
 compose="docker compose"  
   
-iface=$($compose exec -T capture sh -c "ip -o -4 addr show | awk '/10\.10\.10\.2/ {print \$2}'")  
-$compose exec -d -T capture tcpdump -i "$iface" -U -s 128 -w "/captures/$name.pcap" \  
-  '(tcp or udp) and net 10.10.10.0/24'  
-sleep 1  
+BR=$(ip -o -4 addr show | awk '/inet 10\.10\.10\.1\// {print $2}')  
+[ -n "$BR" ] || { echo "ERROR: servers bridge not found"; exit 1; }  
+  
+sudo -v  
+sudo tcpdump -Z root -i "$BR" -nn -U -s0 -w "captures/$name.pcap" '(tcp or udp) and net 10.10.10.0/24' &  
+TCPDUMP_PID=$!  
+sleep 2  
   
 for _ in $(seq "$workers"); do  
-  $compose exec -T client-a1 benign_traffic.sh 10.10.10.10 "$activities" &  
-  $compose exec -T client-b1 benign_traffic.sh 10.10.10.11 "$activities" &  
+  $compose exec -T client-a1 benign_traffic.sh web.corp.lab "$activities" &  
+  $compose exec -T client-b1 benign_traffic.sh files.corp.lab "$activities" &  
 done  
 wait  
   
 sleep 1  
-$compose exec -T capture pkill -INT tcpdump  
+sudo kill -INT "$TCPDUMP_PID" 2>/dev/null || true  
 sleep 1  
-$compose exec -T capture chown "$(id -u):$(id -g)" "/captures/$name.pcap"  
+sudo chown "$(id -u):$(id -g)" "captures/$name.pcap" 2>/dev/null || true  
 ls -la "captures/$name.pcap"  
