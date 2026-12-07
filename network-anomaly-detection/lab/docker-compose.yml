@@ -45,9 +45,9 @@ services:
     volumes:  
       - ./frr/r1:/config:ro  
     networks:  
-      lan_a: {ipv4_address: 10.10.1.2}  
-      core: {ipv4_address: 10.10.2.2}  
-      servers: {ipv4_address: 10.10.10.2}  
+      core:    {ipv4_address: 10.10.2.2}    # -> eth0 
+      lan_a:   {ipv4_address: 10.10.1.2}    # -> eth1  
+      servers: {ipv4_address: 10.10.10.2}   # -> eth2 
   
   r2:  
     <<: *router  
@@ -55,8 +55,8 @@ services:
     volumes:  
       - ./frr/r2:/config:ro  
     networks:  
-      core: {ipv4_address: 10.10.2.3}  
-      lan_b: {ipv4_address: 10.10.3.2}  
+      core: {ipv4_address: 10.10.2.3}  # -> eth0
+      lan_b: {ipv4_address: 10.10.3.2}  # -> eth1
   
   r3:  
     <<: *router  
@@ -64,8 +64,8 @@ services:
     volumes:  
       - ./frr/r3:/config:ro  
     networks:  
-      core: {ipv4_address: 10.10.2.4}  
-      lan_c: {ipv4_address: 10.10.4.2}  
+      core: {ipv4_address: 10.10.2.4}  # -> eth0
+      lan_c: {ipv4_address: 10.10.4.2}  # -> eth1
   
   # Dedicated DNS for the whole lab — must start before anything resolves names.  
   dns:  

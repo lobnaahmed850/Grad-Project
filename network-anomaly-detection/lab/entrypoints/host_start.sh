@@ -16,10 +16,9 @@ if [ "$ROLE" = "db" ]; then
     su postgres -c "initdb -D /var/lib/postgresql/data" >/dev/null 2>&1 || true  
     su postgres -c "pg_ctl -D /var/lib/postgresql/data -l /tmp/pg.log start"  
     su postgres -c "psql -c \"ALTER USER postgres PASSWORD 'labpass'\""  
-    su postgres -c "psql -c \"CREATE DATABASE appdb\""  
-    # listen on all interfaces, allow lab clients  
+    su postgres -c "psql -tc \"SELECT 1 FROM pg_database WHERE datname='appdb'\"" | grep -q 1 || su postgres -c "psql -c \"CREATE DATABASE appdb\""      # listen on all interfaces, allow lab clients  
     su postgres -c "psql -c \"ALTER SYSTEM SET listen_addresses = '*'\""  
     echo "host all all 10.10.0.0/16 md5" >> /var/lib/postgresql/data/pg_hba.conf  
-    su postgres -c "pg_ctl -D /var/lib/postgresql/data reload"  
+    su postgres -c "pg_ctl -D /var/lib/postgresql/data restart -l /tmp/pg.log"  
 fi    
 exec nginx -g 'daemon off;'  

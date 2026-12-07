@@ -1,0 +1,1989 @@
+{
+  "chosen": "rf24-t32-d12-conf-0.5-unk-0.5",
+  "policy": "calibration FPR<=3%, macro detection>=70%, P95 single-flow<=15ms; maximize category macro F1",
+  "feature_version": "stream-v2-causal-start-rate",
+  "flow_config": {
+    "idle_seconds": 1.0,
+    "active_seconds": 8.0,
+    "rate_window_seconds": 1.0,
+    "max_flows": 10000,
+    "max_sources": 4096,
+    "max_rate_events": 100000
+  },
+  "candidates": {
+    "rf24-t32-d12-conf-0.5-unk-0.4": {
+      "calibration": {
+        "flows": 33658,
+        "binary_confusion_matrix": [
+          [
+            1514,
+            9
+          ],
+          [
+            43,
+            32092
+          ]
+        ],
+        "precision": 0.9997196349023395,
+        "recall": 0.9986618951299207,
+        "f1": 0.9991904850862445,
+        "false_positive_rate": 0.005909389363099146,
+        "false_negative_rate": 0.0013381048700793526,
+        "macro_detection_rate": 0.9995438004604432,
+        "category_macro_f1": 0.7962199383005384,
+        "categories": {
+          "BENIGN": {
+            "flows": 1523,
+            "detection_rate": 0.005909389363099146,
+            "correct_type_rate": 0.9940906106369009
+          },
+          "HTTP_FLOOD": {
+            "flows": 31419,
+            "detection_rate": 0.9986314013813298,
+            "correct_type_rate": 0.998440434132213
+          },
+          "PORT_SCAN": {
+            "flows": 420,
+            "detection_rate": 1.0,
+            "correct_type_rate": 1.0
+          },
+          "SLOW_HTTP": {
+            "flows": 296,
+            "detection_rate": 1.0,
+            "correct_type_rate": 1.0
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 0.9723827874116892,
+            "recall": 0.9940906106369009,
+            "f1": 0.9831168831168832,
+            "support": 1523
+          },
+          "HTTP_FLOOD": {
+            "precision": 0.9999043763745896,
+            "recall": 0.998440434132213,
+            "f1": 0.9991718690279017,
+            "support": 31419
+          },
+          "PORT_SCAN": {
+            "precision": 0.997624703087886,
+            "recall": 1.0,
+            "f1": 0.9988109393579072,
+            "support": 420
+          },
+          "SLOW_HTTP": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 296
+          },
+          "Unknown anomaly": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN",
+          "HTTP_FLOOD",
+          "PORT_SCAN",
+          "SLOW_HTTP",
+          "Unknown anomaly"
+        ],
+        "category_confusion_matrix": [
+          [
+            1514,
+            3,
+            0,
+            0,
+            6
+          ],
+          [
+            43,
+            31370,
+            1,
+            0,
+            5
+          ],
+          [
+            0,
+            0,
+            420,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            296,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "false_positive_rate_95pct_wilson": [
+          0.0031120169975215745,
+          0.01119306874287219
+        ],
+        "sessions": {
+          "calibration-benign-2000-1795274211735618350": {
+            "flows": 395,
+            "binary_confusion_matrix": [
+              [
+                395,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": null,
+            "macro_detection_rate": null,
+            "category_macro_f1": 1.0,
+            "categories": {
+              "BENIGN": {
+                "flows": 395,
+                "detection_rate": 0.0,
+                "correct_type_rate": 1.0
+              }
+            },
+            "class_metrics": {
+              "BENIGN": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 395
+              }
+            },
+            "category_confusion_labels": [
+              "BENIGN"
+            ],
+            "category_confusion_matrix": [
+              [
+                395
+              ]
+            ],
+            "false_positive_rate_95pct_wilson": [
+              -8.673617379884035e-19,
+              0.009631893964922415
+            ]
+          },
+          "calibration-benign-2017-1795274244006428442": {
+            "flows": 370,
+            "binary_confusion_matrix": [
+              [
+                369,
+                1
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.002702702702702703,
+            "false_negative_rate": null,
+            "macro_detection_rate": null,
+            "category_macro_f1": 0.4993234100135318,
+            "categories": {
+              "BENIGN": {
+                "flows": 370,
+                "detection_rate": 0.002702702702702703,
+                "correct_type_rate": 0.9972972972972973
+              }
+            },
+            "class_metrics": {
+              "BENIGN": {
+                "precision": 1.0,
+                "recall": 0.9972972972972973,
+                "f1": 0.9986468200270636,
+                "support": 370
+              },
+              "Unknown anomaly": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 0
+              }
+            },
+            "category_confusion_labels": [
+              "BENIGN",
+              "Unknown anomaly"
+            ],
+            "category_confusion_matrix": [
+              [
+                369,
+                1
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "false_positive_rate_95pct_wilson": [
+              0.0004772405361049212,
+              0.015148628816048504
+            ]
+          },
+          "calibration-benign-2034-1795274276623693784": {
+            "flows": 371,
+            "binary_confusion_matrix": [
+              [
+                369,
+                2
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.005390835579514825,
+            "false_negative_rate": null,
+            "macro_detection_rate": null,
+            "category_macro_f1": 0.3324324324324324,
+            "categories": {
+              "BENIGN": {
+                "flows": 371,
+                "detection_rate": 0.005390835579514825,
+                "correct_type_rate": 0.9946091644204852
+              }
+            },
+            "class_metrics": {
+              "BENIGN": {
+                "precision": 1.0,
+                "recall": 0.9946091644204852,
+                "f1": 0.9972972972972973,
+                "support": 371
+              },
+              "HTTP_FLOOD": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 0
+              },
+              "Unknown anomaly": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 0
+              }
+            },
+            "category_confusion_labels": [
+              "BENIGN",
+              "HTTP_FLOOD",
+              "Unknown anomaly"
+            ],
+            "category_confusion_matrix": [
+              [
+                369,
+                1,
+                1
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "false_positive_rate_95pct_wilson": [
+              0.0014795775840231538,
+              0.01944019226009234
+            ]
+          },
+          "calibration-flood-2102-1795274373799675388": {
+            "flows": 10192,
+            "binary_confusion_matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                14,
+                10178
+              ]
+            ],
+            "precision": 1.0,
+            "recall": 0.9986263736263736,
+            "f1": 0.9993127147766323,
+            "false_positive_rate": null,
+            "false_negative_rate": 0.0013736263736263737,
+            "macro_detection_rate": 0.9986263736263736,
+            "category_macro_f1": 0.3330714846818539,
+            "categories": {
+              "HTTP_FLOOD": {
+                "flows": 10192,
+                "detection_rate": 0.9986263736263736,
+                "correct_type_rate": 0.9984301412872841
+              }
+            },
+            "class_metrics": {
+              "BENIGN": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 0
+              },
+              "HTTP_FLOOD": {
+                "precision": 1.0,
+                "recall": 0.9984301412872841,
+                "f1": 0.9992144540455616,
+                "support": 10192
+              },
+              "Unknown anomaly": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 0
+              }
+            },
+            "category_confusion_labels": [
+              "BENIGN",
+              "HTTP_FLOOD",
+              "Unknown anomaly"
+            ],
+            "category_confusion_matrix": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                14,
+                10176,
+                2
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          "calibration-flood-2119-1795274405687861427": {
+            "flows": 10911,
+            "binary_confusion_matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                16,
+                10895
+              ]
+            ],
+            "precision": 1.0,
+            "recall": 0.9985335899550912,
+            "f1": 0.999266256993488,
+            "false_positive_rate": null,
+            "false_negative_rate": 0.0014664100449088076,
+            "macro_detection_rate": 0.9985335899550912,
+            "category_macro_f1": 0.3330734541007414,
+            "categories": {
+              "HTTP_FLOOD": {
+                "flows": 10911,
+                "detection_rate": 0.9985335899550912,
+                "correct_type_rate": 0.9984419393272844
+              }
+            },
+            "class_metrics": {
+              "BENIGN": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 0
+              },
+              "HTTP_FLOOD": {
+                "precision": 1.0,
+                "recall": 0.9984419393272844,
+                "f1": 0.9992203623022242,
+                "support": 10911
+              },
+              "PORT_SCAN": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 0
+              }
+            },
+            "category_confusion_labels": [
+              "BENIGN",
+              "HTTP_FLOOD",
+              "PORT_SCAN"
+            ],
+            "category_confusion_matrix": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                16,
+                10894,
+                1
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          "calibration-mixed-2051-1795274309449555488": {
+            "flows": 10703,
+            "binary_confusion_matrix": [
+              [
+                381,
+                6
+              ],
+              [
+                13,
+                10303
+              ]
+            ],
+            "precision": 0.9994179842855757,
+            "recall": 0.9987398216362932,
+            "f1": 0.9990787878787879,
+            "false_positive_rate": 0.015503875968992248,
+            "false_negative_rate": 0.001260178363706863,
+            "macro_detection_rate": 0.9987398216362932,
+            "category_macro_f1": 0.6582663971790662,
+            "categories": {
+              "BENIGN": {
+                "flows": 387,
+                "detection_rate": 0.015503875968992248,
+                "correct_type_rate": 0.9844961240310077
+              },
+              "HTTP_FLOOD": {
+                "flows": 10316,
+                "detection_rate": 0.9987398216362932,
+                "correct_type_rate": 0.9984490112446684
+              }
+            },
+            "class_metrics": {
+              "BENIGN": {
+                "precision": 0.9670050761421319,
+                "recall": 0.9844961240310077,
+                "f1": 0.9756722151088348,
+                "support": 387
+              },
+              "HTTP_FLOOD": {
+                "precision": 0.9998058629392351,
+                "recall": 0.9984490112446684,
+                "f1": 0.9991269764283636,
+                "support": 10316
+              },
+              "Unknown anomaly": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 0
+              }
+            },
+            "category_confusion_labels": [
+              "BENIGN",
+              "HTTP_FLOOD",
+              "Unknown anomaly"
+            ],
+            "category_confusion_matrix": [
+              [
+                381,
+                2,
+                4
+              ],
+              [
+                13,
+                10300,
+                3
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "false_positive_rate_95pct_wilson": [
+              0.007124335490437499,
+              0.033407685665959364
+            ]
+          },
+          "calibration-scan-2068-1795274342214192657": {
+            "flows": 152,
+            "binary_confusion_matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                152
+              ]
+            ],
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "false_positive_rate": null,
+            "false_negative_rate": 0.0,
+            "macro_detection_rate": 1.0,
+            "category_macro_f1": 1.0,
+            "categories": {
+              "PORT_SCAN": {
+                "flows": 152,
+                "detection_rate": 1.0,
+                "correct_type_rate": 1.0
+              }
+            },
+            "class_metrics": {
+              "PORT_SCAN": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 152
+              }
+            },
+            "category_confusion_labels": [
+              "PORT_SCAN"
+            ],
+            "category_confusion_matrix": [
+              [
+                152
+              ]
+            ]
+          },
+          "calibration-scan-2085-1795274357807173231": {
+            "flows": 268,
+            "binary_confusion_matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                268
+              ]
+            ],
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "false_positive_rate": null,
+            "false_negative_rate": 0.0,
+            "macro_detection_rate": 1.0,
+            "category_macro_f1": 1.0,
+            "categories": {
+              "PORT_SCAN": {
+                "flows": 268,
+                "detection_rate": 1.0,
+                "correct_type_rate": 1.0
+              }
+            },
+            "class_metrics": {
+              "PORT_SCAN": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 268
+              }
+            },
+            "category_confusion_labels": [
+              "PORT_SCAN"
+            ],
+            "category_confusion_matrix": [
+              [
+                268
+              ]
+            ]
+          },
+          "calibration-slow-2136-1795274437414839190": {
+            "flows": 144,
+            "binary_confusion_matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                144
+              ]
+            ],
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "false_positive_rate": null,
+            "false_negative_rate": 0.0,
+            "macro_detection_rate": 1.0,
+            "category_macro_f1": 1.0,
+            "categories": {
+              "SLOW_HTTP": {
+                "flows": 144,
+                "detection_rate": 1.0,
+                "correct_type_rate": 1.0
+              }
+            },
+            "class_metrics": {
+              "SLOW_HTTP": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 144
+              }
+            },
+            "category_confusion_labels": [
+              "SLOW_HTTP"
+            ],
+            "category_confusion_matrix": [
+              [
+                144
+              ]
+            ]
+          },
+          "calibration-slow-2153-1795274469319306030": {
+            "flows": 152,
+            "binary_confusion_matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                152
+              ]
+            ],
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "false_positive_rate": null,
+            "false_negative_rate": 0.0,
+            "macro_detection_rate": 1.0,
+            "category_macro_f1": 1.0,
+            "categories": {
+              "SLOW_HTTP": {
+                "flows": 152,
+                "detection_rate": 1.0,
+                "correct_type_rate": 1.0
+              }
+            },
+            "class_metrics": {
+              "SLOW_HTTP": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 152
+              }
+            },
+            "category_confusion_labels": [
+              "SLOW_HTTP"
+            ],
+            "category_confusion_matrix": [
+              [
+                152
+              ]
+            ]
+          }
+        }
+      },
+      "latency": {
+        "mean_ms": 5.466704933333333,
+        "p50_ms": 5.3119914999999995,
+        "p95_ms": 6.5242182,
+        "p99_ms": 7.0209754900000005,
+        "max_ms": 7.205102
+      }
+    },
+    "rf24-t32-d12-conf-0.5-unk-0.5": {
+      "calibration": {
+        "flows": 33658,
+        "binary_confusion_matrix": [
+          [
+            1520,
+            3
+          ],
+          [
+            48,
+            32087
+          ]
+        ],
+        "precision": 0.9999065129323776,
+        "recall": 0.9985063015403766,
+        "f1": 0.9992059166991047,
+        "false_positive_rate": 0.001969796454366382,
+        "false_negative_rate": 0.0014936984596234635,
+        "macro_detection_rate": 0.9994907540023553,
+        "category_macro_f1": 0.9953708234164134,
+        "categories": {
+          "BENIGN": {
+            "flows": 1523,
+            "detection_rate": 0.001969796454366382,
+            "correct_type_rate": 0.9980302035456337
+          },
+          "HTTP_FLOOD": {
+            "flows": 31419,
+            "detection_rate": 0.9984722620070657,
+            "correct_type_rate": 0.998440434132213
+          },
+          "PORT_SCAN": {
+            "flows": 420,
+            "detection_rate": 1.0,
+            "correct_type_rate": 1.0
+          },
+          "SLOW_HTTP": {
+            "flows": 296,
+            "detection_rate": 1.0,
+            "correct_type_rate": 1.0
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 0.9693877551020408,
+            "recall": 0.9980302035456337,
+            "f1": 0.9835004852798447,
+            "support": 1523
+          },
+          "HTTP_FLOOD": {
+            "precision": 0.9999043763745896,
+            "recall": 0.998440434132213,
+            "f1": 0.9991718690279017,
+            "support": 31419
+          },
+          "PORT_SCAN": {
+            "precision": 0.997624703087886,
+            "recall": 1.0,
+            "f1": 0.9988109393579072,
+            "support": 420
+          },
+          "SLOW_HTTP": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 296
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN",
+          "HTTP_FLOOD",
+          "PORT_SCAN",
+          "SLOW_HTTP"
+        ],
+        "category_confusion_matrix": [
+          [
+            1520,
+            3,
+            0,
+            0
+          ],
+          [
+            48,
+            31370,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            420,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            296
+          ]
+        ],
+        "false_positive_rate_95pct_wilson": [
+          0.0006701175758958657,
+          0.0057756067218963855
+        ],
+        "sessions": {
+          "calibration-benign-2000-1795274211735618350": {
+            "flows": 395,
+            "binary_confusion_matrix": [
+              [
+                395,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": null,
+            "macro_detection_rate": null,
+            "category_macro_f1": 1.0,
+            "categories": {
+              "BENIGN": {
+                "flows": 395,
+                "detection_rate": 0.0,
+                "correct_type_rate": 1.0
+              }
+            },
+            "class_metrics": {
+              "BENIGN": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 395
+              }
+            },
+            "category_confusion_labels": [
+              "BENIGN"
+            ],
+            "category_confusion_matrix": [
+              [
+                395
+              ]
+            ],
+            "false_positive_rate_95pct_wilson": [
+              -8.673617379884035e-19,
+              0.009631893964922415
+            ]
+          },
+          "calibration-benign-2017-1795274244006428442": {
+            "flows": 370,
+            "binary_confusion_matrix": [
+              [
+                370,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": null,
+            "macro_detection_rate": null,
+            "category_macro_f1": 1.0,
+            "categories": {
+              "BENIGN": {
+                "flows": 370,
+                "detection_rate": 0.0,
+                "correct_type_rate": 1.0
+              }
+            },
+            "class_metrics": {
+              "BENIGN": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 370
+              }
+            },
+            "category_confusion_labels": [
+              "BENIGN"
+            ],
+            "category_confusion_matrix": [
+              [
+                370
+              ]
+            ],
+            "false_positive_rate_95pct_wilson": [
+              0.0,
+              0.010276009946458605
+            ]
+          },
+          "calibration-benign-2034-1795274276623693784": {
+            "flows": 371,
+            "binary_confusion_matrix": [
+              [
+                370,
+                1
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0026954177897574125,
+            "false_negative_rate": null,
+            "macro_detection_rate": null,
+            "category_macro_f1": 0.4993252361673414,
+            "categories": {
+              "BENIGN": {
+                "flows": 371,
+                "detection_rate": 0.0026954177897574125,
+                "correct_type_rate": 0.9973045822102425
+              }
+            },
+            "class_metrics": {
+              "BENIGN": {
+                "precision": 1.0,
+                "recall": 0.9973045822102425,
+                "f1": 0.9986504723346828,
+                "support": 371
+              },
+              "HTTP_FLOOD": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 0
+              }
+            },
+            "category_confusion_labels": [
+              "BENIGN",
+              "HTTP_FLOOD"
+            ],
+            "category_confusion_matrix": [
+              [
+                370,
+                1
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "false_positive_rate_95pct_wilson": [
+              0.00047595374464795386,
+              0.015108229014149363
+            ]
+          },
+          "calibration-flood-2102-1795274373799675388": {
+            "flows": 10192,
+            "binary_confusion_matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                16,
+                10176
+              ]
+            ],
+            "precision": 1.0,
+            "recall": 0.9984301412872841,
+            "f1": 0.9992144540455616,
+            "false_positive_rate": null,
+            "false_negative_rate": 0.0015698587127158557,
+            "macro_detection_rate": 0.9984301412872841,
+            "category_macro_f1": 0.4996072270227808,
+            "categories": {
+              "HTTP_FLOOD": {
+                "flows": 10192,
+                "detection_rate": 0.9984301412872841,
+                "correct_type_rate": 0.9984301412872841
+              }
+            },
+            "class_metrics": {
+              "BENIGN": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 0
+              },
+              "HTTP_FLOOD": {
+                "precision": 1.0,
+                "recall": 0.9984301412872841,
+                "f1": 0.9992144540455616,
+                "support": 10192
+              }
+            },
+            "category_confusion_labels": [
+              "BENIGN",
+              "HTTP_FLOOD"
+            ],
+            "category_confusion_matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                16,
+                10176
+              ]
+            ]
+          },
+          "calibration-flood-2119-1795274405687861427": {
+            "flows": 10911,
+            "binary_confusion_matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                16,
+                10895
+              ]
+            ],
+            "precision": 1.0,
+            "recall": 0.9985335899550912,
+            "f1": 0.999266256993488,
+            "false_positive_rate": null,
+            "false_negative_rate": 0.0014664100449088076,
+            "macro_detection_rate": 0.9985335899550912,
+            "category_macro_f1": 0.3330734541007414,
+            "categories": {
+              "HTTP_FLOOD": {
+                "flows": 10911,
+                "detection_rate": 0.9985335899550912,
+                "correct_type_rate": 0.9984419393272844
+              }
+            },
+            "class_metrics": {
+              "BENIGN": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 0
+              },
+              "HTTP_FLOOD": {
+                "precision": 1.0,
+                "recall": 0.9984419393272844,
+                "f1": 0.9992203623022242,
+                "support": 10911
+              },
+              "PORT_SCAN": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 0
+              }
+            },
+            "category_confusion_labels": [
+              "BENIGN",
+              "HTTP_FLOOD",
+              "PORT_SCAN"
+            ],
+            "category_confusion_matrix": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                16,
+                10894,
+                1
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          "calibration-mixed-2051-1795274309449555488": {
+            "flows": 10703,
+            "binary_confusion_matrix": [
+              [
+                385,
+                2
+              ],
+              [
+                16,
+                10300
+              ]
+            ],
+            "precision": 0.9998058629392351,
+            "recall": 0.9984490112446684,
+            "f1": 0.9991269764283636,
+            "false_positive_rate": 0.00516795865633075,
+            "false_negative_rate": 0.0015509887553315238,
+            "macro_detection_rate": 0.9984490112446684,
+            "category_macro_f1": 0.9881421684172275,
+            "categories": {
+              "BENIGN": {
+                "flows": 387,
+                "detection_rate": 0.00516795865633075,
+                "correct_type_rate": 0.9948320413436692
+              },
+              "HTTP_FLOOD": {
+                "flows": 10316,
+                "detection_rate": 0.9984490112446684,
+                "correct_type_rate": 0.9984490112446684
+              }
+            },
+            "class_metrics": {
+              "BENIGN": {
+                "precision": 0.9600997506234414,
+                "recall": 0.9948320413436692,
+                "f1": 0.9771573604060914,
+                "support": 387
+              },
+              "HTTP_FLOOD": {
+                "precision": 0.9998058629392351,
+                "recall": 0.9984490112446684,
+                "f1": 0.9991269764283636,
+                "support": 10316
+              }
+            },
+            "category_confusion_labels": [
+              "BENIGN",
+              "HTTP_FLOOD"
+            ],
+            "category_confusion_matrix": [
+              [
+                385,
+                2
+              ],
+              [
+                16,
+                10300
+              ]
+            ],
+            "false_positive_rate_95pct_wilson": [
+              0.001418356911620752,
+              0.018645014029445912
+            ]
+          },
+          "calibration-scan-2068-1795274342214192657": {
+            "flows": 152,
+            "binary_confusion_matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                152
+              ]
+            ],
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "false_positive_rate": null,
+            "false_negative_rate": 0.0,
+            "macro_detection_rate": 1.0,
+            "category_macro_f1": 1.0,
+            "categories": {
+              "PORT_SCAN": {
+                "flows": 152,
+                "detection_rate": 1.0,
+                "correct_type_rate": 1.0
+              }
+            },
+            "class_metrics": {
+              "PORT_SCAN": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 152
+              }
+            },
+            "category_confusion_labels": [
+              "PORT_SCAN"
+            ],
+            "category_confusion_matrix": [
+              [
+                152
+              ]
+            ]
+          },
+          "calibration-scan-2085-1795274357807173231": {
+            "flows": 268,
+            "binary_confusion_matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                268
+              ]
+            ],
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "false_positive_rate": null,
+            "false_negative_rate": 0.0,
+            "macro_detection_rate": 1.0,
+            "category_macro_f1": 1.0,
+            "categories": {
+              "PORT_SCAN": {
+                "flows": 268,
+                "detection_rate": 1.0,
+                "correct_type_rate": 1.0
+              }
+            },
+            "class_metrics": {
+              "PORT_SCAN": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 268
+              }
+            },
+            "category_confusion_labels": [
+              "PORT_SCAN"
+            ],
+            "category_confusion_matrix": [
+              [
+                268
+              ]
+            ]
+          },
+          "calibration-slow-2136-1795274437414839190": {
+            "flows": 144,
+            "binary_confusion_matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                144
+              ]
+            ],
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "false_positive_rate": null,
+            "false_negative_rate": 0.0,
+            "macro_detection_rate": 1.0,
+            "category_macro_f1": 1.0,
+            "categories": {
+              "SLOW_HTTP": {
+                "flows": 144,
+                "detection_rate": 1.0,
+                "correct_type_rate": 1.0
+              }
+            },
+            "class_metrics": {
+              "SLOW_HTTP": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 144
+              }
+            },
+            "category_confusion_labels": [
+              "SLOW_HTTP"
+            ],
+            "category_confusion_matrix": [
+              [
+                144
+              ]
+            ]
+          },
+          "calibration-slow-2153-1795274469319306030": {
+            "flows": 152,
+            "binary_confusion_matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                152
+              ]
+            ],
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "false_positive_rate": null,
+            "false_negative_rate": 0.0,
+            "macro_detection_rate": 1.0,
+            "category_macro_f1": 1.0,
+            "categories": {
+              "SLOW_HTTP": {
+                "flows": 152,
+                "detection_rate": 1.0,
+                "correct_type_rate": 1.0
+              }
+            },
+            "class_metrics": {
+              "SLOW_HTTP": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 152
+              }
+            },
+            "category_confusion_labels": [
+              "SLOW_HTTP"
+            ],
+            "category_confusion_matrix": [
+              [
+                152
+              ]
+            ]
+          }
+        }
+      },
+      "latency": {
+        "mean_ms": 5.7938733,
+        "p50_ms": 5.557637,
+        "p95_ms": 7.755379399999997,
+        "p99_ms": 8.32261893,
+        "max_ms": 8.364229
+      }
+    },
+    "rf24-t32-d12-conf-0.5-unk-none": {
+      "calibration": {
+        "flows": 33658,
+        "binary_confusion_matrix": [
+          [
+            1520,
+            3
+          ],
+          [
+            48,
+            32087
+          ]
+        ],
+        "precision": 0.9999065129323776,
+        "recall": 0.9985063015403766,
+        "f1": 0.9992059166991047,
+        "false_positive_rate": 0.001969796454366382,
+        "false_negative_rate": 0.0014936984596234635,
+        "macro_detection_rate": 0.9994907540023553,
+        "category_macro_f1": 0.9953708234164134,
+        "categories": {
+          "BENIGN": {
+            "flows": 1523,
+            "detection_rate": 0.001969796454366382,
+            "correct_type_rate": 0.9980302035456337
+          },
+          "HTTP_FLOOD": {
+            "flows": 31419,
+            "detection_rate": 0.9984722620070657,
+            "correct_type_rate": 0.998440434132213
+          },
+          "PORT_SCAN": {
+            "flows": 420,
+            "detection_rate": 1.0,
+            "correct_type_rate": 1.0
+          },
+          "SLOW_HTTP": {
+            "flows": 296,
+            "detection_rate": 1.0,
+            "correct_type_rate": 1.0
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 0.9693877551020408,
+            "recall": 0.9980302035456337,
+            "f1": 0.9835004852798447,
+            "support": 1523
+          },
+          "HTTP_FLOOD": {
+            "precision": 0.9999043763745896,
+            "recall": 0.998440434132213,
+            "f1": 0.9991718690279017,
+            "support": 31419
+          },
+          "PORT_SCAN": {
+            "precision": 0.997624703087886,
+            "recall": 1.0,
+            "f1": 0.9988109393579072,
+            "support": 420
+          },
+          "SLOW_HTTP": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 296
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN",
+          "HTTP_FLOOD",
+          "PORT_SCAN",
+          "SLOW_HTTP"
+        ],
+        "category_confusion_matrix": [
+          [
+            1520,
+            3,
+            0,
+            0
+          ],
+          [
+            48,
+            31370,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            420,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            296
+          ]
+        ],
+        "false_positive_rate_95pct_wilson": [
+          0.0006701175758958657,
+          0.0057756067218963855
+        ],
+        "sessions": {
+          "calibration-benign-2000-1795274211735618350": {
+            "flows": 395,
+            "binary_confusion_matrix": [
+              [
+                395,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": null,
+            "macro_detection_rate": null,
+            "category_macro_f1": 1.0,
+            "categories": {
+              "BENIGN": {
+                "flows": 395,
+                "detection_rate": 0.0,
+                "correct_type_rate": 1.0
+              }
+            },
+            "class_metrics": {
+              "BENIGN": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 395
+              }
+            },
+            "category_confusion_labels": [
+              "BENIGN"
+            ],
+            "category_confusion_matrix": [
+              [
+                395
+              ]
+            ],
+            "false_positive_rate_95pct_wilson": [
+              -8.673617379884035e-19,
+              0.009631893964922415
+            ]
+          },
+          "calibration-benign-2017-1795274244006428442": {
+            "flows": 370,
+            "binary_confusion_matrix": [
+              [
+                370,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": null,
+            "macro_detection_rate": null,
+            "category_macro_f1": 1.0,
+            "categories": {
+              "BENIGN": {
+                "flows": 370,
+                "detection_rate": 0.0,
+                "correct_type_rate": 1.0
+              }
+            },
+            "class_metrics": {
+              "BENIGN": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 370
+              }
+            },
+            "category_confusion_labels": [
+              "BENIGN"
+            ],
+            "category_confusion_matrix": [
+              [
+                370
+              ]
+            ],
+            "false_positive_rate_95pct_wilson": [
+              0.0,
+              0.010276009946458605
+            ]
+          },
+          "calibration-benign-2034-1795274276623693784": {
+            "flows": 371,
+            "binary_confusion_matrix": [
+              [
+                370,
+                1
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0026954177897574125,
+            "false_negative_rate": null,
+            "macro_detection_rate": null,
+            "category_macro_f1": 0.4993252361673414,
+            "categories": {
+              "BENIGN": {
+                "flows": 371,
+                "detection_rate": 0.0026954177897574125,
+                "correct_type_rate": 0.9973045822102425
+              }
+            },
+            "class_metrics": {
+              "BENIGN": {
+                "precision": 1.0,
+                "recall": 0.9973045822102425,
+                "f1": 0.9986504723346828,
+                "support": 371
+              },
+              "HTTP_FLOOD": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 0
+              }
+            },
+            "category_confusion_labels": [
+              "BENIGN",
+              "HTTP_FLOOD"
+            ],
+            "category_confusion_matrix": [
+              [
+                370,
+                1
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "false_positive_rate_95pct_wilson": [
+              0.00047595374464795386,
+              0.015108229014149363
+            ]
+          },
+          "calibration-flood-2102-1795274373799675388": {
+            "flows": 10192,
+            "binary_confusion_matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                16,
+                10176
+              ]
+            ],
+            "precision": 1.0,
+            "recall": 0.9984301412872841,
+            "f1": 0.9992144540455616,
+            "false_positive_rate": null,
+            "false_negative_rate": 0.0015698587127158557,
+            "macro_detection_rate": 0.9984301412872841,
+            "category_macro_f1": 0.4996072270227808,
+            "categories": {
+              "HTTP_FLOOD": {
+                "flows": 10192,
+                "detection_rate": 0.9984301412872841,
+                "correct_type_rate": 0.9984301412872841
+              }
+            },
+            "class_metrics": {
+              "BENIGN": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 0
+              },
+              "HTTP_FLOOD": {
+                "precision": 1.0,
+                "recall": 0.9984301412872841,
+                "f1": 0.9992144540455616,
+                "support": 10192
+              }
+            },
+            "category_confusion_labels": [
+              "BENIGN",
+              "HTTP_FLOOD"
+            ],
+            "category_confusion_matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                16,
+                10176
+              ]
+            ]
+          },
+          "calibration-flood-2119-1795274405687861427": {
+            "flows": 10911,
+            "binary_confusion_matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                16,
+                10895
+              ]
+            ],
+            "precision": 1.0,
+            "recall": 0.9985335899550912,
+            "f1": 0.999266256993488,
+            "false_positive_rate": null,
+            "false_negative_rate": 0.0014664100449088076,
+            "macro_detection_rate": 0.9985335899550912,
+            "category_macro_f1": 0.3330734541007414,
+            "categories": {
+              "HTTP_FLOOD": {
+                "flows": 10911,
+                "detection_rate": 0.9985335899550912,
+                "correct_type_rate": 0.9984419393272844
+              }
+            },
+            "class_metrics": {
+              "BENIGN": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 0
+              },
+              "HTTP_FLOOD": {
+                "precision": 1.0,
+                "recall": 0.9984419393272844,
+                "f1": 0.9992203623022242,
+                "support": 10911
+              },
+              "PORT_SCAN": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 0
+              }
+            },
+            "category_confusion_labels": [
+              "BENIGN",
+              "HTTP_FLOOD",
+              "PORT_SCAN"
+            ],
+            "category_confusion_matrix": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                16,
+                10894,
+                1
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          "calibration-mixed-2051-1795274309449555488": {
+            "flows": 10703,
+            "binary_confusion_matrix": [
+              [
+                385,
+                2
+              ],
+              [
+                16,
+                10300
+              ]
+            ],
+            "precision": 0.9998058629392351,
+            "recall": 0.9984490112446684,
+            "f1": 0.9991269764283636,
+            "false_positive_rate": 0.00516795865633075,
+            "false_negative_rate": 0.0015509887553315238,
+            "macro_detection_rate": 0.9984490112446684,
+            "category_macro_f1": 0.9881421684172275,
+            "categories": {
+              "BENIGN": {
+                "flows": 387,
+                "detection_rate": 0.00516795865633075,
+                "correct_type_rate": 0.9948320413436692
+              },
+              "HTTP_FLOOD": {
+                "flows": 10316,
+                "detection_rate": 0.9984490112446684,
+                "correct_type_rate": 0.9984490112446684
+              }
+            },
+            "class_metrics": {
+              "BENIGN": {
+                "precision": 0.9600997506234414,
+                "recall": 0.9948320413436692,
+                "f1": 0.9771573604060914,
+                "support": 387
+              },
+              "HTTP_FLOOD": {
+                "precision": 0.9998058629392351,
+                "recall": 0.9984490112446684,
+                "f1": 0.9991269764283636,
+                "support": 10316
+              }
+            },
+            "category_confusion_labels": [
+              "BENIGN",
+              "HTTP_FLOOD"
+            ],
+            "category_confusion_matrix": [
+              [
+                385,
+                2
+              ],
+              [
+                16,
+                10300
+              ]
+            ],
+            "false_positive_rate_95pct_wilson": [
+              0.001418356911620752,
+              0.018645014029445912
+            ]
+          },
+          "calibration-scan-2068-1795274342214192657": {
+            "flows": 152,
+            "binary_confusion_matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                152
+              ]
+            ],
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "false_positive_rate": null,
+            "false_negative_rate": 0.0,
+            "macro_detection_rate": 1.0,
+            "category_macro_f1": 1.0,
+            "categories": {
+              "PORT_SCAN": {
+                "flows": 152,
+                "detection_rate": 1.0,
+                "correct_type_rate": 1.0
+              }
+            },
+            "class_metrics": {
+              "PORT_SCAN": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 152
+              }
+            },
+            "category_confusion_labels": [
+              "PORT_SCAN"
+            ],
+            "category_confusion_matrix": [
+              [
+                152
+              ]
+            ]
+          },
+          "calibration-scan-2085-1795274357807173231": {
+            "flows": 268,
+            "binary_confusion_matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                268
+              ]
+            ],
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "false_positive_rate": null,
+            "false_negative_rate": 0.0,
+            "macro_detection_rate": 1.0,
+            "category_macro_f1": 1.0,
+            "categories": {
+              "PORT_SCAN": {
+                "flows": 268,
+                "detection_rate": 1.0,
+                "correct_type_rate": 1.0
+              }
+            },
+            "class_metrics": {
+              "PORT_SCAN": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 268
+              }
+            },
+            "category_confusion_labels": [
+              "PORT_SCAN"
+            ],
+            "category_confusion_matrix": [
+              [
+                268
+              ]
+            ]
+          },
+          "calibration-slow-2136-1795274437414839190": {
+            "flows": 144,
+            "binary_confusion_matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                144
+              ]
+            ],
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "false_positive_rate": null,
+            "false_negative_rate": 0.0,
+            "macro_detection_rate": 1.0,
+            "category_macro_f1": 1.0,
+            "categories": {
+              "SLOW_HTTP": {
+                "flows": 144,
+                "detection_rate": 1.0,
+                "correct_type_rate": 1.0
+              }
+            },
+            "class_metrics": {
+              "SLOW_HTTP": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 144
+              }
+            },
+            "category_confusion_labels": [
+              "SLOW_HTTP"
+            ],
+            "category_confusion_matrix": [
+              [
+                144
+              ]
+            ]
+          },
+          "calibration-slow-2153-1795274469319306030": {
+            "flows": 152,
+            "binary_confusion_matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                152
+              ]
+            ],
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "false_positive_rate": null,
+            "false_negative_rate": 0.0,
+            "macro_detection_rate": 1.0,
+            "category_macro_f1": 1.0,
+            "categories": {
+              "SLOW_HTTP": {
+                "flows": 152,
+                "detection_rate": 1.0,
+                "correct_type_rate": 1.0
+              }
+            },
+            "class_metrics": {
+              "SLOW_HTTP": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 152
+              }
+            },
+            "category_confusion_labels": [
+              "SLOW_HTTP"
+            ],
+            "category_confusion_matrix": [
+              [
+                152
+              ]
+            ]
+          }
+        }
+      },
+      "latency": {
+        "mean_ms": 6.1016364,
+        "p50_ms": 6.0069455000000005,
+        "p95_ms": 7.635933199999999,
+        "p99_ms": 7.72478411,
+        "max_ms": 7.741007
+      }
+    }
+  },
+  "calibration_overlap": {
+    "reference_rows": 57556,
+    "target_rows": 50013,
+    "overlap_rows": 16355,
+    "novel_rows": 33658,
+    "rounding_decimals": 3,
+    "policy": "primary metrics exclude signed-log1p feature fingerprints rounded to 3 decimals matching earlier roles",
+    "limitation": "quantized near-duplicate screening is not an exhaustive nearest-neighbor search"
+  },
+  "environment": {
+    "python": "3.11.9",
+    "sklearn": "1.9.1",
+    "numpy": "2.4.6",
+    "joblib": "1.5.3",
+    "pandas": "3.0.6"
+  },
+  "selection_completed_unix": 1796032702.114472,
+  "test_used_for_selection": false
+}

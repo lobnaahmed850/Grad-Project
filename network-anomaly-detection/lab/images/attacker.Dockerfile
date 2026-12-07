@@ -19,3 +19,4 @@ COPY attacks/wordlists /wordlists
 COPY entrypoints/attacker_start.sh /usr/local/bin/
 RUN chmod +x /usr/local/bin/attacker_start.sh  
 ENTRYPOINT ["/usr/local/bin/attacker_start.sh"]  
+
