@@ -8,10 +8,11 @@ source "$(dirname "$0")/lib_capture.sh"
 prefix="$1"
 victim=10.10.10.11
 init_capture
+pick_attacker
 
 echo "== PortScan: nmap SYN scan over 10,000 ports =="
 start_capture "${prefix}_scan"
-$compose exec -T attacker nmap -sS -p1-10000 --host-timeout 120s -T4 "$victim" || true
+$compose exec -T "$attacker" nmap -sS -p1-10000 --host-timeout 120s -T4 "$victim" || true
 stop_capture "${prefix}_scan"
 
 echo "done: lab/captures/${prefix}_scan.pcap"  

@@ -1,27 +1,25 @@
-#!/usr/bin/env bash  
-set -euo pipefail  
-cd "$(dirname "$0")/.."  
-name="$1"  
-activities="${2:-20}"  
-workers="${3:-2}"  
-compose="docker compose"  
-  
-BR=$(ip -o -4 addr show | awk '/inet 10\.10\.10\.1\// {print $2}')  
-[ -n "$BR" ] || { echo "ERROR: servers bridge not found"; exit 1; }  
-  
-sudo -v  
-sudo tcpdump -Z root -i "$BR" -nn -U -s0 -w "captures/$name.pcap" '(tcp or udp) and net 10.10.10.0/24' &  
-TCPDUMP_PID=$!  
-sleep 2  
-  
-for _ in $(seq "$workers"); do  
-  $compose exec -T client-a1 benign_traffic.sh web.corp.lab "$activities" &  
-  $compose exec -T client-b1 benign_traffic.sh files.corp.lab "$activities" &  
-done  
-wait  
-  
-sleep 1  
-sudo kill -INT "$TCPDUMP_PID" 2>/dev/null || true  
-sleep 1  
-sudo chown "$(id -u):$(id -g)" "captures/$name.pcap" 2>/dev/null || true  
-ls -la "captures/$name.pcap"  
+#!/usr/bin/env bash
+# Benign capture: each worker picks a random client (any LAN, Alpine or Debian) and a random
+# server, recorded at the same point and with the same settings as the attack captures
+# (capture sidecar on r1's servers-facing interface, full packets), so recording method,
+# source LAN and OS can't separate benign from attack.
+# Usage: benign/capture_benign.sh <name> [activities per worker] [workers]
+#   -> writes lab/captures/<name>.pcap
+set -euo pipefail
+source "$(dirname "$0")/../attacks/lib_capture.sh"
+name="$1"
+activities="${2:-20}"
+workers="${3:-4}"
+BACKGROUND=0
+init_capture
+
+start_capture "$name"
+for _ in $(seq "$workers"); do
+  src="${benign_clients[RANDOM % ${#benign_clients[@]}]}"
+  peer="${benign_peers[RANDOM % ${#benign_peers[@]}]}"
+  echo "  $src -> $peer"
+  $compose exec -T "$src" benign_traffic.sh "$peer" "$activities" &
+done
+wait
+sleep 1
+stop_capture "$name"

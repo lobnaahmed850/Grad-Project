@@ -11,7 +11,7 @@ cd "$(dirname "$0")"
 delay="${1:-250us}"  
 rate="${2:-100mbit}"  
   
-for service in server-a server-b server-c attacker client-a1 client-a2 client-b1 client-c1 capture r2-tools r3-tools; do  
+for service in server-a server-b server-c attacker attacker-b attacker-c client-a1 client-a2 client-a3 client-b1 client-b2 client-c1 client-c2 capture r2-tools r3-tools; do  
   docker compose exec -T "$service" sh -c '  
     for iface in $(ip -o link show | awk -F": " "\$2 != \"lo\" {print \$2}" | cut -d@ -f1); do  
       ethtool -K "$iface" tso off gso off gro off 2>/dev/null || true  

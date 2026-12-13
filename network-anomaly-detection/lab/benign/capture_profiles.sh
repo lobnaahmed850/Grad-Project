@@ -6,13 +6,13 @@ set -euo pipefail
 cd "$(dirname "$0")"
 activities="${1:-200}"
 
-./set_link.sh 250us 100mbit
+../entrypoints/set_link.sh 250us 100mbit
 ./capture_benign.sh benign_lan "$activities" 2
 
-./set_link.sh 2ms 50mbit
+../entrypoints/set_link.sh 2ms 50mbit
 ./capture_benign.sh benign_wan "$activities" 2
 
-./set_link.sh 10ms 10mbit
+../entrypoints/set_link.sh 10ms 10mbit
 ./capture_benign.sh benign_slow "$activities" 2
 
-./set_link.sh 250us 100mbit
+../entrypoints/set_link.sh 250us 100mbit

@@ -7,6 +7,15 @@ cd "$(dirname "$0")"
 echo "=== 1. Starting containers ==="  
 docker compose up -d  
   
+echo "=== 1b. Allow routing between lab subnets ==="
+# Docker drops traffic on an internal network whose destination is outside that network's own
+# subnet. The lab routes between its subnets through r1-r3, so without this only same-subnet
+# traffic works (lan_b/lan_c never reach the servers; OSPF hellos to 224.0.0.5 are dropped).
+# Scoped to lab addresses only; nothing gains a route out of the lab.
+for dst in 10.10.0.0/16 224.0.0.0/24; do
+  iptables -C DOCKER-USER -s 10.10.0.0/16 -d "$dst" -j ACCEPT 2>/dev/null || iptables -I DOCKER-USER -s 10.10.0.0/16 -d "$dst" -j ACCEPT
+done
+
 echo "=== 2. Host networking for Windows segment (10.10.50.0/24) ==="  
 HOST_NIC=ens160   # host-only adapter toward the Windows VM — verify with: ip link show  
   

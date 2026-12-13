@@ -62,15 +62,45 @@ ssh_session() {
     ssh -o ConnectTimeout=3 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o BatchMode=yes "root@$peer" 'uname -a; ls -la /srv/files; cat /srv/files/file_3000.bin' > /dev/null 2>&1 || true  
 }  
   
-i=0  
-while [ "$i" -lt "$activities" ]; do  
-    case "$(random_int 10)" in  
-        0|1|2) browse ;;  
-        3|4|5) download ;;  
-        6|7) api_calls ;;  
-        8) dns_lookups ;;  
-        9) ssh_session ;;  
-    esac  
+# FTP, SMB and Postgres are also attacked, so benign traffic must use them too; otherwise any
+# flow to these services is an attack by construction. These services live on fixed hosts.
+# A real user sometimes mistypes a password once before getting it right: a benign
+# failed login, so a single failure is not by itself a brute-force signal.
+ftp_session() {
+    if [ "$(random_int 5)" -eq 0 ]; then
+        curl -s --max-time 10 -o /dev/null "ftp://labuser:Pass12@files.corp.lab/" || true
+        pause
+    fi
+    curl -s --max-time 20 -o /dev/null "ftp://labuser:Pass123@files.corp.lab/" || true
+}
+
+smb_session() {
+    command -v smbclient >/dev/null 2>&1 || return 0
+    smbclient //files.corp.lab/files -N -c "ls; get file_$(echo 3000 12000 50000 | awk -v i="$(( $(random_int 3) + 1 ))" '{ print $i }').bin /dev/null" > /dev/null 2>&1 || true
+}
+
+db_session() {
+    command -v psql >/dev/null 2>&1 || return 0
+    if [ "$(random_int 5)" -eq 0 ]; then
+        PGCONNECT_TIMEOUT=5 PGPASSWORD=labpas psql -h db.corp.lab -U postgres -d appdb -c 'select 1;' > /dev/null 2>&1 || true
+        pause
+    fi
+    PGCONNECT_TIMEOUT=5 PGPASSWORD=labpass psql -h db.corp.lab -U postgres -d appdb \
+        -c 'select now(), count(*) from pg_stat_activity;' > /dev/null 2>&1 || true
+}
+
+i=0
+while [ "$i" -lt "$activities" ]; do
+    case "$(random_int 13)" in
+        0|1|2) browse ;;
+        3|4|5) download ;;
+        6|7) api_calls ;;
+        8) dns_lookups ;;
+        9) ssh_session ;;
+        10) ftp_session ;;
+        11) smb_session ;;
+        12) db_session ;;
+    esac
     pause  
     i=$((i + 1))  
 done  

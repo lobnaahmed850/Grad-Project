@@ -13,7 +13,7 @@ RUN ssh-keygen -A \
     && mkdir -p /root/.ssh /srv/files/assets \  
     && printf 'StrictHostKeyChecking no\nUserKnownHostsFile /dev/null\nLogLevel ERROR\n' > /root/.ssh/config \  
     && sed -i 's/^root:!:/root::/' /etc/shadow \
-    && printf 'PasswordAuthentication yes\nPermitRootLogin no\n' >> /etc/ssh/sshd_config 
+    && printf 'PasswordAuthentication yes\nPermitRootLogin prohibit-password\n' >> /etc/ssh/sshd_config 
 COPY certs/lab_key.pub /root/.ssh/authorized_keys 
 RUN chmod 600 /root/.ssh/authorized_keys  
 # Throwaway low-privilege account with a deliberately weak, publicly-documented password.

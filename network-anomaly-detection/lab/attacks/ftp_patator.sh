@@ -11,10 +11,11 @@ source "$(dirname "$0")/lib_capture.sh"
 prefix="$1"
 victim=10.10.10.11
 init_capture
+pick_attacker
 
 echo "== FTP-Patator: ftp-brute over $(wc -l < attacks/wordlists/users.txt) users x $(wc -l < attacks/wordlists/passwords.txt) passwords =="
 start_capture "${prefix}_ftp_patator"
-$compose exec -T attacker nmap -p21 --script ftp-brute \
+$compose exec -T "$attacker" nmap -p21 --script ftp-brute \
   --script-args "userdb=/wordlists/users.txt,passdb=/wordlists/passwords.txt,ftp-brute.timeout=4s" \
   --script-timeout 180s "$victim" || true
 stop_capture "${prefix}_ftp_patator"

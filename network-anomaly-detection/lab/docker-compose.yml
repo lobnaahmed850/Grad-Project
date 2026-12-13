@@ -34,9 +34,18 @@ x-client: &client
   image: netguard-lab-client:1  
   build:  
     context: .  
-    dockerfile: images/client.Dockerfile  
-  cap_add: [NET_ADMIN]  
-  dns: [10.10.10.53]  
+    dockerfile: images/client.Dockerfile
+  cap_add: [NET_ADMIN]
+  dns: [10.10.10.53]
+
+# Debian client image — same role and script as the Alpine client, different TCP stack.
+x-client-debian: &client-debian
+  image: netguard-lab-client-debian:1
+  build:
+    context: .
+    dockerfile: images/client-debian.Dockerfile
+  cap_add: [NET_ADMIN]
+  dns: [10.10.10.53]
   
 services:  
   r1:  
@@ -119,7 +128,35 @@ services:
     environment:  
       GATEWAY: 10.10.1.2  
     networks:  
-      lan_a: {ipv4_address: 10.10.1.11}  
+      lan_a: {ipv4_address: 10.10.1.11}
+
+  # One attacker per LAN, so attacks don't always come from the one LAN that skips the shaped
+  # core links. Scripts pick one at random per run (override with ATTACKER=<service>).
+  attacker-b:
+    build:
+      context: .
+      dockerfile: images/attacker.Dockerfile
+    image: netguard-lab-attacker:1
+    hostname: attacker-b
+    cap_add: [NET_ADMIN, NET_RAW]
+    dns: [10.10.10.53]
+    environment:
+      GATEWAY: 10.10.3.2
+    networks:
+      lan_b: {ipv4_address: 10.10.3.11}
+
+  attacker-c:
+    build:
+      context: .
+      dockerfile: images/attacker.Dockerfile
+    image: netguard-lab-attacker:1
+    hostname: attacker-c
+    cap_add: [NET_ADMIN, NET_RAW]
+    dns: [10.10.10.53]
+    environment:
+      GATEWAY: 10.10.4.2
+    networks:
+      lan_c: {ipv4_address: 10.10.4.11}
   
   # Clients — sources of benign traffic only. They run the client image (no services);  
   # traffic is driven into them with compose exec.  
@@ -153,7 +190,33 @@ services:
     environment:  
       GATEWAY: 10.10.4.2  
     networks:  
-      lan_c: {ipv4_address: 10.10.4.20}  
+      lan_c: {ipv4_address: 10.10.4.20}
+
+  # Debian benign clients, one per LAN. The attackers run Debian and the other clients Alpine,
+  # so without these the TCP stack alone would identify the attacker.
+  client-a3:
+    <<: *client-debian
+    hostname: client-a3
+    environment:
+      GATEWAY: 10.10.1.2
+    networks:
+      lan_a: {ipv4_address: 10.10.1.22}
+
+  client-b2:
+    <<: *client-debian
+    hostname: client-b2
+    environment:
+      GATEWAY: 10.10.3.2
+    networks:
+      lan_b: {ipv4_address: 10.10.3.21}
+
+  client-c2:
+    <<: *client-debian
+    hostname: client-c2
+    environment:
+      GATEWAY: 10.10.4.2
+    networks:
+      lan_c: {ipv4_address: 10.10.4.21}
   
   # Shares r1's network interfaces, so it sees all traffic crossing r1 — both the  
   # core transit links and the servers-facing interface where the farm is attached.  

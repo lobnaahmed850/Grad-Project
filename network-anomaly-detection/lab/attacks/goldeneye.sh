@@ -13,10 +13,11 @@ duration="${2:-30}"
 workers="${3:-20}"
 victim=10.10.10.10
 init_capture
+pick_attacker
 
 echo "== GoldenEye: HTTP keep-alive flood, $workers workers, ${duration}s =="
 start_capture "${prefix}_goldeneye"
-$compose exec -T attacker bash -c '
+$compose exec -T "$attacker" bash -c '
   ua_list=(
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) GoldenEye/$RANDOM"
     "Mozilla/5.0 (X11; Linux x86_64) GoldenEye/$RANDOM"

