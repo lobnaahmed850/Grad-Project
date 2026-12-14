@@ -1,0 +1,11 @@
+BENIGN        ×8   — vary: capture_benign.sh vs capture_benign_multi.sh, link profiles, worker counts  
+PORT_SCAN     ×4   — vary: ATTACKER per LAN, BACKGROUND 0/1  
+FTP_PATATOR   ×4   — vary: ATTACKER, BACKGROUND  
+SSH_PATATOR   ×5   — vary: ATTACKER, BACKGROUND  
+SLOWLORIS     ×3   — vary: ATTACKER, BACKGROUND  
+SLOWHTTPTEST  ×3  
+HULK          ×4   — vary: duration 20/40s, workers 10/30  
+GOLDENEYE     ×4  
+DDOS          ×4   — vary: which attacker set, BACKGROUND  
+HEARTBLEED    ×6+  — rare class, needs more sessions (roadmap B2 warning)  
+MIXED         ×6   — benign + one attack overlapping in the same pcap, per-actor labels  

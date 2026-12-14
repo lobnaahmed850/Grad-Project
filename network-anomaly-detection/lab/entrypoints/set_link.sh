@@ -23,7 +23,8 @@ done
 for pair in capture:10.10.2.2 r2-tools:10.10.2.3 r3-tools:10.10.2.4; do  
   service="${pair%%:*}"  
   address="${pair##*:}"  
-  iface=$(docker compose exec -T "$service" sh -c "ip -o -4 addr show | awk '/$address/ {print \$2}'")  
+  iface=$(docker compose exec -T "$service" sh -c "ip -o -4 addr show | grep ' ${address}/' | awk '{print \$2}' | cut -d@ -f1")  
+  [ -n "$iface" ] || { echo "ERROR: no iface with $address on $service"; exit 1; }  
   docker compose exec -T "$service" tc qdisc replace dev "$iface" root netem delay "$delay" rate "$rate"  
   docker compose exec -T "$service" tc qdisc show dev "$iface"  
 done  
