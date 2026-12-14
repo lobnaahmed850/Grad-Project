@@ -5,19 +5,22 @@
 # (10.10.10.53 via /etc/resolv.conf).  
 peer="$1"  
 activities="$2"  
-base="https://$peer"  
-sizes="300 800 1500 3000 6000 12000 25000 50000 100000 200000 500000 1000000 2000000 5000000 10000000 20000000"  
-  
-random_int() {  
-    echo $(( $(od -An -N4 -tu4 /dev/urandom) % $1 ))  
-}  
-  
-pause() {  
-    case "$(random_int 10)" in  
-        0) sleep "$((1 + $(random_int 4)))" ;;  
-        *) sleep "0.$((1 + $(random_int 9)))" ;;  
-    esac  
-}  
+sizes="300 800 1500 3000 6000 12000 25000 50000 100000 200000 500000 1000000 2000000 5000000 10000000 20000000"
+
+random_int() {
+    echo $(( $(od -An -N4 -tu4 /dev/urandom) % $1 ))
+}
+
+# Each session uses plain HTTP or HTTPS; real intranets have both.
+if [ "$(random_int 3)" -eq 0 ]; then base="http://$peer"; else base="https://$peer"; fi
+
+# Think time is heavy-tailed, like real users: mostly short, sometimes long, occasionally very long.
+pause() {
+    r=$(random_int 100)
+    if [ "$r" -lt 60 ]; then sleep "0.$((1 + $(random_int 9)))"
+    elif [ "$r" -lt 90 ]; then sleep "$((1 + $(random_int 4)))"
+    else sleep "$((5 + $(random_int 11)))"; fi
+}
   
 browse() {  
     set -- -sk -o /dev/null "$base/index.html"  
@@ -89,9 +92,49 @@ db_session() {
         -c 'select now(), count(*) from pg_stat_activity;' > /dev/null 2>&1 || true
 }
 
+# Hard negatives: legitimate activity that resembles an attack, so the model learns the
+# difference instead of flagging anything busy, slow or failed.
+# Burst: a script or CI job firing many quick API requests over a few kept-alive connections.
+burst() {
+    n=$((20 + $(random_int 80)))
+    j=0
+    while [ "$j" -lt 4 ]; do
+        set -- -sk
+        k=0
+        while [ "$k" -lt $((n / 4)) ]; do set -- "$@" -o /dev/null "$base/api/items?id=$k"; k=$((k + 1)); done
+        curl "$@" &
+        j=$((j + 1))
+    done
+    wait
+}
+
+# Monitoring: a health check touching several services on one server (a little like a scan).
+monitor() {
+    curl -sk -o /dev/null --max-time 3 "https://$peer/" || true
+    curl -s -o /dev/null --max-time 3 "http://$peer/" || true
+    ssh-keyscan -T 3 "$peer" > /dev/null 2>&1 || true
+    curl -s -o /dev/null --max-time 3 "ftp://files.corp.lab/" || true
+    if command -v smbclient >/dev/null 2>&1; then smbclient -L "//files.corp.lab" -N > /dev/null 2>&1 || true; fi
+}
+
+# Slow client: a large download over a throttled connection (a little like slow read).
+slow_download() {
+    curl -sk -o /dev/null --max-time 90 --limit-rate "$((5 + $(random_int 45)))k" "$base/file_2000000.bin" || true
+}
+
+# Long-lived session: SSH that stays open with occasional small output (a little like slowloris).
+long_ssh() {
+    n=$((3 + $(random_int 10)))
+    ssh -o ConnectTimeout=3 -o BatchMode=yes "root@$peer" "i=0; while [ \$i -lt $n ]; do uptime; sleep 5; i=\$((i+1)); done" > /dev/null 2>&1 || true
+}
+
 i=0
 while [ "$i" -lt "$activities" ]; do
-    case "$(random_int 13)" in
+    case "$(random_int 17)" in
+        13) burst ;;
+        14) monitor ;;
+        15) slow_download ;;
+        16) long_ssh ;;
         0|1|2) browse ;;
         3|4|5) download ;;
         6|7) api_calls ;;

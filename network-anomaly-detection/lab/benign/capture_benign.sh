@@ -11,7 +11,8 @@ name="$1"
 activities="${2:-20}"  
 workers="${3:-4}"  
 BACKGROUND=0  
-init_capture  
+init_capture
+param label BENIGN
   
 start_capture "$name"  
 pool=("${benign_clients[@]}")  
@@ -23,7 +24,7 @@ for _ in $(seq "$workers"); do
   peer="${benign_peers[RANDOM % ${#benign_peers[@]}]}"  
   register_actor "captures/${name}.actors.txt" "$src" BENIGN  
   echo "  $src -> $peer"  
-  $compose exec -d -T "$src" benign_traffic.sh "$peer" "$activities"  
+  $compose exec -T "$src" benign_traffic.sh "$peer" "$activities" &   # not -d: `wait` below must wait for it
 done   
 wait  
 sleep 1  

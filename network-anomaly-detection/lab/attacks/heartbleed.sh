@@ -19,6 +19,7 @@ rounds=5          # probe rounds
 probe_pause=4     # seconds between rounds
 
 pick_attacker
+param label HEARTBLEED
 echo "===== PRE-FLIGHT ====="
 $compose exec -T "$attacker" getent hosts "$victim_dns" >/dev/null || { echo "ERROR: $victim_dns does not resolve; check dns container"; exit 1; }
 $compose exec -T "$attacker" nmap -Pn -p"$victim_port" "$victim_ip" | grep -q "open" || { echo "ERROR: $victim_ip:$victim_port not reachable"; exit 1; }

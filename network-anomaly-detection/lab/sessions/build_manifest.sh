@@ -3,7 +3,7 @@
 cd "$(dirname "$0")/.."  
   
 out="sessions/manifest.csv"  
-echo "session_id,label,attacker,attacker_ip,benign_actors,timestamp,link_profile" > "$out"  
+echo "session_id,label,attacker,attacker_ip,benign_actors,timestamp,link_profile,seed" > "$out"
   
 for pcap in captures/sess_*.pcap; do  
   base="${pcap%.pcap}"  
@@ -11,9 +11,14 @@ for pcap in captures/sess_*.pcap; do
   actors_file="${base}.actors.txt"  
   link_file="${base}.link.txt"  
   
-  # label from filename suffix  
+  # label: the family the script recorded in <name>.params; older sessions fall back to the file name
   label=$(echo "$sid" | sed -E 's/^sess_[a-z]+[0-9]*[ab]?_?//; s/^sess_[a-z0-9]+$/BENIGN/' | tr 'a-z' 'A-Z')  
-  [ -z "$label" ] && label="BENIGN"  
+  [ -z "$label" ] && label="BENIGN"
+  params_file="${base}.params"; seed=""
+  if [ -f "$params_file" ]; then
+    label=$(grep -m1 "^label=" "$params_file" | cut -d= -f2)
+    seed=$(grep -m1 "^seed=" "$params_file" | cut -d= -f2)
+  fi
   
   attacker="" attacker_ip="" benign=""  
   
@@ -34,7 +39,7 @@ for pcap in captures/sess_*.pcap; do
   fi  
   
   ts=$(date -r "$pcap" -Iseconds)  
-  echo "$sid,$label,$attacker,$attacker_ip,$benign,$ts,$profile" >> "$out"  
+  echo "$sid,$label,$attacker,$attacker_ip,$benign,$ts,$profile,$seed" >> "$out"
 done  
   
 echo "wrote $out ($(($(wc -l < "$out") - 1)) sessions)"  

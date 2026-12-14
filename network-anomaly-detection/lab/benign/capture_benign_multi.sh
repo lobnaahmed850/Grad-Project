@@ -11,7 +11,8 @@ name="$1"
 activities="${2:-300}"  
 workers="${3:-2}"  
 BACKGROUND=0   # this whole capture is benign; no extra background generator  
-init_capture  
+init_capture
+param label BENIGN
   
 start_capture "$name"  
 for _ in $(seq "$workers"); do  
