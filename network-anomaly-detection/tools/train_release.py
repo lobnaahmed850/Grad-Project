@@ -80,7 +80,7 @@ def train(manifest_path, release_dir, reports, unknown_threshold=0.4, max_p95_ms
         )),
     ]).fit(matrix(training, FEATURES_24), training["label"].to_numpy())
 
-    for unk_thresh in (unknown_threshold, 0.5, None):
+    for unk_thresh in (unknown_threshold, 0.5):
         tag_label = "none" if unk_thresh is None else f"{unk_thresh:g}"
         identifier = f"rf24-t32-d12-conf-0.5-unk-{tag_label}"
         model = ReleaseModel(
@@ -129,7 +129,7 @@ def train(manifest_path, release_dir, reports, unknown_threshold=0.4, max_p95_ms
     test_all, test_excluded = load_role(manifest, "test", ROOT, config)
     reference = pd.concat([training, calibration_all], ignore_index=True)
     test, test_overlap = exclude_overlap(reference, test_all, FEATURES_41)
-    if set(test["label"]) != expected:
+    if not expected.issubset(set(test["label"])):
         raise ValueError("Final test lacks independently novel examples for one or more classes")
 
     final = evaluate(model, test)
