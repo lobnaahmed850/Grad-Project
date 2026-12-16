@@ -7,9 +7,10 @@ import json
 import os
 import re
 from datetime import datetime, timezone
-from zoneinfo import ZoneInfo
+from functools import lru_cache
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-PARSER_VERSION = "2.0.0"
+PARSER_VERSION = "2.1.0"
 UTC = timezone.utc
 CISCO_PATTERN = re.compile(
     r"^<(?P<pri>\d{1,3})>(?:(?P<seq>\d+):\s*)?(?:(?P<hostname>[\w.-]+):\s*)?"
@@ -35,6 +36,34 @@ RFC5424 = re.compile(
     r"^<(?P<pri>\d{1,3})>1 (?P<timestamp>\S+) (?P<hostname>\S+) (?P<process>\S+) (?P<pid>\S+) "
     r"(?P<msgid>\S+) - (?P<message>.*)$", re.DOTALL,
 )
+CISCO_DEBUG_PATTERN = re.compile(
+    r"^<(?P<pri>\d{1,3})>(?:(?P<seq>\d+):\s*)?(?:(?P<hostname>[\w.-]+):\s+)?"
+    r"[*.]?(?P<timestamp>[A-Za-z]{3}\s+\d{1,2}\s+\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?)"
+    r":\s*(?P<message>(?P<subsystem>[A-Za-z][A-Za-z0-9_-]*)(?:\s+\d+)?:\s+.*)$",
+    re.DOTALL,
+)
+CISCO_ACL_PATTERN = re.compile(
+    r"^list\s+(?P<acl>\S+)\s+(?P<verdict>permitted|denied)\s+(?P<proto>\S+)\s+"
+    r"(?P<src>[0-9a-fA-F.:]+)(?:\((?P<sport>\d+)\))?(?:\s+\([^)]*\))?"
+    r"(?:\s+->\s+(?P<dst>[0-9a-fA-F.:]+)(?:\((?P<dport>\d+)\))?(?:\s+\([^)]*\))?)?"
+    r"(?:,\s+(?P<packets>\d+)\s+packets?)?"
+)
+SNARE_TIME_FORMAT = "%a %b %d %H:%M:%S %Y"
+SNARE_EVENT_TYPES = {
+    "information": 6, "verbose": 7, "warning": 4, "error": 3, "critical": 2,
+    "success audit": 6, "failure audit": 4, "audit success": 6, "audit failure": 4,
+}
+NXLOG_SEVERITY_VALUES = {1: 7, 2: 6, 3: 4, 4: 3, 5: 2}
+NXLOG_SEVERITY_NAMES = {"debug": 7, "info": 6, "warning": 4, "error": 3, "critical": 2}
+WINDOWS_USER_SECTIONS = {
+    "4624": "New Logon:", "4625": "Account For Which Logon Failed:", "4720": "New Account:",
+    "4722": "Target Account:", "4728": "Member:", "4732": "Member:",
+}
+WINDOWS_ACTIONS = {
+    "4624": ("logon-success", "success", None), "4625": ("logon-failed", "failure", 4),
+    "4720": ("user-account-created", "success", 3), "4722": ("user-account-enabled", "success", None),
+    "4728": ("member-added-to-group", "success", 2), "4732": ("member-added-to-local-group", "success", 2),
+}
 CISCO_EVENT_MAP = {
     "LINEPROTO-UPDOWN": (["network"], ["change"]),
     "SEC_LOGIN-LOGIN_FAILED": (["authentication"], ["denied"]),
@@ -51,6 +80,73 @@ LINUX_EVENT_MAP = {
 }
 
 
+class ConfigError(RuntimeError):
+    """Raised when collector configuration is invalid; never treated as a bad event."""
+
+
+@lru_cache(maxsize=32)
+def _json_map(name, raw):
+    if not raw:
+        return {}
+    try:
+        value = json.loads(raw)
+    except ValueError as error:
+        raise ConfigError(f"{name} must be a JSON object: {error}") from None
+    if not isinstance(value, dict):
+        raise ConfigError(f"{name} must be a JSON object mapping IP addresses to values")
+    result = {}
+    for key, item in value.items():
+        try:
+            address = str(ipaddress.ip_address(key))
+        except ValueError:
+            raise ConfigError(f"{name} key {key!r} is not an IP address") from None
+        if not isinstance(item, str) or not item.strip():
+            raise ConfigError(f"{name} value for {key} must be a non-empty string")
+        result[address] = item.strip()
+    return result
+
+
+@lru_cache(maxsize=64)
+def _zone(name):
+    try:
+        return ZoneInfo(name)
+    except (ZoneInfoNotFoundError, ValueError) as error:
+        raise ConfigError(f"Unknown time zone {name!r}: {error}") from None
+
+
+def source_timezone(source_ip=None):
+    """Return (zone name, ZoneInfo) for a sender: per-source map, then device default, then UTC."""
+    zones = _json_map("NETGUARD_SOURCE_TIMEZONES", os.environ.get("NETGUARD_SOURCE_TIMEZONES", ""))
+    name = None
+    if source_ip is not None:
+        try:
+            name = zones.get(str(ipaddress.ip_address(source_ip)))
+        except ValueError:
+            name = None
+    name = name or os.environ.get("NETGUARD_DEVICE_TIMEZONE") or "UTC"
+    return name, _zone(name)
+
+
+def device_name(source_ip):
+    names = _json_map("NETGUARD_DEVICE_NAMES", os.environ.get("NETGUARD_DEVICE_NAMES", ""))
+    try:
+        return names.get(str(ipaddress.ip_address(source_ip)))
+    except ValueError:
+        return None
+
+
+def attack_acls():
+    return {item.strip() for item in os.environ.get("NETGUARD_ATTACK_ACLS", "").split(",") if item.strip()}
+
+
+def validate_config():
+    """Fail fast at startup instead of quarantining every event later."""
+    source_timezone()
+    for zone in _json_map("NETGUARD_SOURCE_TIMEZONES", os.environ.get("NETGUARD_SOURCE_TIMEZONES", "")).values():
+        _zone(zone)
+    _json_map("NETGUARD_DEVICE_NAMES", os.environ.get("NETGUARD_DEVICE_NAMES", ""))
+
+
 def iso(value):
     return value.astimezone(UTC).isoformat(timespec="milliseconds").replace("+00:00", "Z")
 
@@ -65,11 +161,11 @@ def map_severity(value):
     return names[number], number
 
 
-def parse_time(raw, received, yearless=False):
+def parse_time(raw, received, yearless=False, source_ip=None):
     reference = datetime.fromisoformat(received.replace("Z", "+00:00"))
     if reference.tzinfo is None:
         raise ValueError("Ingestion timestamp requires an offset")
-    device_zone = ZoneInfo(os.environ.get("NETGUARD_DEVICE_TIMEZONE", "UTC"))
+    device_zone = source_timezone(source_ip)[1]
     if yearless:
         pattern = "%Y %b %d %H:%M:%S.%f" if "." in raw else "%Y %b %d %H:%M:%S"
         choices = []
@@ -99,19 +195,23 @@ def _base(raw, source, received, fields, parser, dataset, categories, types, sev
     pri = int(fields.get("pri") or 14)
     if not 0 <= pri <= 191:
         raise ValueError("Invalid syslog PRI")
-    timestamp = parse_time(fields["timestamp"], received, fields.get("yearless", False))
+    timestamp = parse_time(fields["timestamp"], received, fields.get("yearless", False), source)
     level, severity = map_severity(severity)
+    ingested = datetime.fromisoformat(received.replace("Z", "+00:00"))
+    skew = (ingested - datetime.fromisoformat(timestamp.replace("Z", "+00:00"))).total_seconds()
     return {
         "@timestamp": timestamp, "ecs": {"version": "9.3.0"}, "log": {"level": level},
         "event": {"id": hashlib.sha256(raw.encode()).hexdigest()[:16], "kind": "event",
                   "category": categories, "type": types, "severity": severity, "created": timestamp,
-                  "ingested": iso(datetime.fromisoformat(received.replace("Z", "+00:00"))),
+                  "ingested": iso(ingested),
                   "dataset": dataset, "module": "python-udp-collector", "original": raw},
-        "host": {"name": fields.get("hostname") or fields.get("computer") or "unknown-device", "ip": source},
+        "host": {"name": fields.get("hostname") or fields.get("computer") or device_name(source) or "unknown-device",
+                 "ip": source},
         "source": {"ip": source}, "message": fields["message"],
         "parser": {"version": PARSER_VERSION, "name": parser,
-                   "timezone": os.environ.get("NETGUARD_DEVICE_TIMEZONE", "UTC"),
-                   "year_inferred": fields.get("yearless", False)},
+                   "timezone": source_timezone(source)[0],
+                   "year_inferred": fields.get("yearless", False),
+                   "clock_skew_seconds": round(skew, 3)},
     }
 
 
@@ -130,6 +230,13 @@ def parse_gns3_event(raw_message, source_ip, iso_now):
     event["event"]["code"] = key
     if fields["seq"]:
         event["event"]["sequence"] = int(fields["seq"])
+    if fields["mnemonic"].startswith("IPACCESSLOG"):
+        _enrich_cisco_acl(event, fields["message"])
+    if key == "SYS-NOBLOCK" or fields["mnemonic"] == "NOBLOCK":
+        event["log"]["syslog"] = {"severity": {"code": int(fields["severity"])}}
+        event["event"]["severity"] = 6
+        event["log"]["level"] = "info"
+        event["tags"] = ["platform-noise"]
     if key == "SEC_LOGIN-LOGIN_FAILED":
         details = re.search(r"\[user:\s*([^\]]+)\]\s*\[Source:\s*([^\]]+)\]", fields["message"])
         event["event"].update(action="logon-failed", outcome="failure")
@@ -142,10 +249,37 @@ def parse_gns3_event(raw_message, source_ip, iso_now):
     return event
 
 
+def _enrich_cisco_acl(event, message):
+    match = CISCO_ACL_PATTERN.match(message)
+    if not match:
+        return
+    permitted = match["verdict"] == "permitted"
+    event["rule"] = {"name": match["acl"]}
+    event["network"] = {"transport": match["proto"].lower()}
+    event["event"]["action"] = "acl-permitted" if permitted else "acl-denied"
+    event["event"]["type"] = ["allowed" if permitted else "denied", "connection"]
+    try:
+        event["source"]["ip"] = str(ipaddress.ip_address(match["src"]))
+        if match["dst"]:
+            event["destination"] = {"ip": str(ipaddress.ip_address(match["dst"]))}
+    except ValueError:
+        return
+    if match["sport"]:
+        event["source"]["port"] = int(match["sport"])
+    if match["dport"] and "destination" in event:
+        event["destination"]["port"] = int(match["dport"])
+    if match["packets"]:
+        event["source"]["packets"] = int(match["packets"])
+    if match["acl"] in attack_acls():
+        event["event"]["category"] = ["network", "intrusion_detection"]
+        event["event"]["severity"] = 2
+        event["log"]["level"] = "critical"
+
+
 def parse_cisco_rip(raw_message, source_ip, iso_now):
     match = CISCO_RIP_PATTERN.fullmatch(raw_message)
     if not match:
-        return None
+        return parse_cisco_debug(raw_message, source_ip, iso_now)
     fields = match.groupdict()
     fields["yearless"] = True
     message = fields["message"]
@@ -168,6 +302,56 @@ def parse_cisco_rip(raw_message, source_ip, iso_now):
     return event
 
 
+def parse_cisco_debug(raw_message, source_ip, iso_now):
+    """Untagged IOS debug output (e.g. ``SSH2 0: ...``); kept as low-severity network info."""
+    if "MSWinEventLog" in raw_message:
+        return None
+    match = CISCO_DEBUG_PATTERN.fullmatch(raw_message)
+    if not match:
+        return None
+    fields = match.groupdict()
+    fields["yearless"] = True
+    try:
+        event = _base(raw_message, source_ip, iso_now, fields, "cisco_debug", "gns3.debug",
+                      ["network"], ["info"], int(fields["pri"]) % 8)
+    except (ValueError, OverflowError):
+        return None
+    event["event"]["code"] = fields["subsystem"].upper()
+    if fields["seq"]:
+        event["event"]["sequence"] = int(fields["seq"])
+    return event
+
+
+def _snare_fields(raw):
+    if "\t" not in raw:
+        return None
+    parts = raw.split("\t")
+    header = re.match(r"^<(?P<pri>\d{1,3})>\w{3}\s+\d+\s+[\d:]+\s+(?P<computer>\S+)\s+MSWinEventLog\s*$", parts[0])
+    if not header or len(parts) < 8 or not parts[5].strip().isdigit():
+        return None
+    try:
+        timestamp = datetime.strptime(parts[4].strip(), SNARE_TIME_FORMAT).isoformat()
+    except ValueError:
+        return None
+    type_index = next((index for index in range(7, len(parts))
+                       if parts[index].strip().lower() in SNARE_EVENT_TYPES), None)
+    if type_index is None:
+        return None
+    tail = parts[type_index + 1:]
+    if len(tail) >= 4:
+        computer, category, message = tail[0].strip(), tail[1].strip(), tail[3]
+    else:
+        computer, category, message = "", "", tail[-1] if tail else ""
+    user = parts[7].strip() if type_index > 7 else None
+    return {
+        **header.groupdict(), "computer": computer if computer not in ("", "N/A") else header["computer"],
+        "timestamp": timestamp, "event_id": parts[5].strip(), "message": message.strip(),
+        "channel": parts[2].strip(), "provider": parts[6].strip(), "record": parts[3].strip(),
+        "event_type": parts[type_index].strip(), "task": category if category not in ("", "N/A") else None,
+        "account": user, "format": "snare",
+    }
+
+
 def _windows_fields(raw):
     if raw.lstrip().startswith("{"):
         try:
@@ -180,11 +364,17 @@ def _windows_fields(raw):
         code = lowered.get("eventid", lowered.get("event_id"))
         host = lowered.get("hostname", lowered.get("computer"))
         timestamp = lowered.get("eventtime", lowered.get("timecreated", lowered.get("timestamp")))
-        message = lowered.get("message")
+        message = lowered.get("message", "")
         if not str(code).isdigit() or not isinstance(host, str) or not isinstance(timestamp, str) or not isinstance(message, str):
             return None
-        return dict(event_id=str(code), computer=host, timestamp=timestamp, message=message,
-                    user=lowered.get("targetusername", lowered.get("accountname")), pri=14)
+        def text(key):
+            value = lowered.get(key)
+            return value if isinstance(value, str) and value not in ("-", "N/A", "") else None
+        return dict(event_id=str(code), computer=host, timestamp=timestamp, message=message, pri=14,
+                    user=text("targetusername"), account=text("accountname") or text("subjectusername"),
+                    severity_value=lowered.get("severityvalue"), severity_name=lowered.get("severity"),
+                    opcode=lowered.get("opcode"), provider=lowered.get("sourcename"),
+                    channel=lowered.get("channel"), format="nxlog_json")
     match = WINDOWS_PATTERN.fullmatch(raw)
     if match:
         fields = match.groupdict()
@@ -192,6 +382,9 @@ def _windows_fields(raw):
         if len(message) >= 2 and message[0] == message[-1] and message[0] in "\"'":
             fields["message"] = message[1:-1]
         return fields
+    snare = _snare_fields(raw)
+    if snare is not None:
+        return snare
     match = re.match(r"^<(?P<pri>\d{1,3})>\w{3}\s+\d+\s+[\d:]+\s+(?P<computer>\S+)\s+MSWinEventLog\s+", raw)
     if not match:
         return None
@@ -205,25 +398,80 @@ def _windows_fields(raw):
     return {**match.groupdict(), "timestamp": timestamp, "event_id": detail[2], "message": raw[detail.end():].strip()}
 
 
+def _windows_severity(fields, code):
+    severity = None
+    value = fields.get("severity_value")
+    if isinstance(value, int) and value in NXLOG_SEVERITY_VALUES:
+        severity = NXLOG_SEVERITY_VALUES[value]
+    elif isinstance(fields.get("severity_name"), str):
+        severity = NXLOG_SEVERITY_NAMES.get(fields["severity_name"].lower())
+    if severity is None and fields.get("event_type"):
+        severity = SNARE_EVENT_TYPES.get(fields["event_type"].lower())
+    if severity is None:
+        severity = int(fields.get("pri") or 14) % 8
+    override = WINDOWS_ACTIONS.get(code, (None, None, None))[2]
+    return min(severity, override) if override is not None else severity
+
+
+def _section_value(message, header, label):
+    position = message.find(header)
+    scope = message[position + len(header):] if position >= 0 else ""
+    found = re.search(rf"{label}:\s+(\S+)", scope)
+    return found[1] if found and found[1] not in ("-", "N/A") else None
+
+
+def _windows_message_identity(message, code):
+    flat = re.sub(r"\s+", " ", message.replace("\\r", " ").replace("\\n", " ").replace("\\t", " "))
+    user = None
+    if code in WINDOWS_USER_SECTIONS:
+        header = WINDOWS_USER_SECTIONS[code]
+        user = _section_value(flat, header, "Account Name")
+        if user is None and code in ("4728", "4732"):
+            user = _section_value(flat, header, "Security ID")
+    if user is None:
+        user = _section_value(flat, "Subject:", "Account Name")
+    group = _section_value(flat, "Group:", "Group Name") if code in ("4728", "4732", "4799") else None
+    return user, group
+
+
 def parse_windows_event(raw_message, source_ip, iso_now):
     fields = _windows_fields(raw_message)
     if fields is None:
         return None
     code = fields["event_id"]
     categories, types = WINDOWS_EVENT_MAP.get(code, (["host"], ["info"]))
+    if code not in WINDOWS_EVENT_MAP and isinstance(fields.get("opcode"), str):
+        types = {"start": ["start"], "stop": ["end"]}.get(fields["opcode"].lower(), types)
+    parser_name = fields.get("format") or ("snare" if "MSWinEventLog" in raw_message else "windows_powershell")
     try:
-        severity = 4 if code == "4625" else int(fields.get("pri") or 14) % 8
-        parser_name = "nxlog_json" if raw_message.lstrip().startswith("{") else "windows_powershell"
-        event = _base(raw_message, source_ip, iso_now, fields, parser_name, "windows.security", categories, types, severity)
+        event = _base(raw_message, source_ip, iso_now, fields, parser_name, "windows.security",
+                      categories, types, _windows_severity(fields, code))
     except (ValueError, TypeError, OverflowError):
         return None
     event["host"]["os"] = {"family": "windows"}
     event["event"]["code"] = code
-    if code in ("4624", "4625"):
-        event["event"].update(action="logon-success" if code == "4624" else "logon-failed",
-                              outcome="success" if code == "4624" else "failure")
-    if isinstance(fields.get("user"), str) and fields["user"] not in ("-", "N/A", ""):
-        event["user"] = {"name": fields["user"]}
+    if fields.get("provider"):
+        event["event"]["provider"] = fields["provider"]
+    if fields.get("channel"):
+        event["winlog"] = {"channel": fields["channel"]}
+        if fields.get("record", "").isdigit():
+            event["winlog"]["record_id"] = int(fields["record"])
+    if code in WINDOWS_ACTIONS:
+        action, outcome, _ = WINDOWS_ACTIONS[code]
+        event["event"].update(action=action, outcome=outcome)
+    elif fields.get("event_type", "").lower() in ("failure audit", "audit failure"):
+        event["event"]["outcome"] = "failure"
+    elif fields.get("event_type", "").lower() in ("success audit", "audit success"):
+        event["event"]["outcome"] = "success"
+    user, group = _windows_message_identity(fields.get("message") or "", code)
+    explicit = fields.get("user") if isinstance(fields.get("user"), str) else None
+    if explicit in ("-", "N/A", ""):
+        explicit = None
+    name = explicit or user or (fields.get("account") if fields.get("account") not in (None, "", "N/A") else None)
+    if name:
+        event["user"] = {"name": name}
+    if group:
+        event["group"] = {"name": group}
     return event
 
 

@@ -16,7 +16,7 @@ NOW = "2026-01-01T00:00:00+00:00"
 def test_cisco_padding_optional_fraction_and_year_rollover(date, expected):
     event = logic.parse_gns3_event(f"<189>12: R1: *{date}: %LINEPROTO-5-UPDOWN: Interface changed", "127.0.0.1", NOW)
     assert event["@timestamp"] == expected
-    assert event["parser"]["version"] == "2.0.0"
+    assert event["parser"]["version"] == "2.1.0"
 
 
 def test_device_timezone_is_explicit(monkeypatch):
