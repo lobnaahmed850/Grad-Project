@@ -203,11 +203,14 @@ Old labels in the 34-session manifest map as follows: `SCAN` → `PORT_SCAN`;
 Run everything from `network-anomaly-detection/lab/`.
 
 ```bash
+# 0. Generate the lab CA, web certificate and SSH key (once per checkout; never committed)
+certs/generate.sh
+
 # 1. Start the lab (rebuild after changing images/, configs/, entrypoints/ or benign/)
 docker compose up -d --build
 
 # 2. Host firewall rules: after every WSL or Docker restart
-sudo "./setup_host.sh "          # the file name ends with a space
+sudo ./setup_host.sh             # HOST_NIC=<nic> to override ens160
 
 # 3. Turn off offload and shape the core links: after every `compose up`
 entrypoints/set_link.sh          # default 250us 100mbit; e.g. set_link.sh 10ms 10mbit
@@ -321,7 +324,7 @@ In Wireshark, filter with `ip.src==<attacker ip>` for the attack and `ip.src!=<a
 
 | Symptom | Cause and fix |
 |---|---|
-| `curl` returns code 000 from a client | Host firewall rules missing. Run `sudo "./setup_host.sh "` (name ends with a space). |
+| `curl` returns code 000 from a client | Host firewall rules missing. Run `sudo ./setup_host.sh`. |
 | "offload is on … run set_link.sh first" | Run `entrypoints/set_link.sh`. Needed after every `compose up`. |
 | Packets larger than ~1514 bytes in a capture | Offload is still on; rerun `set_link.sh`, then recapture. |
 | Client cannot resolve `*.corp.lab` | `dns` container down, or `configs/dnsmasq.conf` reverted. Check `docker compose ps dns`. |

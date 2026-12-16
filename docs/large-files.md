@@ -6,6 +6,8 @@ before running the tools that need them.
 
 **Drive folder:** _TO BE ADDED after upload_
 
+**Public dataset folder (Security subteam):** [CICIDS2017 TrafficLabelling.zip](https://drive.google.com/drive/folders/1f215balaY8G2z5mHdKJZ9N3y7AI1Lfj6?usp=sharing)
+
 Verify every download with `sha256sum <file>` and compare with the table.
 
 ## Datasets and captures
