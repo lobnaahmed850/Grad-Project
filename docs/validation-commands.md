@@ -83,6 +83,11 @@ docker build --builder default \
   -t netguard-lab-host:standard-verified network-anomaly-detection/lab
 ```
 
+Note: since the Net-Guard lab rework, the host image is
+`network-anomaly-detection/lab/images/host.Dockerfile` and the lab images need
+`network-anomaly-detection/lab/certs/generate.sh` to run first. The commands above are kept as
+they were executed.
+
 ## Live validation
 
 All Compose commands inherit the local `NETGUARD_TOKEN`.

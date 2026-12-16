@@ -23,6 +23,7 @@ venv/
 *.joblib
 !network-anomaly-detection/models/random_forest_final.joblib
 !network-anomaly-detection/models/releases/**/*.joblib
+!network-anomaly-detection/models/archive/**/*.joblib
 *.pcapng
 *.sqlite*
 runtime/
@@ -34,3 +35,4 @@ AGENTS.md
 CLAUDE.md
 .claude/
 .codex/
+network-anomaly-detection/lab/captures/
