@@ -92,3 +92,10 @@ See the actual [evaluation](network-anomaly-detection/reports/lab-v2/evaluation.
 
 Historical reports and research notebooks are retained for context. Their random
 flow splits and old capture-wide source-rate numbers are not release evidence.
+
+## Contributing
+
+This repository follows the [Branching Strategy & Development Workflow Standard (ENG-SCM-001 v1.2)](docs/standards/ENG-SCM-001-branching-workflow-standard.md).
+Start with [CONTRIBUTING.md](CONTRIBUTING.md): branch from `develop`, open an issue first, use Conventional Commit
+titles, and open a pull request. Existing branches and how to move them are in
+[docs/standards/migration-from-legacy-branches.md](docs/standards/migration-from-legacy-branches.md).

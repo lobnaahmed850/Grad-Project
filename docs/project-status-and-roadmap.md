@@ -12,7 +12,7 @@ laboratory with scripted traffic. None of them prove production performance.
 | Laboratory system (capture, flows, model, alerts, dashboard) | Finished and tested |
 | Evidence on real network traffic (team GNS3 lab or VMs) | Not started |
 | Production hardening | Not started |
-| Review and merge into `AI` | Waiting for the team |
+| Review and merge into `develop` (PR #15 restore, then docs PR) | Waiting for the team |
 
 ## 2. What is finished
 
@@ -98,7 +98,7 @@ Each item has an ID used in the plan in section 4.
 
 ### E. Project housekeeping
 
-- **E1.** The pull request into `AI` is not yet opened or reviewed.
+- **E1.** The pull requests into `develop` (#15 restore of the reverted work, then the workflow-standard docs PR) are open and not yet reviewed.
 - **E2.** The CI workflow has never run on GitHub.
 - **E3.** The large files are not on Drive yet (see [large-files.md](large-files.md)).
 - **E4.** Old notebooks still describe the legacy workflow. They carry warnings, and `test_on_localdata.ipynb` still reads lab CSVs the old way.
@@ -108,11 +108,11 @@ Each item has an ID used in the plan in section 4.
 
 ### 4.1 Working rules (GitHub workflow)
 
-1. Never commit directly to `main` or `AI`. Work on a branch named `<area>/<short-description>`.
-2. Branch from the latest `engineering/integrated-netguard` until it is merged, then from `AI`.
+1. Never commit directly to `main` or `develop`. Work on a branch named `type/GH-<issue>-short-description` ([ENG-SCM-001](standards/ENG-SCM-001-branching-workflow-standard.md), section 4).
+2. Branch from the latest `develop`. Until PR #15 is merged, branch from `fix/GH-14-restore-reverted-integration`.
 3. Small commits with a message that says what and why.
 4. Run `make test` (or the command in [validation-commands.md](validation-commands.md)) before every push.
-5. Open a pull request. At least one teammate reviews it before merge.
+5. Open a pull request into `develop` with a Conventional Commit title ending in the ticket. One independent teammate approves it (never the author), then squash-merge.
 6. Large files go to Drive and are listed in `docs/large-files.md`. Never commit pcaps, datasets or models above a few MB.
 7. Every new capture gets provenance: date, machine, tool versions, attack command, and a SHA-256.
 8. Never choose a threshold or model using the final test sessions. Test sessions are used once.
@@ -121,7 +121,7 @@ Each item has an ID used in the plan in section 4.
 
 | Step | Owner | Work | Done when | Items |
 |---|---|---|---|---|
-| 1 | Anyone | Open the pull request, let CI run, fix what it shows, get team review, merge into `AI` | Branch merged and CI green | E1, E2 |
+| 1 | Anyone | Let CI run on PR #15 and the docs PR, fix what it shows, get an independent review, squash-merge into `develop` | Branches merged and CI green | E1, E2 |
 | 2 | Anyone | Upload the large files to Drive, add the link to `docs/large-files.md`, then delete the leftover folder `../ai-netguard-ml-fix` after comparing its uncommitted changes | Link in the repo and checksums verified | E3, E5 |
 | 3 | Security team | Check whether the old lab pcaps exist. Record the CICFlowMeter version. Run `tools/check_extractor.py` on that tool's output | Written answer in the repo | A2, A3 |
 | 4 | Security team | On the real network (GNS3 or VMs), capture normal traffic: tens of thousands of flows, mixed web, DNS, SSH, and Windows traffic, over several days | Pcaps and a provenance file for each session | A1, C1 |

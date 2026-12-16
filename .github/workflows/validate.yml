@@ -1,7 +1,9 @@
 name: Validate AI-NetGuard
 on:
   push:
+    branches: [develop, main, "release/**", "hotfix/**"]
   pull_request:
+    branches: [develop, main, "release/**", "hotfix/**"]
   workflow_dispatch:
 jobs:
   tests:
