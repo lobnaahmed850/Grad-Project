@@ -25,6 +25,8 @@ The original refs in the table remain recovery points. The five new task branche
 
 The local `../backups/` folder holds the original 16-ref bundle and `grad-project-migration-20261216T120416Z.bundle`, which records 36 entries including fetched pull-request head refs and worktree heads. Both bundles passed checksum and bundle verification. The newer bundle was cloned into a separate mirror, its named refs matched the bundle listing and `git fsck --full --no-dangling` passed. The associated `.remote-refs`, `.worktree-status` and `.worktree.patch` files record the pre-change remote state and local edits. The bundle contains Git objects. Untracked and ignored dataset files remain in the original worktree.
 
+During the audit, `eval/unknown-attack-eval` independently fast-forwarded to `b39cb2b689d9789629314d4de2a74f87cb45b9c7`. The four changed files are generated evaluation manifests and reports for an updated session filter. The original tip remains reachable. PR #18 still contains only the reviewed code and regression tests. The new research output needs the same capture verification and independent replay described below.
+
 ## Conflict decisions
 
 | Source | Resolution | Evidence still needed |
