@@ -1,0 +1,8813 @@
+{
+  "flows": 94587,
+  "binary_confusion_matrix": [
+    [
+      20738,
+      149
+    ],
+    [
+      796,
+      72904
+    ]
+  ],
+  "precision": 0.9979603849260126,
+  "recall": 0.9891994572591587,
+  "f1": 0.9935606086417313,
+  "false_positive_rate": 0.007133623785129506,
+  "false_negative_rate": 0.010800542740841248,
+  "macro_detection_rate": 0.9663071563491215,
+  "category_macro_f1": 0.8501468278973274,
+  "categories": {
+    "BENIGN": {
+      "flows": 20887,
+      "detection_rate": 0.007133623785129506,
+      "correct_type_rate": 0.9928663762148705
+    },
+    "BOT": {
+      "flows": 66,
+      "detection_rate": 1.0,
+      "correct_type_rate": 1.0
+    },
+    "BRUTE_FORCE": {
+      "flows": 1347,
+      "detection_rate": 1.0,
+      "correct_type_rate": 0.994060876020787
+    },
+    "DDOS_LOIT": {
+      "flows": 16836,
+      "detection_rate": 1.0,
+      "correct_type_rate": 0.9990496555001188
+    },
+    "DOS": {
+      "flows": 38235,
+      "detection_rate": 1.0,
+      "correct_type_rate": 0.992807636981823
+    },
+    "INFILTRATION": {
+      "flows": 2985,
+      "detection_rate": 0.7340033500837521,
+      "correct_type_rate": 0.6629815745393635
+    },
+    "PORT_SCAN": {
+      "flows": 13607,
+      "detection_rate": 1.0,
+      "correct_type_rate": 0.9944146395237745
+    },
+    "Unknown anomaly": {
+      "flows": 60,
+      "detection_rate": 1.0,
+      "correct_type_rate": 0.0
+    },
+    "WEB_ATTACK": {
+      "flows": 564,
+      "detection_rate": 0.9964539007092199,
+      "correct_type_rate": 0.9964539007092199
+    }
+  },
+  "class_metrics": {
+    "BENIGN": {
+      "precision": 0.9630352001486022,
+      "recall": 0.9928663762148705,
+      "f1": 0.9777232974234459,
+      "support": 20887
+    },
+    "BOT": {
+      "precision": 0.9850746268656716,
+      "recall": 1.0,
+      "f1": 0.9924812030075187,
+      "support": 66
+    },
+    "BRUTE_FORCE": {
+      "precision": 0.995539033457249,
+      "recall": 0.994060876020787,
+      "f1": 0.9947994056463596,
+      "support": 1347
+    },
+    "DDOS_LOIT": {
+      "precision": 0.9862788788554004,
+      "recall": 0.9990496555001188,
+      "f1": 0.9926231926822071,
+      "support": 16836
+    },
+    "DOS": {
+      "precision": 0.9986845566956064,
+      "recall": 0.992807636981823,
+      "f1": 0.9957374254049446,
+      "support": 38235
+    },
+    "INFILTRATION": {
+      "precision": 0.926064576509125,
+      "recall": 0.6629815745393635,
+      "f1": 0.7727450214759859,
+      "support": 2985
+    },
+    "PORT_SCAN": {
+      "precision": 0.9842874809049247,
+      "recall": 0.9944146395237745,
+      "f1": 0.9893251444030123,
+      "support": 13607
+    },
+    "Unknown anomaly": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 60
+    },
+    "WEB_ATTACK": {
+      "precision": 0.8822605965463108,
+      "recall": 0.9964539007092199,
+      "f1": 0.9358867610324729,
+      "support": 564
+    }
+  },
+  "category_confusion_labels": [
+    "BENIGN",
+    "BOT",
+    "BRUTE_FORCE",
+    "DDOS_LOIT",
+    "DOS",
+    "INFILTRATION",
+    "PORT_SCAN",
+    "Unknown anomaly",
+    "WEB_ATTACK"
+  ],
+  "category_confusion_matrix": [
+    [
+      20738,
+      1,
+      5,
+      0,
+      0,
+      127,
+      0,
+      16,
+      0
+    ],
+    [
+      0,
+      66,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1339,
+      4,
+      2,
+      0,
+      0,
+      0,
+      2
+    ],
+    [
+      0,
+      0,
+      0,
+      16820,
+      16,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      230,
+      37960,
+      0,
+      10,
+      27,
+      8
+    ],
+    [
+      794,
+      0,
+      0,
+      0,
+      0,
+      1979,
+      206,
+      6,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      2,
+      31,
+      13531,
+      7,
+      35
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      30,
+      0,
+      0,
+      0,
+      30
+    ],
+    [
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      562
+    ]
+  ],
+  "false_positive_rate_95pct_wilson": [
+    0.006079419145668572,
+    0.00836909402481088
+  ],
+  "sessions": {
+    "fri-ares-192-168-10-14-04-test": {
+      "flows": 15,
+      "binary_confusion_matrix": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          15
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": null,
+      "false_negative_rate": 0.0,
+      "macro_detection_rate": 1.0,
+      "category_macro_f1": 1.0,
+      "categories": {
+        "BOT": {
+          "flows": 15,
+          "detection_rate": 1.0,
+          "correct_type_rate": 1.0
+        }
+      },
+      "class_metrics": {
+        "BOT": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 15
+        }
+      },
+      "category_confusion_labels": [
+        "BOT"
+      ],
+      "category_confusion_matrix": [
+        [
+          15
+        ]
+      ]
+    },
+    "fri-ares-192-168-10-15-04-test": {
+      "flows": 21,
+      "binary_confusion_matrix": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          21
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": null,
+      "false_negative_rate": 0.0,
+      "macro_detection_rate": 1.0,
+      "category_macro_f1": 1.0,
+      "categories": {
+        "BOT": {
+          "flows": 21,
+          "detection_rate": 1.0,
+          "correct_type_rate": 1.0
+        }
+      },
+      "class_metrics": {
+        "BOT": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 21
+        }
+      },
+      "category_confusion_labels": [
+        "BOT"
+      ],
+      "category_confusion_matrix": [
+        [
+          21
+        ]
+      ]
+    },
+    "fri-ares-192-168-10-5-04-test": {
+      "flows": 15,
+      "binary_confusion_matrix": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          15
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": null,
+      "false_negative_rate": 0.0,
+      "macro_detection_rate": 1.0,
+      "category_macro_f1": 1.0,
+      "categories": {
+        "BOT": {
+          "flows": 15,
+          "detection_rate": 1.0,
+          "correct_type_rate": 1.0
+        }
+      },
+      "class_metrics": {
+        "BOT": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 15
+        }
+      },
+      "category_confusion_labels": [
+        "BOT"
+      ],
+      "category_confusion_matrix": [
+        [
+          15
+        ]
+      ]
+    },
+    "fri-ares-192-168-10-9-04-test": {
+      "flows": 15,
+      "binary_confusion_matrix": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          15
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": null,
+      "false_negative_rate": 0.0,
+      "macro_detection_rate": 1.0,
+      "category_macro_f1": 1.0,
+      "categories": {
+        "BOT": {
+          "flows": 15,
+          "detection_rate": 1.0,
+          "correct_type_rate": 1.0
+        }
+      },
+      "class_metrics": {
+        "BOT": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 15
+        }
+      },
+      "category_confusion_labels": [
+        "BOT"
+      ],
+      "category_confusion_matrix": [
+        [
+          15
+        ]
+      ]
+    },
+    "fri-benign-dns-dc-midday-clean-09-test": {
+      "flows": 556,
+      "binary_confusion_matrix": [
+        [
+          552,
+          4
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.007194244604316547,
+      "false_negative_rate": null,
+      "macro_detection_rate": null,
+      "category_macro_f1": 0.33212996389891697,
+      "categories": {
+        "BENIGN": {
+          "flows": 556,
+          "detection_rate": 0.007194244604316547,
+          "correct_type_rate": 0.9928057553956835
+        }
+      },
+      "class_metrics": {
+        "BENIGN": {
+          "precision": 1.0,
+          "recall": 0.9928057553956835,
+          "f1": 0.9963898916967509,
+          "support": 556
+        },
+        "INFILTRATION": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "Unknown anomaly": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "category_confusion_labels": [
+        "BENIGN",
+        "INFILTRATION",
+        "Unknown anomaly"
+      ],
+      "category_confusion_matrix": [
+        [
+          552,
+          3,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "false_positive_rate_95pct_wilson": [
+        0.0028011092016804054,
+        0.018350587992668855
+      ]
+    },
+    "fri-benign-dns-dc-midday-clean-10-test": {
+      "flows": 795,
+      "binary_confusion_matrix": [
+        [
+          792,
+          3
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.0037735849056603774,
+      "false_negative_rate": null,
+      "macro_detection_rate": null,
+      "category_macro_f1": 0.499054820415879,
+      "categories": {
+        "BENIGN": {
+          "flows": 795,
+          "detection_rate": 0.0037735849056603774,
+          "correct_type_rate": 0.9962264150943396
+        }
+      },
+      "class_metrics": {
+        "BENIGN": {
+          "precision": 1.0,
+          "recall": 0.9962264150943396,
+          "f1": 0.998109640831758,
+          "support": 795
+        },
+        "INFILTRATION": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "category_confusion_labels": [
+        "BENIGN",
+        "INFILTRATION"
+      ],
+      "category_confusion_matrix": [
+        [
+          792,
+          3
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "false_positive_rate_95pct_wilson": [
+        0.0012841483062286758,
+        0.0110356908208273
+      ]
+    },
+    "fri-benign-web-midday-clean-09-test": {
+      "flows": 19,
+      "binary_confusion_matrix": [
+        [
+          19,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": null,
+      "macro_detection_rate": null,
+      "category_macro_f1": 1.0,
+      "categories": {
+        "BENIGN": {
+          "flows": 19,
+          "detection_rate": 0.0,
+          "correct_type_rate": 1.0
+        }
+      },
+      "class_metrics": {
+        "BENIGN": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 19
+        }
+      },
+      "category_confusion_labels": [
+        "BENIGN"
+      ],
+      "category_confusion_matrix": [
+        [
+          19
+        ]
+      ],
+      "false_positive_rate_95pct_wilson": [
+        0.0,
+        0.16818436536845052
+      ]
+    },
+    "fri-benign-web-midday-clean-10-test": {
+      "flows": 29,
+      "binary_confusion_matrix": [
+        [
+          29,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": null,
+      "macro_detection_rate": null,
+      "category_macro_f1": 1.0,
+      "categories": {
+        "BENIGN": {
+          "flows": 29,
+          "detection_rate": 0.0,
+          "correct_type_rate": 1.0
+        }
+      },
+      "class_metrics": {
+        "BENIGN": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 29
+        }
+      },
+      "category_confusion_labels": [
+        "BENIGN"
+      ],
+      "category_confusion_matrix": [
+        [
+          29
+        ]
+      ],
+      "false_positive_rate_95pct_wilson": [
+        0.0,
+        0.11697359446555587
+      ]
+    },
+    "fri-benign-web-morning-all-02-test": {
+      "flows": 38,
+      "binary_confusion_matrix": [
+        [
+          38,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": null,
+      "macro_detection_rate": null,
+      "category_macro_f1": 1.0,
+      "categories": {
+        "BENIGN": {
+          "flows": 38,
+          "detection_rate": 0.0,
+          "correct_type_rate": 1.0
+        }
+      },
+      "class_metrics": {
+        "BENIGN": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 38
+        }
+      },
+      "category_confusion_labels": [
+        "BENIGN"
+      ],
+      "category_confusion_matrix": [
+        [
+          38
+        ]
+      ],
+      "false_positive_rate_95pct_wilson": [
+        0.0,
+        0.09181293258383999
+      ]
+    },
+    "fri-ddos-loit-ddos-loit-04-test": {
+      "flows": 14580,
+      "binary_confusion_matrix": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          14580
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": null,
+      "false_negative_rate": 0.0,
+      "macro_detection_rate": 1.0,
+      "category_macro_f1": 1.0,
+      "categories": {
+        "DDOS_LOIT": {
+          "flows": 14580,
+          "detection_rate": 1.0,
+          "correct_type_rate": 1.0
+        }
+      },
+      "class_metrics": {
+        "DDOS_LOIT": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 14580
+        }
+      },
+      "category_confusion_labels": [
+        "DDOS_LOIT"
+      ],
+      "category_confusion_matrix": [
+        [
+          14580
+        ]
+      ]
+    },
+    "fri-portscan-fw-off-12-sR-test": {
+      "flows": 3766,
+      "binary_confusion_matrix": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3766
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": null,
+      "false_negative_rate": 0.0,
+      "macro_detection_rate": 1.0,
+      "category_macro_f1": 0.24778998124832574,
+      "categories": {
+        "PORT_SCAN": {
+          "flows": 3766,
+          "detection_rate": 1.0,
+          "correct_type_rate": 0.9824747742963357
+        }
+      },
+      "class_metrics": {
+        "INFILTRATION": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "PORT_SCAN": {
+          "precision": 1.0,
+          "recall": 0.9824747742963357,
+          "f1": 0.991159924993303,
+          "support": 3766
+        },
+        "Unknown anomaly": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "WEB_ATTACK": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "category_confusion_labels": [
+        "INFILTRATION",
+        "PORT_SCAN",
+        "Unknown anomaly",
+        "WEB_ATTACK"
+      ],
+      "category_confusion_matrix": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          31,
+          3700,
+          1,
+          34
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "mon-benign-dns-dc-31-test": {
+      "flows": 2647,
+      "binary_confusion_matrix": [
+        [
+          2624,
+          23
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.008689081979599547,
+      "false_negative_rate": null,
+      "macro_detection_rate": null,
+      "category_macro_f1": 0.4978182508062986,
+      "categories": {
+        "BENIGN": {
+          "flows": 2647,
+          "detection_rate": 0.008689081979599547,
+          "correct_type_rate": 0.9913109180204005
+        }
+      },
+      "class_metrics": {
+        "BENIGN": {
+          "precision": 1.0,
+          "recall": 0.9913109180204005,
+          "f1": 0.9956365016125972,
+          "support": 2647
+        },
+        "INFILTRATION": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "category_confusion_labels": [
+        "BENIGN",
+        "INFILTRATION"
+      ],
+      "category_confusion_matrix": [
+        [
+          2624,
+          23
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "false_positive_rate_95pct_wilson": [
+        0.005796958986737575,
+        0.013005220668206727
+      ]
+    },
+    "mon-benign-dns-dc-32-test": {
+      "flows": 1698,
+      "binary_confusion_matrix": [
+        [
+          1691,
+          7
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.004122497055359246,
+      "false_negative_rate": null,
+      "macro_detection_rate": null,
+      "category_macro_f1": 0.332644831317006,
+      "categories": {
+        "BENIGN": {
+          "flows": 1698,
+          "detection_rate": 0.004122497055359246,
+          "correct_type_rate": 0.9958775029446407
+        }
+      },
+      "class_metrics": {
+        "BENIGN": {
+          "precision": 1.0,
+          "recall": 0.9958775029446407,
+          "f1": 0.997934493951018,
+          "support": 1698
+        },
+        "INFILTRATION": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "Unknown anomaly": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "category_confusion_labels": [
+        "BENIGN",
+        "INFILTRATION",
+        "Unknown anomaly"
+      ],
+      "category_confusion_matrix": [
+        [
+          1691,
+          6,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "false_positive_rate_95pct_wilson": [
+        0.001998337038456157,
+        0.008485364852483634
+      ]
+    },
+    "mon-benign-web-server-31-test": {
+      "flows": 59,
+      "binary_confusion_matrix": [
+        [
+          58,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.01694915254237288,
+      "false_negative_rate": null,
+      "macro_detection_rate": null,
+      "category_macro_f1": 0.49572649572649574,
+      "categories": {
+        "BENIGN": {
+          "flows": 59,
+          "detection_rate": 0.01694915254237288,
+          "correct_type_rate": 0.9830508474576272
+        }
+      },
+      "class_metrics": {
+        "BENIGN": {
+          "precision": 1.0,
+          "recall": 0.9830508474576272,
+          "f1": 0.9914529914529915,
+          "support": 59
+        },
+        "Unknown anomaly": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "category_confusion_labels": [
+        "BENIGN",
+        "Unknown anomaly"
+      ],
+      "category_confusion_matrix": [
+        [
+          58,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "false_positive_rate_95pct_wilson": [
+        0.002998156692981528,
+        0.08995937462385317
+      ]
+    },
+    "mon-benign-web-server-32-test": {
+      "flows": 45,
+      "binary_confusion_matrix": [
+        [
+          45,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": null,
+      "macro_detection_rate": null,
+      "category_macro_f1": 1.0,
+      "categories": {
+        "BENIGN": {
+          "flows": 45,
+          "detection_rate": 0.0,
+          "correct_type_rate": 1.0
+        }
+      },
+      "class_metrics": {
+        "BENIGN": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 45
+        }
+      },
+      "category_confusion_labels": [
+        "BENIGN"
+      ],
+      "category_confusion_matrix": [
+        [
+          45
+        ]
+      ],
+      "false_positive_rate_95pct_wilson": [
+        0.0,
+        0.07865426194064076
+      ]
+    },
+    "mon-benign-web-server-33-test": {
+      "flows": 43,
+      "binary_confusion_matrix": [
+        [
+          43,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": null,
+      "macro_detection_rate": null,
+      "category_macro_f1": 1.0,
+      "categories": {
+        "BENIGN": {
+          "flows": 43,
+          "detection_rate": 0.0,
+          "correct_type_rate": 1.0
+        }
+      },
+      "class_metrics": {
+        "BENIGN": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 43
+        }
+      },
+      "category_confusion_labels": [
+        "BENIGN"
+      ],
+      "category_confusion_matrix": [
+        [
+          43
+        ]
+      ],
+      "false_positive_rate_95pct_wilson": [
+        0.0,
+        0.08201257002322722
+      ]
+    },
+    "mon-benign-web-server-34-test": {
+      "flows": 48,
+      "binary_confusion_matrix": [
+        [
+          48,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": null,
+      "macro_detection_rate": null,
+      "category_macro_f1": 1.0,
+      "categories": {
+        "BENIGN": {
+          "flows": 48,
+          "detection_rate": 0.0,
+          "correct_type_rate": 1.0
+        }
+      },
+      "class_metrics": {
+        "BENIGN": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 48
+        }
+      },
+      "category_confusion_labels": [
+        "BENIGN"
+      ],
+      "category_confusion_matrix": [
+        [
+          48
+        ]
+      ],
+      "false_positive_rate_95pct_wilson": [
+        0.0,
+        0.0741026511527422
+      ]
+    },
+    "mon-benign-web-server-35-test": {
+      "flows": 37,
+      "binary_confusion_matrix": [
+        [
+          37,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": null,
+      "macro_detection_rate": null,
+      "category_macro_f1": 1.0,
+      "categories": {
+        "BENIGN": {
+          "flows": 37,
+          "detection_rate": 0.0,
+          "correct_type_rate": 1.0
+        }
+      },
+      "class_metrics": {
+        "BENIGN": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 37
+        }
+      },
+      "category_confusion_labels": [
+        "BENIGN"
+      ],
+      "category_confusion_matrix": [
+        [
+          37
+        ]
+      ],
+      "false_positive_rate_95pct_wilson": [
+        0.0,
+        0.09406095745514377
+      ]
+    },
+    "mon-benign-web-server-36-test": {
+      "flows": 44,
+      "binary_confusion_matrix": [
+        [
+          44,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": null,
+      "macro_detection_rate": null,
+      "category_macro_f1": 1.0,
+      "categories": {
+        "BENIGN": {
+          "flows": 44,
+          "detection_rate": 0.0,
+          "correct_type_rate": 1.0
+        }
+      },
+      "class_metrics": {
+        "BENIGN": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 44
+        }
+      },
+      "category_confusion_labels": [
+        "BENIGN"
+      ],
+      "category_confusion_matrix": [
+        [
+          44
+        ]
+      ],
+      "false_positive_rate_95pct_wilson": [
+        6.938893903907228e-18,
+        0.08029831778201396
+      ]
+    },
+    "mon-benign-web-server-37-test": {
+      "flows": 28,
+      "binary_confusion_matrix": [
+        [
+          27,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.03571428571428571,
+      "false_negative_rate": null,
+      "macro_detection_rate": null,
+      "category_macro_f1": 0.4909090909090909,
+      "categories": {
+        "BENIGN": {
+          "flows": 28,
+          "detection_rate": 0.03571428571428571,
+          "correct_type_rate": 0.9642857142857143
+        }
+      },
+      "class_metrics": {
+        "BENIGN": {
+          "precision": 1.0,
+          "recall": 0.9642857142857143,
+          "f1": 0.9818181818181818,
+          "support": 28
+        },
+        "Unknown anomaly": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "category_confusion_labels": [
+        "BENIGN",
+        "Unknown anomaly"
+      ],
+      "category_confusion_matrix": [
+        [
+          27,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "false_positive_rate_95pct_wilson": [
+        0.00633235649754188,
+        0.17712576118498663
+      ]
+    },
+    "mon-benign-web-server-38-test": {
+      "flows": 29,
+      "binary_confusion_matrix": [
+        [
+          29,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": null,
+      "macro_detection_rate": null,
+      "category_macro_f1": 1.0,
+      "categories": {
+        "BENIGN": {
+          "flows": 29,
+          "detection_rate": 0.0,
+          "correct_type_rate": 1.0
+        }
+      },
+      "class_metrics": {
+        "BENIGN": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 29
+        }
+      },
+      "category_confusion_labels": [
+        "BENIGN"
+      ],
+      "category_confusion_matrix": [
+        [
+          29
+        ]
+      ],
+      "false_positive_rate_95pct_wilson": [
+        0.0,
+        0.11697359446555587
+      ]
+    },
+    "sess_b06": {
+      "flows": 10,
+      "binary_confusion_matrix": [
+        [
+          8,
+          2
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.2,
+      "false_negative_rate": null,
+      "macro_detection_rate": null,
+      "category_macro_f1": 0.4444444444444444,
+      "categories": {
+        "BENIGN": {
+          "flows": 10,
+          "detection_rate": 0.2,
+          "correct_type_rate": 0.8
+        }
+      },
+      "class_metrics": {
+        "BENIGN": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.8888888888888888,
+          "support": 10
+        },
+        "Unknown anomaly": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "category_confusion_labels": [
+        "BENIGN",
+        "Unknown anomaly"
+      ],
+      "category_confusion_matrix": [
+        [
+          8,
+          2
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "false_positive_rate_95pct_wilson": [
+        0.056680947980693314,
+        0.5098431532792765
+      ]
+    },
+    "sess_d04_ddos": {
+      "flows": 2256,
+      "binary_confusion_matrix": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2256
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": null,
+      "false_negative_rate": 0.0,
+      "macro_detection_rate": 1.0,
+      "category_macro_f1": 0.498220640569395,
+      "categories": {
+        "DDOS_LOIT": {
+          "flows": 2256,
+          "detection_rate": 1.0,
+          "correct_type_rate": 0.9929078014184397
+        }
+      },
+      "class_metrics": {
+        "DDOS_LOIT": {
+          "precision": 1.0,
+          "recall": 0.9929078014184397,
+          "f1": 0.99644128113879,
+          "support": 2256
+        },
+        "DOS": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "category_confusion_labels": [
+        "DDOS_LOIT",
+        "DOS"
+      ],
+      "category_confusion_matrix": [
+        [
+          2240,
+          16
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "sess_f02_ssh_patator": {
+      "flows": 167,
+      "binary_confusion_matrix": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          167
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": null,
+      "false_negative_rate": 0.0,
+      "macro_detection_rate": 1.0,
+      "category_macro_f1": 0.24386503067484663,
+      "categories": {
+        "BRUTE_FORCE": {
+          "flows": 167,
+          "detection_rate": 1.0,
+          "correct_type_rate": 0.9520958083832335
+        }
+      },
+      "class_metrics": {
+        "BRUTE_FORCE": {
+          "precision": 1.0,
+          "recall": 0.9520958083832335,
+          "f1": 0.9754601226993865,
+          "support": 167
+        },
+        "DDOS_LOIT": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "DOS": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "WEB_ATTACK": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "category_confusion_labels": [
+        "BRUTE_FORCE",
+        "DDOS_LOIT",
+        "DOS",
+        "WEB_ATTACK"
+      ],
+      "category_confusion_matrix": [
+        [
+          159,
+          4,
+          2,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "sess_hb01_heartbleed": {
+      "flows": 10,
+      "binary_confusion_matrix": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          10
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": null,
+      "false_negative_rate": 0.0,
+      "macro_detection_rate": 1.0,
+      "category_macro_f1": 0.0,
+      "categories": {
+        "Unknown anomaly": {
+          "flows": 10,
+          "detection_rate": 1.0,
+          "correct_type_rate": 0.0
+        }
+      },
+      "class_metrics": {
+        "DOS": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "Unknown anomaly": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 10
+        },
+        "WEB_ATTACK": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "category_confusion_labels": [
+        "DOS",
+        "Unknown anomaly",
+        "WEB_ATTACK"
+      ],
+      "category_confusion_matrix": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          5
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "sess_hb02_heartbleed": {
+      "flows": 10,
+      "binary_confusion_matrix": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          10
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": null,
+      "false_negative_rate": 0.0,
+      "macro_detection_rate": 1.0,
+      "category_macro_f1": 0.0,
+      "categories": {
+        "Unknown anomaly": {
+          "flows": 10,
+          "detection_rate": 1.0,
+          "correct_type_rate": 0.0
+        }
+      },
+      "class_metrics": {
+        "DOS": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "Unknown anomaly": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 10
+        },
+        "WEB_ATTACK": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "category_confusion_labels": [
+        "DOS",
+        "Unknown anomaly",
+        "WEB_ATTACK"
+      ],
+      "category_confusion_matrix": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          5
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "sess_hb03_heartbleed": {
+      "flows": 10,
+      "binary_confusion_matrix": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          10
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": null,
+      "false_negative_rate": 0.0,
+      "macro_detection_rate": 1.0,
+      "category_macro_f1": 0.0,
+      "categories": {
+        "Unknown anomaly": {
+          "flows": 10,
+          "detection_rate": 1.0,
+          "correct_type_rate": 0.0
+        }
+      },
+      "class_metrics": {
+        "DOS": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "Unknown anomaly": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 10
+        },
+        "WEB_ATTACK": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "category_confusion_labels": [
+        "DOS",
+        "Unknown anomaly",
+        "WEB_ATTACK"
+      ],
+      "category_confusion_matrix": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          5
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "sess_hb04_heartbleed": {
+      "flows": 10,
+      "binary_confusion_matrix": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          10
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": null,
+      "false_negative_rate": 0.0,
+      "macro_detection_rate": 1.0,
+      "category_macro_f1": 0.0,
+      "categories": {
+        "Unknown anomaly": {
+          "flows": 10,
+          "detection_rate": 1.0,
+          "correct_type_rate": 0.0
+        }
+      },
+      "class_metrics": {
+        "DOS": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "Unknown anomaly": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 10
+        },
+        "WEB_ATTACK": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "category_confusion_labels": [
+        "DOS",
+        "Unknown anomaly",
+        "WEB_ATTACK"
+      ],
+      "category_confusion_matrix": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          5
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "sess_hb05_heartbleed": {
+      "flows": 10,
+      "binary_confusion_matrix": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          10
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": null,
+      "false_negative_rate": 0.0,
+      "macro_detection_rate": 1.0,
+      "category_macro_f1": 0.0,
+      "categories": {
+        "Unknown anomaly": {
+          "flows": 10,
+          "detection_rate": 1.0,
+          "correct_type_rate": 0.0
+        }
+      },
+      "class_metrics": {
+        "DOS": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "Unknown anomaly": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 10
+        },
+        "WEB_ATTACK": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "category_confusion_labels": [
+        "DOS",
+        "Unknown anomaly",
+        "WEB_ATTACK"
+      ],
+      "category_confusion_matrix": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          5
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "sess_hb06_heartbleed": {
+      "flows": 10,
+      "binary_confusion_matrix": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          10
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": null,
+      "false_negative_rate": 0.0,
+      "macro_detection_rate": 1.0,
+      "category_macro_f1": 0.0,
+      "categories": {
+        "Unknown anomaly": {
+          "flows": 10,
+          "detection_rate": 1.0,
+          "correct_type_rate": 0.0
+        }
+      },
+      "class_metrics": {
+        "DOS": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "Unknown anomaly": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 10
+        },
+        "WEB_ATTACK": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "category_confusion_labels": [
+        "DOS",
+        "Unknown anomaly",
+        "WEB_ATTACK"
+      ],
+      "category_confusion_matrix": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          5
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "sess_s02_scan": {
+      "flows": 9841,
+      "binary_confusion_matrix": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          9841
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": null,
+      "false_negative_rate": 0.0,
+      "macro_detection_rate": 1.0,
+      "category_macro_f1": 0.19989833265555104,
+      "categories": {
+        "PORT_SCAN": {
+          "flows": 9841,
+          "detection_rate": 1.0,
+          "correct_type_rate": 0.9989838431053755
+        }
+      },
+      "class_metrics": {
+        "BRUTE_FORCE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "DOS": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "PORT_SCAN": {
+          "precision": 1.0,
+          "recall": 0.9989838431053755,
+          "f1": 0.9994916632777552,
+          "support": 9841
+        },
+        "Unknown anomaly": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "WEB_ATTACK": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "category_confusion_labels": [
+        "BRUTE_FORCE",
+        "DOS",
+        "PORT_SCAN",
+        "Unknown anomaly",
+        "WEB_ATTACK"
+      ],
+      "category_confusion_matrix": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          2,
+          9831,
+          6,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "sess_t01_goldeneye": {
+      "flows": 2360,
+      "binary_confusion_matrix": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2360
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": null,
+      "false_negative_rate": 0.0,
+      "macro_detection_rate": 1.0,
+      "category_macro_f1": 0.3237430979366463,
+      "categories": {
+        "DOS": {
+          "flows": 2360,
+          "detection_rate": 1.0,
+          "correct_type_rate": 0.9440677966101695
+        }
+      },
+      "class_metrics": {
+        "DDOS_LOIT": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "DOS": {
+          "precision": 1.0,
+          "recall": 0.9440677966101695,
+          "f1": 0.9712292938099389,
+          "support": 2360
+        },
+        "Unknown anomaly": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "category_confusion_labels": [
+        "DDOS_LOIT",
+        "DOS",
+        "Unknown anomaly"
+      ],
+      "category_confusion_matrix": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          128,
+          2228,
+          4
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "sess_t01_hulk": {
+      "flows": 3341,
+      "binary_confusion_matrix": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3341
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": null,
+      "false_negative_rate": 0.0,
+      "macro_detection_rate": 1.0,
+      "category_macro_f1": 0.32775410833840535,
+      "categories": {
+        "DOS": {
+          "flows": 3341,
+          "detection_rate": 1.0,
+          "correct_type_rate": 0.9670757258305896
+        }
+      },
+      "class_metrics": {
+        "DDOS_LOIT": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "DOS": {
+          "precision": 1.0,
+          "recall": 0.9670757258305896,
+          "f1": 0.983262325015216,
+          "support": 3341
+        },
+        "Unknown anomaly": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "category_confusion_labels": [
+        "DDOS_LOIT",
+        "DOS",
+        "Unknown anomaly"
+      ],
+      "category_confusion_matrix": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          99,
+          3231,
+          11
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "sess_t01_slowhttptest": {
+      "flows": 968,
+      "binary_confusion_matrix": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          968
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": null,
+      "false_negative_rate": 0.0,
+      "macro_detection_rate": 1.0,
+      "category_macro_f1": 0.2487019730010384,
+      "categories": {
+        "DOS": {
+          "flows": 968,
+          "detection_rate": 1.0,
+          "correct_type_rate": 0.9896694214876033
+        }
+      },
+      "class_metrics": {
+        "DDOS_LOIT": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "DOS": {
+          "precision": 1.0,
+          "recall": 0.9896694214876033,
+          "f1": 0.9948078920041536,
+          "support": 968
+        },
+        "Unknown anomaly": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "WEB_ATTACK": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "category_confusion_labels": [
+        "DDOS_LOIT",
+        "DOS",
+        "Unknown anomaly",
+        "WEB_ATTACK"
+      ],
+      "category_confusion_matrix": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          958,
+          3,
+          6
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "sess_t01_slowloris": {
+      "flows": 3041,
+      "binary_confusion_matrix": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3041
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": null,
+      "false_negative_rate": 0.0,
+      "macro_detection_rate": 1.0,
+      "category_macro_f1": 0.33272936913193873,
+      "categories": {
+        "DOS": {
+          "flows": 3041,
+          "detection_rate": 1.0,
+          "correct_type_rate": 0.996382768826044
+        }
+      },
+      "class_metrics": {
+        "DDOS_LOIT": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "DOS": {
+          "precision": 1.0,
+          "recall": 0.996382768826044,
+          "f1": 0.9981881073958162,
+          "support": 3041
+        },
+        "Unknown anomaly": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "category_confusion_labels": [
+        "DDOS_LOIT",
+        "DOS",
+        "Unknown anomaly"
+      ],
+      "category_confusion_matrix": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          3030,
+          9
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "thu-benign-dns-dc-clean-10-test": {
+      "flows": 838,
+      "binary_confusion_matrix": [
+        [
+          836,
+          2
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.002386634844868735,
+      "false_negative_rate": null,
+      "macro_detection_rate": null,
+      "category_macro_f1": 0.4994026284348865,
+      "categories": {
+        "BENIGN": {
+          "flows": 838,
+          "detection_rate": 0.002386634844868735,
+          "correct_type_rate": 0.9976133651551312
+        }
+      },
+      "class_metrics": {
+        "BENIGN": {
+          "precision": 1.0,
+          "recall": 0.9976133651551312,
+          "f1": 0.998805256869773,
+          "support": 838
+        },
+        "INFILTRATION": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "category_confusion_labels": [
+        "BENIGN",
+        "INFILTRATION"
+      ],
+      "category_confusion_matrix": [
+        [
+          836,
+          2
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "false_positive_rate_95pct_wilson": [
+        0.0006547318275314101,
+        0.008660084641505047
+      ]
+    },
+    "thu-benign-dns-dc-clean-13-test": {
+      "flows": 3501,
+      "binary_confusion_matrix": [
+        [
+          3472,
+          29
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.008283347614967152,
+      "false_negative_rate": null,
+      "macro_detection_rate": null,
+      "category_macro_f1": 0.4979205506955399,
+      "categories": {
+        "BENIGN": {
+          "flows": 3501,
+          "detection_rate": 0.008283347614967152,
+          "correct_type_rate": 0.9917166523850328
+        }
+      },
+      "class_metrics": {
+        "BENIGN": {
+          "precision": 1.0,
+          "recall": 0.9917166523850328,
+          "f1": 0.9958411013910798,
+          "support": 3501
+        },
+        "INFILTRATION": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "category_confusion_labels": [
+        "BENIGN",
+        "INFILTRATION"
+      ],
+      "category_confusion_matrix": [
+        [
+          3472,
+          29
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "false_positive_rate_95pct_wilson": [
+        0.005773619210701266,
+        0.011871001305101787
+      ]
+    },
+    "thu-benign-web-server-clean-12-test": {
+      "flows": 35,
+      "binary_confusion_matrix": [
+        [
+          35,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": null,
+      "macro_detection_rate": null,
+      "category_macro_f1": 1.0,
+      "categories": {
+        "BENIGN": {
+          "flows": 35,
+          "detection_rate": 0.0,
+          "correct_type_rate": 1.0
+        }
+      },
+      "class_metrics": {
+        "BENIGN": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 35
+        }
+      },
+      "category_confusion_labels": [
+        "BENIGN"
+      ],
+      "category_confusion_matrix": [
+        [
+          35
+        ]
+      ],
+      "false_positive_rate_95pct_wilson": [
+        0.0,
+        0.09890426758938868
+      ]
+    },
+    "thu-benign-web-server-clean-13-test": {
+      "flows": 46,
+      "binary_confusion_matrix": [
+        [
+          46,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": null,
+      "macro_detection_rate": null,
+      "category_macro_f1": 1.0,
+      "categories": {
+        "BENIGN": {
+          "flows": 46,
+          "detection_rate": 0.0,
+          "correct_type_rate": 1.0
+        }
+      },
+      "class_metrics": {
+        "BENIGN": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 46
+        }
+      },
+      "category_confusion_labels": [
+        "BENIGN"
+      ],
+      "category_confusion_matrix": [
+        [
+          46
+        ]
+      ],
+      "false_positive_rate_95pct_wilson": [
+        -6.938893903907228e-18,
+        0.07707617732978073
+      ]
+    },
+    "thu-benign-web-server-clean-14-test": {
+      "flows": 42,
+      "binary_confusion_matrix": [
+        [
+          42,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": null,
+      "macro_detection_rate": null,
+      "category_macro_f1": 1.0,
+      "categories": {
+        "BENIGN": {
+          "flows": 42,
+          "detection_rate": 0.0,
+          "correct_type_rate": 1.0
+        }
+      },
+      "class_metrics": {
+        "BENIGN": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 42
+        }
+      },
+      "category_confusion_labels": [
+        "BENIGN"
+      ],
+      "category_confusion_matrix": [
+        [
+          42
+        ]
+      ],
+      "false_positive_rate_95pct_wilson": [
+        0.0,
+        0.08380161250916197
+      ]
+    },
+    "thu-benign-web-server-late-03-test": {
+      "flows": 21,
+      "binary_confusion_matrix": [
+        [
+          21,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": null,
+      "macro_detection_rate": null,
+      "category_macro_f1": 1.0,
+      "categories": {
+        "BENIGN": {
+          "flows": 21,
+          "detection_rate": 0.0,
+          "correct_type_rate": 1.0
+        }
+      },
+      "class_metrics": {
+        "BENIGN": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 21
+        }
+      },
+      "category_confusion_labels": [
+        "BENIGN"
+      ],
+      "category_confusion_matrix": [
+        [
+          21
+        ]
+      ],
+      "false_positive_rate_95pct_wilson": [
+        0.0,
+        0.15464382326420195
+      ]
+    },
+    "thu-infil-mac-cooldisk-03-mac_cooldisk_03-test": {
+      "flows": 13,
+      "binary_confusion_matrix": [
+        [
+          0,
+          0
+        ],
+        [
+          4,
+          9
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 0.6923076923076923,
+      "f1": 0.8181818181818182,
+      "false_positive_rate": null,
+      "false_negative_rate": 0.3076923076923077,
+      "macro_detection_rate": 0.6923076923076923,
+      "category_macro_f1": 0.1568627450980392,
+      "categories": {
+        "INFILTRATION": {
+          "flows": 13,
+          "detection_rate": 0.6923076923076923,
+          "correct_type_rate": 0.3076923076923077
+        }
+      },
+      "class_metrics": {
+        "BENIGN": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "INFILTRATION": {
+          "precision": 1.0,
+          "recall": 0.3076923076923077,
+          "f1": 0.47058823529411764,
+          "support": 13
+        },
+        "Unknown anomaly": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "category_confusion_labels": [
+        "BENIGN",
+        "INFILTRATION",
+        "Unknown anomaly"
+      ],
+      "category_confusion_matrix": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          4,
+          5
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "thu-infil-vista-scan-dc-infil-vista-scan-dc-05-test": {
+      "flows": 939,
+      "binary_confusion_matrix": [
+        [
+          0,
+          0
+        ],
+        [
+          787,
+          152
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 0.16187433439829607,
+      "f1": 0.27864344637946836,
+      "false_positive_rate": null,
+      "false_negative_rate": 0.838125665601704,
+      "macro_detection_rate": 0.16187433439829607,
+      "category_macro_f1": 0.13932172318973418,
+      "categories": {
+        "INFILTRATION": {
+          "flows": 939,
+          "detection_rate": 0.16187433439829607,
+          "correct_type_rate": 0.16187433439829607
+        }
+      },
+      "class_metrics": {
+        "BENIGN": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "INFILTRATION": {
+          "precision": 1.0,
+          "recall": 0.16187433439829607,
+          "f1": 0.27864344637946836,
+          "support": 939
+        }
+      },
+      "category_confusion_labels": [
+        "BENIGN",
+        "INFILTRATION"
+      ],
+      "category_confusion_matrix": [
+        [
+          0,
+          0
+        ],
+        [
+          787,
+          152
+        ]
+      ]
+    },
+    "thu-infil-vista-scan-ubuntu-infil-vista-scan-ubuntu-05-test": {
+      "flows": 1030,
+      "binary_confusion_matrix": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1030
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": null,
+      "false_negative_rate": 0.0,
+      "macro_detection_rate": 1.0,
+      "category_macro_f1": 0.44831280128548473,
+      "categories": {
+        "INFILTRATION": {
+          "flows": 1030,
+          "detection_rate": 1.0,
+          "correct_type_rate": 0.8126213592233009
+        }
+      },
+      "class_metrics": {
+        "INFILTRATION": {
+          "precision": 1.0,
+          "recall": 0.8126213592233009,
+          "f1": 0.8966256025709695,
+          "support": 1030
+        },
+        "PORT_SCAN": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "category_confusion_labels": [
+        "INFILTRATION",
+        "PORT_SCAN"
+      ],
+      "category_confusion_matrix": [
+        [
+          837,
+          193
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "thu-infil-vista-scan-web-infil-vista-scan-web-05-test": {
+      "flows": 1003,
+      "binary_confusion_matrix": [
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          1000
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 0.9970089730807578,
+      "f1": 0.9985022466300549,
+      "false_positive_rate": null,
+      "false_negative_rate": 0.0029910269192422734,
+      "macro_detection_rate": 0.9970089730807578,
+      "category_macro_f1": 0.24786324786324787,
+      "categories": {
+        "INFILTRATION": {
+          "flows": 1003,
+          "detection_rate": 0.9970089730807578,
+          "correct_type_rate": 0.9830508474576272
+        }
+      },
+      "class_metrics": {
+        "BENIGN": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "INFILTRATION": {
+          "precision": 1.0,
+          "recall": 0.9830508474576272,
+          "f1": 0.9914529914529915,
+          "support": 1003
+        },
+        "PORT_SCAN": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "Unknown anomaly": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "category_confusion_labels": [
+        "BENIGN",
+        "INFILTRATION",
+        "PORT_SCAN",
+        "Unknown anomaly"
+      ],
+      "category_confusion_matrix": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          986,
+          13,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "thu-web-bruteforce-web-bruteforce-04-test": {
+      "flows": 305,
+      "binary_confusion_matrix": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          305
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": null,
+      "false_negative_rate": 0.0,
+      "macro_detection_rate": 1.0,
+      "category_macro_f1": 1.0,
+      "categories": {
+        "WEB_ATTACK": {
+          "flows": 305,
+          "detection_rate": 1.0,
+          "correct_type_rate": 1.0
+        }
+      },
+      "class_metrics": {
+        "WEB_ATTACK": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 305
+        }
+      },
+      "category_confusion_labels": [
+        "WEB_ATTACK"
+      ],
+      "category_confusion_matrix": [
+        [
+          305
+        ]
+      ]
+    },
+    "thu-web-xss-web-xss-04-test": {
+      "flows": 259,
+      "binary_confusion_matrix": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          257
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 0.9922779922779923,
+      "f1": 0.9961240310077519,
+      "false_positive_rate": null,
+      "false_negative_rate": 0.007722007722007722,
+      "macro_detection_rate": 0.9922779922779923,
+      "category_macro_f1": 0.49806201550387597,
+      "categories": {
+        "WEB_ATTACK": {
+          "flows": 259,
+          "detection_rate": 0.9922779922779923,
+          "correct_type_rate": 0.9922779922779923
+        }
+      },
+      "class_metrics": {
+        "BENIGN": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "WEB_ATTACK": {
+          "precision": 1.0,
+          "recall": 0.9922779922779923,
+          "f1": 0.9961240310077519,
+          "support": 259
+        }
+      },
+      "category_confusion_labels": [
+        "BENIGN",
+        "WEB_ATTACK"
+      ],
+      "category_confusion_matrix": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          257
+        ]
+      ]
+    },
+    "tue-benign-dns-dc-17-test": {
+      "flows": 2392,
+      "binary_confusion_matrix": [
+        [
+          2382,
+          10
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.004180602006688963,
+      "false_negative_rate": null,
+      "macro_detection_rate": null,
+      "category_macro_f1": 0.24947633012149142,
+      "categories": {
+        "BENIGN": {
+          "flows": 2392,
+          "detection_rate": 0.004180602006688963,
+          "correct_type_rate": 0.995819397993311
+        }
+      },
+      "class_metrics": {
+        "BENIGN": {
+          "precision": 1.0,
+          "recall": 0.995819397993311,
+          "f1": 0.9979053204859657,
+          "support": 2392
+        },
+        "BRUTE_FORCE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "INFILTRATION": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "Unknown anomaly": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "category_confusion_labels": [
+        "BENIGN",
+        "BRUTE_FORCE",
+        "INFILTRATION",
+        "Unknown anomaly"
+      ],
+      "category_confusion_matrix": [
+        [
+          2382,
+          1,
+          8,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "false_positive_rate_95pct_wilson": [
+        0.0022724014898237712,
+        0.007678840695803191
+      ]
+    },
+    "tue-benign-dns-dc-18-test": {
+      "flows": 1977,
+      "binary_confusion_matrix": [
+        [
+          1957,
+          20
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.010116337885685382,
+      "false_negative_rate": null,
+      "macro_detection_rate": null,
+      "category_macro_f1": 0.33163870530418577,
+      "categories": {
+        "BENIGN": {
+          "flows": 1977,
+          "detection_rate": 0.010116337885685382,
+          "correct_type_rate": 0.9898836621143147
+        }
+      },
+      "class_metrics": {
+        "BENIGN": {
+          "precision": 1.0,
+          "recall": 0.9898836621143147,
+          "f1": 0.9949161159125572,
+          "support": 1977
+        },
+        "INFILTRATION": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "Unknown anomaly": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "category_confusion_labels": [
+        "BENIGN",
+        "INFILTRATION",
+        "Unknown anomaly"
+      ],
+      "category_confusion_matrix": [
+        [
+          1957,
+          18,
+          2
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "false_positive_rate_95pct_wilson": [
+        0.006558241911193069,
+        0.01557457274698051
+      ]
+    },
+    "tue-benign-dns-dc-22-test": {
+      "flows": 3610,
+      "binary_confusion_matrix": [
+        [
+          3579,
+          31
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.008587257617728532,
+      "false_negative_rate": null,
+      "macro_detection_rate": null,
+      "category_macro_f1": 0.24892196411183753,
+      "categories": {
+        "BENIGN": {
+          "flows": 3610,
+          "detection_rate": 0.008587257617728532,
+          "correct_type_rate": 0.9914127423822715
+        }
+      },
+      "class_metrics": {
+        "BENIGN": {
+          "precision": 1.0,
+          "recall": 0.9914127423822715,
+          "f1": 0.9956878564473501,
+          "support": 3610
+        },
+        "BRUTE_FORCE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "INFILTRATION": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "Unknown anomaly": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "category_confusion_labels": [
+        "BENIGN",
+        "BRUTE_FORCE",
+        "INFILTRATION",
+        "Unknown anomaly"
+      ],
+      "category_confusion_matrix": [
+        [
+          3579,
+          4,
+          25,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "false_positive_rate_95pct_wilson": [
+        0.006056289478822342,
+        0.012162992738749122
+      ]
+    },
+    "tue-benign-web-server-19-test": {
+      "flows": 43,
+      "binary_confusion_matrix": [
+        [
+          43,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": null,
+      "macro_detection_rate": null,
+      "category_macro_f1": 1.0,
+      "categories": {
+        "BENIGN": {
+          "flows": 43,
+          "detection_rate": 0.0,
+          "correct_type_rate": 1.0
+        }
+      },
+      "class_metrics": {
+        "BENIGN": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 43
+        }
+      },
+      "category_confusion_labels": [
+        "BENIGN"
+      ],
+      "category_confusion_matrix": [
+        [
+          43
+        ]
+      ],
+      "false_positive_rate_95pct_wilson": [
+        0.0,
+        0.08201257002322722
+      ]
+    },
+    "tue-benign-web-server-20-test": {
+      "flows": 48,
+      "binary_confusion_matrix": [
+        [
+          48,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": null,
+      "macro_detection_rate": null,
+      "category_macro_f1": 1.0,
+      "categories": {
+        "BENIGN": {
+          "flows": 48,
+          "detection_rate": 0.0,
+          "correct_type_rate": 1.0
+        }
+      },
+      "class_metrics": {
+        "BENIGN": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 48
+        }
+      },
+      "category_confusion_labels": [
+        "BENIGN"
+      ],
+      "category_confusion_matrix": [
+        [
+          48
+        ]
+      ],
+      "false_positive_rate_95pct_wilson": [
+        0.0,
+        0.0741026511527422
+      ]
+    },
+    "tue-benign-web-server-21-test": {
+      "flows": 61,
+      "binary_confusion_matrix": [
+        [
+          61,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": null,
+      "macro_detection_rate": null,
+      "category_macro_f1": 1.0,
+      "categories": {
+        "BENIGN": {
+          "flows": 61,
+          "detection_rate": 0.0,
+          "correct_type_rate": 1.0
+        }
+      },
+      "class_metrics": {
+        "BENIGN": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 61
+        }
+      },
+      "category_confusion_labels": [
+        "BENIGN"
+      ],
+      "category_confusion_matrix": [
+        [
+          61
+        ]
+      ],
+      "false_positive_rate_95pct_wilson": [
+        0.0,
+        0.05924591620194442
+      ]
+    },
+    "tue-benign-web-server-22-test": {
+      "flows": 43,
+      "binary_confusion_matrix": [
+        [
+          42,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.023255813953488372,
+      "false_negative_rate": null,
+      "macro_detection_rate": null,
+      "category_macro_f1": 0.49411764705882355,
+      "categories": {
+        "BENIGN": {
+          "flows": 43,
+          "detection_rate": 0.023255813953488372,
+          "correct_type_rate": 0.9767441860465116
+        }
+      },
+      "class_metrics": {
+        "BENIGN": {
+          "precision": 1.0,
+          "recall": 0.9767441860465116,
+          "f1": 0.9882352941176471,
+          "support": 43
+        },
+        "Unknown anomaly": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "category_confusion_labels": [
+        "BENIGN",
+        "Unknown anomaly"
+      ],
+      "category_confusion_matrix": [
+        [
+          42,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "false_positive_rate_95pct_wilson": [
+        0.004116981177419918,
+        0.12059267861216882
+      ]
+    },
+    "tue-benign-web-server-23-test": {
+      "flows": 27,
+      "binary_confusion_matrix": [
+        [
+          25,
+          2
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.07407407407407407,
+      "false_negative_rate": null,
+      "macro_detection_rate": null,
+      "category_macro_f1": 0.32051282051282054,
+      "categories": {
+        "BENIGN": {
+          "flows": 27,
+          "detection_rate": 0.07407407407407407,
+          "correct_type_rate": 0.9259259259259259
+        }
+      },
+      "class_metrics": {
+        "BENIGN": {
+          "precision": 1.0,
+          "recall": 0.9259259259259259,
+          "f1": 0.9615384615384616,
+          "support": 27
+        },
+        "BOT": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "Unknown anomaly": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "category_confusion_labels": [
+        "BENIGN",
+        "BOT",
+        "Unknown anomaly"
+      ],
+      "category_confusion_matrix": [
+        [
+          25,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "false_positive_rate_95pct_wilson": [
+        0.020554221697383523,
+        0.2336997729073062
+      ]
+    },
+    "tue-ftp-patator-ftp-patator-08-test": {
+      "flows": 339,
+      "binary_confusion_matrix": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          339
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": null,
+      "false_negative_rate": 0.0,
+      "macro_detection_rate": 1.0,
+      "category_macro_f1": 1.0,
+      "categories": {
+        "BRUTE_FORCE": {
+          "flows": 339,
+          "detection_rate": 1.0,
+          "correct_type_rate": 1.0
+        }
+      },
+      "class_metrics": {
+        "BRUTE_FORCE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 339
+        }
+      },
+      "category_confusion_labels": [
+        "BRUTE_FORCE"
+      ],
+      "category_confusion_matrix": [
+        [
+          339
+        ]
+      ]
+    },
+    "tue-ftp-patator-ftp-patator-09-test": {
+      "flows": 355,
+      "binary_confusion_matrix": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          355
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": null,
+      "false_negative_rate": 0.0,
+      "macro_detection_rate": 1.0,
+      "category_macro_f1": 1.0,
+      "categories": {
+        "BRUTE_FORCE": {
+          "flows": 355,
+          "detection_rate": 1.0,
+          "correct_type_rate": 1.0
+        }
+      },
+      "class_metrics": {
+        "BRUTE_FORCE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 355
+        }
+      },
+      "category_confusion_labels": [
+        "BRUTE_FORCE"
+      ],
+      "category_confusion_matrix": [
+        [
+          355
+        ]
+      ]
+    },
+    "tue-ssh-patator-ssh-patator-08-test": {
+      "flows": 246,
+      "binary_confusion_matrix": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          246
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": null,
+      "false_negative_rate": 0.0,
+      "macro_detection_rate": 1.0,
+      "category_macro_f1": 1.0,
+      "categories": {
+        "BRUTE_FORCE": {
+          "flows": 246,
+          "detection_rate": 1.0,
+          "correct_type_rate": 1.0
+        }
+      },
+      "class_metrics": {
+        "BRUTE_FORCE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 246
+        }
+      },
+      "category_confusion_labels": [
+        "BRUTE_FORCE"
+      ],
+      "category_confusion_matrix": [
+        [
+          246
+        ]
+      ]
+    },
+    "tue-ssh-patator-ssh-patator-09-test": {
+      "flows": 240,
+      "binary_confusion_matrix": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          240
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": null,
+      "false_negative_rate": 0.0,
+      "macro_detection_rate": 1.0,
+      "category_macro_f1": 1.0,
+      "categories": {
+        "BRUTE_FORCE": {
+          "flows": 240,
+          "detection_rate": 1.0,
+          "correct_type_rate": 1.0
+        }
+      },
+      "class_metrics": {
+        "BRUTE_FORCE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 240
+        }
+      },
+      "category_confusion_labels": [
+        "BRUTE_FORCE"
+      ],
+      "category_confusion_matrix": [
+        [
+          240
+        ]
+      ]
+    },
+    "wed-benign-dns-dc-21-test": {
+      "flows": 1869,
+      "binary_confusion_matrix": [
+        [
+          1859,
+          10
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.005350454788657036,
+      "false_negative_rate": null,
+      "macro_detection_rate": null,
+      "category_macro_f1": 0.3324391988555079,
+      "categories": {
+        "BENIGN": {
+          "flows": 1869,
+          "detection_rate": 0.005350454788657036,
+          "correct_type_rate": 0.994649545211343
+        }
+      },
+      "class_metrics": {
+        "BENIGN": {
+          "precision": 1.0,
+          "recall": 0.994649545211343,
+          "f1": 0.9973175965665236,
+          "support": 1869
+        },
+        "INFILTRATION": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "Unknown anomaly": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "category_confusion_labels": [
+        "BENIGN",
+        "INFILTRATION",
+        "Unknown anomaly"
+      ],
+      "category_confusion_matrix": [
+        [
+          1859,
+          9,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "false_positive_rate_95pct_wilson": [
+        0.0029088335646174834,
+        0.009821340733091408
+      ]
+    },
+    "wed-benign-web-server-18-test": {
+      "flows": 36,
+      "binary_confusion_matrix": [
+        [
+          35,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.027777777777777776,
+      "false_negative_rate": null,
+      "macro_detection_rate": null,
+      "category_macro_f1": 0.49295774647887325,
+      "categories": {
+        "BENIGN": {
+          "flows": 36,
+          "detection_rate": 0.027777777777777776,
+          "correct_type_rate": 0.9722222222222222
+        }
+      },
+      "class_metrics": {
+        "BENIGN": {
+          "precision": 1.0,
+          "recall": 0.9722222222222222,
+          "f1": 0.9859154929577465,
+          "support": 36
+        },
+        "Unknown anomaly": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "category_confusion_labels": [
+        "BENIGN",
+        "Unknown anomaly"
+      ],
+      "category_confusion_matrix": [
+        [
+          35,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "false_positive_rate_95pct_wilson": [
+        0.004920280295569679,
+        0.141700337350308
+      ]
+    },
+    "wed-benign-web-server-19-test": {
+      "flows": 39,
+      "binary_confusion_matrix": [
+        [
+          39,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": null,
+      "macro_detection_rate": null,
+      "category_macro_f1": 1.0,
+      "categories": {
+        "BENIGN": {
+          "flows": 39,
+          "detection_rate": 0.0,
+          "correct_type_rate": 1.0
+        }
+      },
+      "class_metrics": {
+        "BENIGN": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 39
+        }
+      },
+      "category_confusion_labels": [
+        "BENIGN"
+      ],
+      "category_confusion_matrix": [
+        [
+          39
+        ]
+      ],
+      "false_positive_rate_95pct_wilson": [
+        0.0,
+        0.08966985360023902
+      ]
+    },
+    "wed-benign-web-server-20-test": {
+      "flows": 47,
+      "binary_confusion_matrix": [
+        [
+          47,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": null,
+      "macro_detection_rate": null,
+      "category_macro_f1": 1.0,
+      "categories": {
+        "BENIGN": {
+          "flows": 47,
+          "detection_rate": 0.0,
+          "correct_type_rate": 1.0
+        }
+      },
+      "class_metrics": {
+        "BENIGN": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 47
+        }
+      },
+      "category_confusion_labels": [
+        "BENIGN"
+      ],
+      "category_confusion_matrix": [
+        [
+          47
+        ]
+      ],
+      "false_positive_rate_95pct_wilson": [
+        6.938893903907228e-18,
+        0.0755601711983887
+      ]
+    },
+    "wed-benign-web-server-21-test": {
+      "flows": 51,
+      "binary_confusion_matrix": [
+        [
+          50,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.0196078431372549,
+      "false_negative_rate": null,
+      "macro_detection_rate": null,
+      "category_macro_f1": 0.49504950495049505,
+      "categories": {
+        "BENIGN": {
+          "flows": 51,
+          "detection_rate": 0.0196078431372549,
+          "correct_type_rate": 0.9803921568627451
+        }
+      },
+      "class_metrics": {
+        "BENIGN": {
+          "precision": 1.0,
+          "recall": 0.9803921568627451,
+          "f1": 0.9900990099009901,
+          "support": 51
+        },
+        "INFILTRATION": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "category_confusion_labels": [
+        "BENIGN",
+        "INFILTRATION"
+      ],
+      "category_confusion_matrix": [
+        [
+          50,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "false_positive_rate_95pct_wilson": [
+        0.003469603253442241,
+        0.10304807675589372
+      ]
+    },
+    "wed-benign-web-server-22-test": {
+      "flows": 36,
+      "binary_confusion_matrix": [
+        [
+          35,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.027777777777777776,
+      "false_negative_rate": null,
+      "macro_detection_rate": null,
+      "category_macro_f1": 0.49295774647887325,
+      "categories": {
+        "BENIGN": {
+          "flows": 36,
+          "detection_rate": 0.027777777777777776,
+          "correct_type_rate": 0.9722222222222222
+        }
+      },
+      "class_metrics": {
+        "BENIGN": {
+          "precision": 1.0,
+          "recall": 0.9722222222222222,
+          "f1": 0.9859154929577465,
+          "support": 36
+        },
+        "Unknown anomaly": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "category_confusion_labels": [
+        "BENIGN",
+        "Unknown anomaly"
+      ],
+      "category_confusion_matrix": [
+        [
+          35,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "false_positive_rate_95pct_wilson": [
+        0.004920280295569679,
+        0.141700337350308
+      ]
+    },
+    "wed-dos-goldeneye-dos-goldeneye-04-test": {
+      "flows": 285,
+      "binary_confusion_matrix": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          285
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": null,
+      "false_negative_rate": 0.0,
+      "macro_detection_rate": 1.0,
+      "category_macro_f1": 1.0,
+      "categories": {
+        "DOS": {
+          "flows": 285,
+          "detection_rate": 1.0,
+          "correct_type_rate": 1.0
+        }
+      },
+      "class_metrics": {
+        "DOS": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 285
+        }
+      },
+      "category_confusion_labels": [
+        "DOS"
+      ],
+      "category_confusion_matrix": [
+        [
+          285
+        ]
+      ]
+    },
+    "wed-dos-hulk-dos-hulk-04-test": {
+      "flows": 27183,
+      "binary_confusion_matrix": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          27183
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": null,
+      "false_negative_rate": 0.0,
+      "macro_detection_rate": 1.0,
+      "category_macro_f1": 0.4999080138347193,
+      "categories": {
+        "DOS": {
+          "flows": 27183,
+          "detection_rate": 1.0,
+          "correct_type_rate": 0.9996321230180628
+        }
+      },
+      "class_metrics": {
+        "DOS": {
+          "precision": 1.0,
+          "recall": 0.9996321230180628,
+          "f1": 0.9998160276694386,
+          "support": 27183
+        },
+        "PORT_SCAN": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "category_confusion_labels": [
+        "DOS",
+        "PORT_SCAN"
+      ],
+      "category_confusion_matrix": [
+        [
+          27173,
+          10
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "wed-dos-slowhttptest-dos-slowhttptest-04-test": {
+      "flows": 180,
+      "binary_confusion_matrix": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          180
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": null,
+      "false_negative_rate": 0.0,
+      "macro_detection_rate": 1.0,
+      "category_macro_f1": 0.4972067039106145,
+      "categories": {
+        "DOS": {
+          "flows": 180,
+          "detection_rate": 1.0,
+          "correct_type_rate": 0.9888888888888889
+        }
+      },
+      "class_metrics": {
+        "DOS": {
+          "precision": 1.0,
+          "recall": 0.9888888888888889,
+          "f1": 0.994413407821229,
+          "support": 180
+        },
+        "WEB_ATTACK": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "category_confusion_labels": [
+        "DOS",
+        "WEB_ATTACK"
+      ],
+      "category_confusion_matrix": [
+        [
+          178,
+          2
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "wed-dos-slowloris-dos-slowloris-04-test": {
+      "flows": 877,
+      "binary_confusion_matrix": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          877
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": null,
+      "false_negative_rate": 0.0,
+      "macro_detection_rate": 1.0,
+      "category_macro_f1": 1.0,
+      "categories": {
+        "DOS": {
+          "flows": 877,
+          "detection_rate": 1.0,
+          "correct_type_rate": 1.0
+        }
+      },
+      "class_metrics": {
+        "DOS": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 877
+        }
+      },
+      "category_confusion_labels": [
+        "DOS"
+      ],
+      "category_confusion_matrix": [
+        [
+          877
+        ]
+      ]
+    }
+  },
+  "all_independent_session_rows_secondary": {
+    "flows": 147735,
+    "binary_confusion_matrix": [
+      [
+        21238,
+        173
+      ],
+      [
+        801,
+        125523
+      ]
+    ],
+    "precision": 0.9986236634419552,
+    "recall": 0.9936591621544599,
+    "f1": 0.9961352273629077,
+    "false_positive_rate": 0.008079958899631031,
+    "false_negative_rate": 0.00634083784554004,
+    "macro_detection_rate": 0.9700216676853198,
+    "category_macro_f1": 0.8269140141533993,
+    "categories": {
+      "BENIGN": {
+        "flows": 21411,
+        "detection_rate": 0.008079958899631031,
+        "correct_type_rate": 0.991920041100369
+      },
+      "BOT": {
+        "flows": 132,
+        "detection_rate": 1.0,
+        "correct_type_rate": 1.0
+      },
+      "BRUTE_FORCE": {
+        "flows": 1877,
+        "detection_rate": 1.0,
+        "correct_type_rate": 0.9392647842301545
+      },
+      "DDOS_LOIT": {
+        "flows": 31440,
+        "detection_rate": 1.0,
+        "correct_type_rate": 0.9742048346055979
+      },
+      "DOS": {
+        "flows": 69113,
+        "detection_rate": 1.0,
+        "correct_type_rate": 0.9794249996382736
+      },
+      "INFILTRATION": {
+        "flows": 3357,
+        "detection_rate": 0.761989871909443,
+        "correct_type_rate": 0.6249627643729521
+      },
+      "PORT_SCAN": {
+        "flows": 19178,
+        "detection_rate": 1.0,
+        "correct_type_rate": 0.9925956825529252
+      },
+      "Unknown anomaly": {
+        "flows": 126,
+        "detection_rate": 1.0,
+        "correct_type_rate": 0.0
+      },
+      "WEB_ATTACK": {
+        "flows": 1101,
+        "detection_rate": 0.9981834695731153,
+        "correct_type_rate": 0.9981834695731153
+      }
+    },
+    "class_metrics": {
+      "BENIGN": {
+        "precision": 0.9636553382639865,
+        "recall": 0.991920041100369,
+        "f1": 0.9775834292289989,
+        "support": 21411
+      },
+      "BOT": {
+        "precision": 0.9777777777777777,
+        "recall": 1.0,
+        "f1": 0.9887640449438202,
+        "support": 132
+      },
+      "BRUTE_FORCE": {
+        "precision": 0.7681917211328976,
+        "recall": 0.9392647842301545,
+        "f1": 0.8451581975071908,
+        "support": 1877
+      },
+      "DDOS_LOIT": {
+        "precision": 0.9685671821142839,
+        "recall": 0.9742048346055979,
+        "f1": 0.9713778285206857,
+        "support": 31440
+      },
+      "DOS": {
+        "precision": 0.9916932813736119,
+        "recall": 0.9794249996382736,
+        "f1": 0.9855209614838648,
+        "support": 69113
+      },
+      "INFILTRATION": {
+        "precision": 0.9201754385964912,
+        "recall": 0.6249627643729521,
+        "f1": 0.7443675714032286,
+        "support": 3357
+      },
+      "PORT_SCAN": {
+        "precision": 0.9757047667862635,
+        "recall": 0.9925956825529252,
+        "f1": 0.9840777502067825,
+        "support": 19178
+      },
+      "Unknown anomaly": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 126
+      },
+      "WEB_ATTACK": {
+        "precision": 0.8978758169934641,
+        "recall": 0.9981834695731153,
+        "f1": 0.9453763440860216,
+        "support": 1101
+      }
+    },
+    "category_confusion_labels": [
+      "BENIGN",
+      "BOT",
+      "BRUTE_FORCE",
+      "DDOS_LOIT",
+      "DOS",
+      "INFILTRATION",
+      "PORT_SCAN",
+      "Unknown anomaly",
+      "WEB_ATTACK"
+    ],
+    "category_confusion_matrix": [
+      [
+        21238,
+        3,
+        15,
+        1,
+        0,
+        128,
+        0,
+        16,
+        10
+      ],
+      [
+        0,
+        132,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1763,
+        80,
+        2,
+        0,
+        0,
+        30,
+        2
+      ],
+      [
+        0,
+        0,
+        185,
+        30629,
+        479,
+        0,
+        0,
+        147,
+        0
+      ],
+      [
+        0,
+        0,
+        331,
+        911,
+        67691,
+        0,
+        22,
+        148,
+        10
+      ],
+      [
+        799,
+        0,
+        0,
+        2,
+        0,
+        2098,
+        452,
+        6,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        2,
+        54,
+        19036,
+        24,
+        61
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        84,
+        0,
+        0,
+        0,
+        42
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1099
+      ]
+    ],
+    "false_positive_rate_95pct_wilson": [
+      0.0069658996622596085,
+      0.009370508821845171
+    ],
+    "sessions": {
+      "fri-ares-192-168-10-14-04-test": {
+        "flows": 30,
+        "binary_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            30
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.0,
+        "macro_detection_rate": 1.0,
+        "category_macro_f1": 1.0,
+        "categories": {
+          "BOT": {
+            "flows": 30,
+            "detection_rate": 1.0,
+            "correct_type_rate": 1.0
+          }
+        },
+        "class_metrics": {
+          "BOT": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 30
+          }
+        },
+        "category_confusion_labels": [
+          "BOT"
+        ],
+        "category_confusion_matrix": [
+          [
+            30
+          ]
+        ]
+      },
+      "fri-ares-192-168-10-15-04-test": {
+        "flows": 42,
+        "binary_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            42
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.0,
+        "macro_detection_rate": 1.0,
+        "category_macro_f1": 1.0,
+        "categories": {
+          "BOT": {
+            "flows": 42,
+            "detection_rate": 1.0,
+            "correct_type_rate": 1.0
+          }
+        },
+        "class_metrics": {
+          "BOT": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 42
+          }
+        },
+        "category_confusion_labels": [
+          "BOT"
+        ],
+        "category_confusion_matrix": [
+          [
+            42
+          ]
+        ]
+      },
+      "fri-ares-192-168-10-5-04-test": {
+        "flows": 30,
+        "binary_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            30
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.0,
+        "macro_detection_rate": 1.0,
+        "category_macro_f1": 1.0,
+        "categories": {
+          "BOT": {
+            "flows": 30,
+            "detection_rate": 1.0,
+            "correct_type_rate": 1.0
+          }
+        },
+        "class_metrics": {
+          "BOT": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 30
+          }
+        },
+        "category_confusion_labels": [
+          "BOT"
+        ],
+        "category_confusion_matrix": [
+          [
+            30
+          ]
+        ]
+      },
+      "fri-ares-192-168-10-9-04-test": {
+        "flows": 30,
+        "binary_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            30
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.0,
+        "macro_detection_rate": 1.0,
+        "category_macro_f1": 1.0,
+        "categories": {
+          "BOT": {
+            "flows": 30,
+            "detection_rate": 1.0,
+            "correct_type_rate": 1.0
+          }
+        },
+        "class_metrics": {
+          "BOT": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 30
+          }
+        },
+        "category_confusion_labels": [
+          "BOT"
+        ],
+        "category_confusion_matrix": [
+          [
+            30
+          ]
+        ]
+      },
+      "fri-benign-dns-dc-midday-clean-09-test": {
+        "flows": 564,
+        "binary_confusion_matrix": [
+          [
+            557,
+            7
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.012411347517730497,
+        "false_negative_rate": null,
+        "macro_detection_rate": null,
+        "category_macro_f1": 0.24843889384478143,
+        "categories": {
+          "BENIGN": {
+            "flows": 564,
+            "detection_rate": 0.012411347517730497,
+            "correct_type_rate": 0.9875886524822695
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 1.0,
+            "recall": 0.9875886524822695,
+            "f1": 0.9937555753791257,
+            "support": 564
+          },
+          "BRUTE_FORCE": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "INFILTRATION": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Unknown anomaly": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN",
+          "BRUTE_FORCE",
+          "INFILTRATION",
+          "Unknown anomaly"
+        ],
+        "category_confusion_matrix": [
+          [
+            557,
+            3,
+            3,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "false_positive_rate_95pct_wilson": [
+          0.006024708853977687,
+          0.02539532095715275
+        ]
+      },
+      "fri-benign-dns-dc-midday-clean-10-test": {
+        "flows": 806,
+        "binary_confusion_matrix": [
+          [
+            803,
+            3
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0037220843672456576,
+        "false_negative_rate": null,
+        "macro_detection_rate": null,
+        "category_macro_f1": 0.4990677439403356,
+        "categories": {
+          "BENIGN": {
+            "flows": 806,
+            "detection_rate": 0.0037220843672456576,
+            "correct_type_rate": 0.9962779156327544
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 1.0,
+            "recall": 0.9962779156327544,
+            "f1": 0.9981354878806712,
+            "support": 806
+          },
+          "INFILTRATION": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN",
+          "INFILTRATION"
+        ],
+        "category_confusion_matrix": [
+          [
+            803,
+            3
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "false_positive_rate_95pct_wilson": [
+          0.0012666117621200502,
+          0.010885888183548336
+        ]
+      },
+      "fri-benign-web-midday-clean-09-test": {
+        "flows": 24,
+        "binary_confusion_matrix": [
+          [
+            24,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": null,
+        "macro_detection_rate": null,
+        "category_macro_f1": 1.0,
+        "categories": {
+          "BENIGN": {
+            "flows": 24,
+            "detection_rate": 0.0,
+            "correct_type_rate": 1.0
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 24
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN"
+        ],
+        "category_confusion_matrix": [
+          [
+            24
+          ]
+        ],
+        "false_positive_rate_95pct_wilson": [
+          0.0,
+          0.13798057582897535
+        ]
+      },
+      "fri-benign-web-midday-clean-10-test": {
+        "flows": 37,
+        "binary_confusion_matrix": [
+          [
+            37,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": null,
+        "macro_detection_rate": null,
+        "category_macro_f1": 1.0,
+        "categories": {
+          "BENIGN": {
+            "flows": 37,
+            "detection_rate": 0.0,
+            "correct_type_rate": 1.0
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 37
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN"
+        ],
+        "category_confusion_matrix": [
+          [
+            37
+          ]
+        ],
+        "false_positive_rate_95pct_wilson": [
+          0.0,
+          0.09406095745514377
+        ]
+      },
+      "fri-benign-web-morning-all-02-test": {
+        "flows": 45,
+        "binary_confusion_matrix": [
+          [
+            45,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": null,
+        "macro_detection_rate": null,
+        "category_macro_f1": 1.0,
+        "categories": {
+          "BENIGN": {
+            "flows": 45,
+            "detection_rate": 0.0,
+            "correct_type_rate": 1.0
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 45
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN"
+        ],
+        "category_confusion_matrix": [
+          [
+            45
+          ]
+        ],
+        "false_positive_rate_95pct_wilson": [
+          0.0,
+          0.07865426194064076
+        ]
+      },
+      "fri-ddos-loit-ddos-loit-04-test": {
+        "flows": 27521,
+        "binary_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            27521
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.0,
+        "macro_detection_rate": 1.0,
+        "category_macro_f1": 0.49999091586272054,
+        "categories": {
+          "DDOS_LOIT": {
+            "flows": 27521,
+            "detection_rate": 1.0,
+            "correct_type_rate": 0.9999636641110424
+          }
+        },
+        "class_metrics": {
+          "DDOS_LOIT": {
+            "precision": 1.0,
+            "recall": 0.9999636641110424,
+            "f1": 0.9999818317254411,
+            "support": 27521
+          },
+          "DOS": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "category_confusion_labels": [
+          "DDOS_LOIT",
+          "DOS"
+        ],
+        "category_confusion_matrix": [
+          [
+            27520,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "fri-portscan-fw-off-12-sR-test": {
+        "flows": 9140,
+        "binary_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            9140
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.0,
+        "macro_detection_rate": 1.0,
+        "category_macro_f1": 0.24818161780912498,
+        "categories": {
+          "PORT_SCAN": {
+            "flows": 9140,
+            "detection_rate": 1.0,
+            "correct_type_rate": 0.9855579868708971
+          }
+        },
+        "class_metrics": {
+          "INFILTRATION": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "PORT_SCAN": {
+            "precision": 1.0,
+            "recall": 0.9855579868708971,
+            "f1": 0.9927264712364999,
+            "support": 9140
+          },
+          "Unknown anomaly": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "WEB_ATTACK": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "category_confusion_labels": [
+          "INFILTRATION",
+          "PORT_SCAN",
+          "Unknown anomaly",
+          "WEB_ATTACK"
+        ],
+        "category_confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            54,
+            9008,
+            18,
+            60
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "fri-portscan-fw-on-08-fw_on_08-test": {
+        "flows": 36,
+        "binary_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            36
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.0,
+        "macro_detection_rate": 1.0,
+        "category_macro_f1": 1.0,
+        "categories": {
+          "PORT_SCAN": {
+            "flows": 36,
+            "detection_rate": 1.0,
+            "correct_type_rate": 1.0
+          }
+        },
+        "class_metrics": {
+          "PORT_SCAN": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 36
+          }
+        },
+        "category_confusion_labels": [
+          "PORT_SCAN"
+        ],
+        "category_confusion_matrix": [
+          [
+            36
+          ]
+        ]
+      },
+      "mon-benign-dns-dc-31-test": {
+        "flows": 2673,
+        "binary_confusion_matrix": [
+          [
+            2649,
+            24
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.008978675645342313,
+        "false_negative_rate": null,
+        "macro_detection_rate": null,
+        "category_macro_f1": 0.4977452085682074,
+        "categories": {
+          "BENIGN": {
+            "flows": 2673,
+            "detection_rate": 0.008978675645342313,
+            "correct_type_rate": 0.9910213243546577
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 1.0,
+            "recall": 0.9910213243546577,
+            "f1": 0.9954904171364148,
+            "support": 2673
+          },
+          "INFILTRATION": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN",
+          "INFILTRATION"
+        ],
+        "category_confusion_matrix": [
+          [
+            2649,
+            24
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "false_positive_rate_95pct_wilson": [
+          0.006041046837539862,
+          0.013325657565141268
+        ]
+      },
+      "mon-benign-dns-dc-32-test": {
+        "flows": 1729,
+        "binary_confusion_matrix": [
+          [
+            1722,
+            7
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.004048582995951417,
+        "false_negative_rate": null,
+        "macro_detection_rate": null,
+        "category_macro_f1": 0.332657200811359,
+        "categories": {
+          "BENIGN": {
+            "flows": 1729,
+            "detection_rate": 0.004048582995951417,
+            "correct_type_rate": 0.9959514170040485
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 1.0,
+            "recall": 0.9959514170040485,
+            "f1": 0.9979716024340771,
+            "support": 1729
+          },
+          "INFILTRATION": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Unknown anomaly": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN",
+          "INFILTRATION",
+          "Unknown anomaly"
+        ],
+        "category_confusion_matrix": [
+          [
+            1722,
+            6,
+            1
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "false_positive_rate_95pct_wilson": [
+          0.001962483509408983,
+          0.008333668198860254
+        ]
+      },
+      "mon-benign-web-server-31-test": {
+        "flows": 77,
+        "binary_confusion_matrix": [
+          [
+            76,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.012987012987012988,
+        "false_negative_rate": null,
+        "macro_detection_rate": null,
+        "category_macro_f1": 0.49673202614379086,
+        "categories": {
+          "BENIGN": {
+            "flows": 77,
+            "detection_rate": 0.012987012987012988,
+            "correct_type_rate": 0.987012987012987
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 1.0,
+            "recall": 0.987012987012987,
+            "f1": 0.9934640522875817,
+            "support": 77
+          },
+          "Unknown anomaly": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN",
+          "Unknown anomaly"
+        ],
+        "category_confusion_matrix": [
+          [
+            76,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "false_positive_rate_95pct_wilson": [
+          0.0022961581721549496,
+          0.06996366845176145
+        ]
+      },
+      "mon-benign-web-server-32-test": {
+        "flows": 66,
+        "binary_confusion_matrix": [
+          [
+            66,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": null,
+        "macro_detection_rate": null,
+        "category_macro_f1": 1.0,
+        "categories": {
+          "BENIGN": {
+            "flows": 66,
+            "detection_rate": 0.0,
+            "correct_type_rate": 1.0
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 66
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN"
+        ],
+        "category_confusion_matrix": [
+          [
+            66
+          ]
+        ],
+        "false_positive_rate_95pct_wilson": [
+          0.0,
+          0.05500446725160935
+        ]
+      },
+      "mon-benign-web-server-33-test": {
+        "flows": 62,
+        "binary_confusion_matrix": [
+          [
+            62,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": null,
+        "macro_detection_rate": null,
+        "category_macro_f1": 1.0,
+        "categories": {
+          "BENIGN": {
+            "flows": 62,
+            "detection_rate": 0.0,
+            "correct_type_rate": 1.0
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 62
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN"
+        ],
+        "category_confusion_matrix": [
+          [
+            62
+          ]
+        ],
+        "false_positive_rate_95pct_wilson": [
+          -6.938893903907228e-18,
+          0.05834609122500061
+        ]
+      },
+      "mon-benign-web-server-34-test": {
+        "flows": 67,
+        "binary_confusion_matrix": [
+          [
+            67,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": null,
+        "macro_detection_rate": null,
+        "category_macro_f1": 1.0,
+        "categories": {
+          "BENIGN": {
+            "flows": 67,
+            "detection_rate": 0.0,
+            "correct_type_rate": 1.0
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 67
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN"
+        ],
+        "category_confusion_matrix": [
+          [
+            67
+          ]
+        ],
+        "false_positive_rate_95pct_wilson": [
+          0.0,
+          0.05422802421176257
+        ]
+      },
+      "mon-benign-web-server-35-test": {
+        "flows": 56,
+        "binary_confusion_matrix": [
+          [
+            56,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": null,
+        "macro_detection_rate": null,
+        "category_macro_f1": 1.0,
+        "categories": {
+          "BENIGN": {
+            "flows": 56,
+            "detection_rate": 0.0,
+            "correct_type_rate": 1.0
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 56
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN"
+        ],
+        "category_confusion_matrix": [
+          [
+            56
+          ]
+        ],
+        "false_positive_rate_95pct_wilson": [
+          0.0,
+          0.06419614448811528
+        ]
+      },
+      "mon-benign-web-server-36-test": {
+        "flows": 60,
+        "binary_confusion_matrix": [
+          [
+            60,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": null,
+        "macro_detection_rate": null,
+        "category_macro_f1": 1.0,
+        "categories": {
+          "BENIGN": {
+            "flows": 60,
+            "detection_rate": 0.0,
+            "correct_type_rate": 1.0
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 60
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN"
+        ],
+        "category_confusion_matrix": [
+          [
+            60
+          ]
+        ],
+        "false_positive_rate_95pct_wilson": [
+          -6.938893903907228e-18,
+          0.06017393047793289
+        ]
+      },
+      "mon-benign-web-server-37-test": {
+        "flows": 43,
+        "binary_confusion_matrix": [
+          [
+            40,
+            3
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.06976744186046512,
+        "false_negative_rate": null,
+        "macro_detection_rate": null,
+        "category_macro_f1": 0.24096385542168675,
+        "categories": {
+          "BENIGN": {
+            "flows": 43,
+            "detection_rate": 0.06976744186046512,
+            "correct_type_rate": 0.9302325581395349
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 1.0,
+            "recall": 0.9302325581395349,
+            "f1": 0.963855421686747,
+            "support": 43
+          },
+          "BOT": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Unknown anomaly": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "WEB_ATTACK": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN",
+          "BOT",
+          "Unknown anomaly",
+          "WEB_ATTACK"
+        ],
+        "category_confusion_matrix": [
+          [
+            40,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "false_positive_rate_95pct_wilson": [
+          0.024011153791962503,
+          0.18609268553034927
+        ]
+      },
+      "mon-benign-web-server-38-test": {
+        "flows": 38,
+        "binary_confusion_matrix": [
+          [
+            38,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": null,
+        "macro_detection_rate": null,
+        "category_macro_f1": 1.0,
+        "categories": {
+          "BENIGN": {
+            "flows": 38,
+            "detection_rate": 0.0,
+            "correct_type_rate": 1.0
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 38
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN"
+        ],
+        "category_confusion_matrix": [
+          [
+            38
+          ]
+        ],
+        "false_positive_rate_95pct_wilson": [
+          0.0,
+          0.09181293258383999
+        ]
+      },
+      "sess_b06": {
+        "flows": 19,
+        "binary_confusion_matrix": [
+          [
+            8,
+            11
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.5789473684210527,
+        "false_negative_rate": null,
+        "macro_detection_rate": null,
+        "category_macro_f1": 0.19753086419753085,
+        "categories": {
+          "BENIGN": {
+            "flows": 19,
+            "detection_rate": 0.5789473684210527,
+            "correct_type_rate": 0.42105263157894735
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 1.0,
+            "recall": 0.42105263157894735,
+            "f1": 0.5925925925925926,
+            "support": 19
+          },
+          "Unknown anomaly": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "WEB_ATTACK": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN",
+          "Unknown anomaly",
+          "WEB_ATTACK"
+        ],
+        "category_confusion_matrix": [
+          [
+            8,
+            2,
+            9
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "false_positive_rate_95pct_wilson": [
+          0.36275551465160105,
+          0.7685837960796962
+        ]
+      },
+      "sess_d04_ddos": {
+        "flows": 3919,
+        "binary_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            3919
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.0,
+        "macro_detection_rate": 1.0,
+        "category_macro_f1": 0.22118668184405235,
+        "categories": {
+          "DDOS_LOIT": {
+            "flows": 3919,
+            "detection_rate": 1.0,
+            "correct_type_rate": 0.7933146210768053
+          }
+        },
+        "class_metrics": {
+          "BRUTE_FORCE": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "DDOS_LOIT": {
+            "precision": 1.0,
+            "recall": 0.7933146210768053,
+            "f1": 0.8847467273762094,
+            "support": 3919
+          },
+          "DOS": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Unknown anomaly": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "category_confusion_labels": [
+          "BRUTE_FORCE",
+          "DDOS_LOIT",
+          "DOS",
+          "Unknown anomaly"
+        ],
+        "category_confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            185,
+            3109,
+            478,
+            147
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "sess_f02_ssh_patator": {
+        "flows": 279,
+        "binary_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            279
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.0,
+        "macro_detection_rate": 1.0,
+        "category_macro_f1": 0.14864864864864863,
+        "categories": {
+          "BRUTE_FORCE": {
+            "flows": 279,
+            "detection_rate": 1.0,
+            "correct_type_rate": 0.5913978494623656
+          }
+        },
+        "class_metrics": {
+          "BRUTE_FORCE": {
+            "precision": 1.0,
+            "recall": 0.5913978494623656,
+            "f1": 0.7432432432432432,
+            "support": 279
+          },
+          "DDOS_LOIT": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "DOS": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Unknown anomaly": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "WEB_ATTACK": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "category_confusion_labels": [
+          "BRUTE_FORCE",
+          "DDOS_LOIT",
+          "DOS",
+          "Unknown anomaly",
+          "WEB_ATTACK"
+        ],
+        "category_confusion_matrix": [
+          [
+            165,
+            80,
+            2,
+            30,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "sess_hb01_heartbleed": {
+        "flows": 15,
+        "binary_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            15
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.0,
+        "macro_detection_rate": 1.0,
+        "category_macro_f1": 0.0,
+        "categories": {
+          "Unknown anomaly": {
+            "flows": 15,
+            "detection_rate": 1.0,
+            "correct_type_rate": 0.0
+          }
+        },
+        "class_metrics": {
+          "DOS": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Unknown anomaly": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 15
+          },
+          "WEB_ATTACK": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "category_confusion_labels": [
+          "DOS",
+          "Unknown anomaly",
+          "WEB_ATTACK"
+        ],
+        "category_confusion_matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            0,
+            10
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "sess_hb02_heartbleed": {
+        "flows": 17,
+        "binary_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            17
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.0,
+        "macro_detection_rate": 1.0,
+        "category_macro_f1": 0.0,
+        "categories": {
+          "Unknown anomaly": {
+            "flows": 17,
+            "detection_rate": 1.0,
+            "correct_type_rate": 0.0
+          }
+        },
+        "class_metrics": {
+          "DOS": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Unknown anomaly": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 17
+          },
+          "WEB_ATTACK": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "category_confusion_labels": [
+          "DOS",
+          "Unknown anomaly",
+          "WEB_ATTACK"
+        ],
+        "category_confusion_matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            12,
+            0,
+            5
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "sess_hb03_heartbleed": {
+        "flows": 14,
+        "binary_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            14
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.0,
+        "macro_detection_rate": 1.0,
+        "category_macro_f1": 0.0,
+        "categories": {
+          "Unknown anomaly": {
+            "flows": 14,
+            "detection_rate": 1.0,
+            "correct_type_rate": 0.0
+          }
+        },
+        "class_metrics": {
+          "DOS": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Unknown anomaly": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 14
+          },
+          "WEB_ATTACK": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "category_confusion_labels": [
+          "DOS",
+          "Unknown anomaly",
+          "WEB_ATTACK"
+        ],
+        "category_confusion_matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            0,
+            9
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "sess_hb04_heartbleed": {
+        "flows": 36,
+        "binary_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            36
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.0,
+        "macro_detection_rate": 1.0,
+        "category_macro_f1": 0.0,
+        "categories": {
+          "Unknown anomaly": {
+            "flows": 36,
+            "detection_rate": 1.0,
+            "correct_type_rate": 0.0
+          }
+        },
+        "class_metrics": {
+          "DOS": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Unknown anomaly": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 36
+          },
+          "WEB_ATTACK": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "category_confusion_labels": [
+          "DOS",
+          "Unknown anomaly",
+          "WEB_ATTACK"
+        ],
+        "category_confusion_matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            31,
+            0,
+            5
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "sess_hb05_heartbleed": {
+        "flows": 31,
+        "binary_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            31
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.0,
+        "macro_detection_rate": 1.0,
+        "category_macro_f1": 0.0,
+        "categories": {
+          "Unknown anomaly": {
+            "flows": 31,
+            "detection_rate": 1.0,
+            "correct_type_rate": 0.0
+          }
+        },
+        "class_metrics": {
+          "DOS": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Unknown anomaly": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 31
+          },
+          "WEB_ATTACK": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "category_confusion_labels": [
+          "DOS",
+          "Unknown anomaly",
+          "WEB_ATTACK"
+        ],
+        "category_confusion_matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            26,
+            0,
+            5
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "sess_hb06_heartbleed": {
+        "flows": 13,
+        "binary_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            13
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.0,
+        "macro_detection_rate": 1.0,
+        "category_macro_f1": 0.0,
+        "categories": {
+          "Unknown anomaly": {
+            "flows": 13,
+            "detection_rate": 1.0,
+            "correct_type_rate": 0.0
+          }
+        },
+        "class_metrics": {
+          "DOS": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Unknown anomaly": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 13
+          },
+          "WEB_ATTACK": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "category_confusion_labels": [
+          "DOS",
+          "Unknown anomaly",
+          "WEB_ATTACK"
+        ],
+        "category_confusion_matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            0,
+            8
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "sess_s02_scan": {
+        "flows": 10002,
+        "binary_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            10002
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.0,
+        "macro_detection_rate": 1.0,
+        "category_macro_f1": 0.1998999699909973,
+        "categories": {
+          "PORT_SCAN": {
+            "flows": 10002,
+            "detection_rate": 1.0,
+            "correct_type_rate": 0.999000199960008
+          }
+        },
+        "class_metrics": {
+          "BRUTE_FORCE": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "DOS": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "PORT_SCAN": {
+            "precision": 1.0,
+            "recall": 0.999000199960008,
+            "f1": 0.9994998499549865,
+            "support": 10002
+          },
+          "Unknown anomaly": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "WEB_ATTACK": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "category_confusion_labels": [
+          "BRUTE_FORCE",
+          "DOS",
+          "PORT_SCAN",
+          "Unknown anomaly",
+          "WEB_ATTACK"
+        ],
+        "category_confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            2,
+            9992,
+            6,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "sess_t01_goldeneye": {
+        "flows": 3790,
+        "binary_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            3790
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.0,
+        "macro_detection_rate": 1.0,
+        "category_macro_f1": 0.22464399883754724,
+        "categories": {
+          "DOS": {
+            "flows": 3790,
+            "detection_rate": 1.0,
+            "correct_type_rate": 0.8158311345646438
+          }
+        },
+        "class_metrics": {
+          "BRUTE_FORCE": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "DDOS_LOIT": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "DOS": {
+            "precision": 1.0,
+            "recall": 0.8158311345646438,
+            "f1": 0.898575995350189,
+            "support": 3790
+          },
+          "Unknown anomaly": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "category_confusion_labels": [
+          "BRUTE_FORCE",
+          "DDOS_LOIT",
+          "DOS",
+          "Unknown anomaly"
+        ],
+        "category_confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            21,
+            654,
+            3092,
+            23
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "sess_t01_hulk": {
+        "flows": 5607,
+        "binary_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            5607
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.0,
+        "macro_detection_rate": 1.0,
+        "category_macro_f1": 0.23393755338331593,
+        "categories": {
+          "DOS": {
+            "flows": 5607,
+            "detection_rate": 1.0,
+            "correct_type_rate": 0.8792580702693062
+          }
+        },
+        "class_metrics": {
+          "BRUTE_FORCE": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "DDOS_LOIT": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "DOS": {
+            "precision": 1.0,
+            "recall": 0.8792580702693062,
+            "f1": 0.9357502135332637,
+            "support": 5607
+          },
+          "Unknown anomaly": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "category_confusion_labels": [
+          "BRUTE_FORCE",
+          "DDOS_LOIT",
+          "DOS",
+          "Unknown anomaly"
+        ],
+        "category_confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            310,
+            254,
+            4930,
+            113
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "sess_t01_slowhttptest": {
+        "flows": 982,
+        "binary_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            982
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.0,
+        "macro_detection_rate": 1.0,
+        "category_macro_f1": 0.24872057318321392,
+        "categories": {
+          "DOS": {
+            "flows": 982,
+            "detection_rate": 1.0,
+            "correct_type_rate": 0.9898167006109979
+          }
+        },
+        "class_metrics": {
+          "DDOS_LOIT": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "DOS": {
+            "precision": 1.0,
+            "recall": 0.9898167006109979,
+            "f1": 0.9948822927328557,
+            "support": 982
+          },
+          "Unknown anomaly": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "WEB_ATTACK": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "category_confusion_labels": [
+          "DDOS_LOIT",
+          "DOS",
+          "Unknown anomaly",
+          "WEB_ATTACK"
+        ],
+        "category_confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            972,
+            3,
+            6
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "sess_t01_slowloris": {
+        "flows": 3519,
+        "binary_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            3519
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.0,
+        "macro_detection_rate": 1.0,
+        "category_macro_f1": 0.3328115364546274,
+        "categories": {
+          "DOS": {
+            "flows": 3519,
+            "detection_rate": 1.0,
+            "correct_type_rate": 0.9968741119636261
+          }
+        },
+        "class_metrics": {
+          "DDOS_LOIT": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "DOS": {
+            "precision": 1.0,
+            "recall": 0.9968741119636261,
+            "f1": 0.9984346093638822,
+            "support": 3519
+          },
+          "Unknown anomaly": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "category_confusion_labels": [
+          "DDOS_LOIT",
+          "DOS",
+          "Unknown anomaly"
+        ],
+        "category_confusion_matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            3508,
+            9
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "thu-benign-dns-dc-clean-10-test": {
+        "flows": 858,
+        "binary_confusion_matrix": [
+          [
+            855,
+            3
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0034965034965034965,
+        "false_negative_rate": null,
+        "macro_detection_rate": null,
+        "category_macro_f1": 0.3327495621716287,
+        "categories": {
+          "BENIGN": {
+            "flows": 858,
+            "detection_rate": 0.0034965034965034965,
+            "correct_type_rate": 0.9965034965034965
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 1.0,
+            "recall": 0.9965034965034965,
+            "f1": 0.9982486865148862,
+            "support": 858
+          },
+          "BRUTE_FORCE": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "INFILTRATION": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN",
+          "BRUTE_FORCE",
+          "INFILTRATION"
+        ],
+        "category_confusion_matrix": [
+          [
+            855,
+            1,
+            2
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "false_positive_rate_95pct_wilson": [
+          0.001189802374241192,
+          0.010229465389115787
+        ]
+      },
+      "thu-benign-dns-dc-clean-13-test": {
+        "flows": 3516,
+        "binary_confusion_matrix": [
+          [
+            3487,
+            29
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.008248009101251423,
+        "false_negative_rate": null,
+        "macro_detection_rate": null,
+        "category_macro_f1": 0.49792945880337,
+        "categories": {
+          "BENIGN": {
+            "flows": 3516,
+            "detection_rate": 0.008248009101251423,
+            "correct_type_rate": 0.9917519908987485
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 1.0,
+            "recall": 0.9917519908987485,
+            "f1": 0.99585891760674,
+            "support": 3516
+          },
+          "INFILTRATION": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN",
+          "INFILTRATION"
+        ],
+        "category_confusion_matrix": [
+          [
+            3487,
+            29
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "false_positive_rate_95pct_wilson": [
+          0.005748962274222961,
+          0.011820464713627857
+        ]
+      },
+      "thu-benign-web-server-clean-12-test": {
+        "flows": 47,
+        "binary_confusion_matrix": [
+          [
+            47,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": null,
+        "macro_detection_rate": null,
+        "category_macro_f1": 1.0,
+        "categories": {
+          "BENIGN": {
+            "flows": 47,
+            "detection_rate": 0.0,
+            "correct_type_rate": 1.0
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 47
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN"
+        ],
+        "category_confusion_matrix": [
+          [
+            47
+          ]
+        ],
+        "false_positive_rate_95pct_wilson": [
+          6.938893903907228e-18,
+          0.0755601711983887
+        ]
+      },
+      "thu-benign-web-server-clean-13-test": {
+        "flows": 57,
+        "binary_confusion_matrix": [
+          [
+            57,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": null,
+        "macro_detection_rate": null,
+        "category_macro_f1": 1.0,
+        "categories": {
+          "BENIGN": {
+            "flows": 57,
+            "detection_rate": 0.0,
+            "correct_type_rate": 1.0
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 57
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN"
+        ],
+        "category_confusion_matrix": [
+          [
+            57
+          ]
+        ],
+        "false_positive_rate_95pct_wilson": [
+          0.0,
+          0.06314100878346394
+        ]
+      },
+      "thu-benign-web-server-clean-14-test": {
+        "flows": 54,
+        "binary_confusion_matrix": [
+          [
+            54,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": null,
+        "macro_detection_rate": null,
+        "category_macro_f1": 1.0,
+        "categories": {
+          "BENIGN": {
+            "flows": 54,
+            "detection_rate": 0.0,
+            "correct_type_rate": 1.0
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 54
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN"
+        ],
+        "category_confusion_matrix": [
+          [
+            54
+          ]
+        ],
+        "false_positive_rate_95pct_wilson": [
+          6.938893903907228e-18,
+          0.06641586678100189
+        ]
+      },
+      "thu-benign-web-server-late-03-test": {
+        "flows": 23,
+        "binary_confusion_matrix": [
+          [
+            23,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": null,
+        "macro_detection_rate": null,
+        "category_macro_f1": 1.0,
+        "categories": {
+          "BENIGN": {
+            "flows": 23,
+            "detection_rate": 0.0,
+            "correct_type_rate": 1.0
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 23
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN"
+        ],
+        "category_confusion_matrix": [
+          [
+            23
+          ]
+        ],
+        "false_positive_rate_95pct_wilson": [
+          -1.3877787807814457e-17,
+          0.14312112541726274
+        ]
+      },
+      "thu-infil-mac-cooldisk-03-mac_cooldisk_03-test": {
+        "flows": 13,
+        "binary_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            4,
+            9
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 0.6923076923076923,
+        "f1": 0.8181818181818182,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.3076923076923077,
+        "macro_detection_rate": 0.6923076923076923,
+        "category_macro_f1": 0.1568627450980392,
+        "categories": {
+          "INFILTRATION": {
+            "flows": 13,
+            "detection_rate": 0.6923076923076923,
+            "correct_type_rate": 0.3076923076923077
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "INFILTRATION": {
+            "precision": 1.0,
+            "recall": 0.3076923076923077,
+            "f1": 0.47058823529411764,
+            "support": 13
+          },
+          "Unknown anomaly": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN",
+          "INFILTRATION",
+          "Unknown anomaly"
+        ],
+        "category_confusion_matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            4,
+            5
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "thu-infil-vista-scan-dc-infil-vista-scan-dc-05-test": {
+        "flows": 944,
+        "binary_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            792,
+            152
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 0.16101694915254236,
+        "f1": 0.2773722627737226,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.8389830508474576,
+        "macro_detection_rate": 0.16101694915254236,
+        "category_macro_f1": 0.1386861313868613,
+        "categories": {
+          "INFILTRATION": {
+            "flows": 944,
+            "detection_rate": 0.16101694915254236,
+            "correct_type_rate": 0.16101694915254236
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "INFILTRATION": {
+            "precision": 1.0,
+            "recall": 0.16101694915254236,
+            "f1": 0.2773722627737226,
+            "support": 944
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN",
+          "INFILTRATION"
+        ],
+        "category_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            792,
+            152
+          ]
+        ]
+      },
+      "thu-infil-vista-scan-ubuntu-infil-vista-scan-ubuntu-05-test": {
+        "flows": 1236,
+        "binary_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1236
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.0,
+        "macro_detection_rate": 1.0,
+        "category_macro_f1": 0.4164305949008499,
+        "categories": {
+          "INFILTRATION": {
+            "flows": 1236,
+            "detection_rate": 1.0,
+            "correct_type_rate": 0.7135922330097088
+          }
+        },
+        "class_metrics": {
+          "INFILTRATION": {
+            "precision": 1.0,
+            "recall": 0.7135922330097088,
+            "f1": 0.8328611898016998,
+            "support": 1236
+          },
+          "PORT_SCAN": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "category_confusion_labels": [
+          "INFILTRATION",
+          "PORT_SCAN"
+        ],
+        "category_confusion_matrix": [
+          [
+            882,
+            354
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "thu-infil-vista-scan-web-infil-vista-scan-web-05-test": {
+        "flows": 1164,
+        "binary_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            1161
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 0.9974226804123711,
+        "f1": 0.9987096774193548,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.002577319587628866,
+        "macro_detection_rate": 0.9974226804123711,
+        "category_macro_f1": 0.19064748201438847,
+        "categories": {
+          "INFILTRATION": {
+            "flows": 1164,
+            "detection_rate": 0.9974226804123711,
+            "correct_type_rate": 0.9106529209621993
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "DDOS_LOIT": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "INFILTRATION": {
+            "precision": 1.0,
+            "recall": 0.9106529209621993,
+            "f1": 0.9532374100719424,
+            "support": 1164
+          },
+          "PORT_SCAN": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Unknown anomaly": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN",
+          "DDOS_LOIT",
+          "INFILTRATION",
+          "PORT_SCAN",
+          "Unknown anomaly"
+        ],
+        "category_confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            2,
+            1060,
+            98,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "thu-web-bruteforce-web-bruteforce-04-test": {
+        "flows": 658,
+        "binary_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            658
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.0,
+        "macro_detection_rate": 1.0,
+        "category_macro_f1": 1.0,
+        "categories": {
+          "WEB_ATTACK": {
+            "flows": 658,
+            "detection_rate": 1.0,
+            "correct_type_rate": 1.0
+          }
+        },
+        "class_metrics": {
+          "WEB_ATTACK": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 658
+          }
+        },
+        "category_confusion_labels": [
+          "WEB_ATTACK"
+        ],
+        "category_confusion_matrix": [
+          [
+            658
+          ]
+        ]
+      },
+      "thu-web-xss-web-xss-04-test": {
+        "flows": 443,
+        "binary_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            441
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 0.9954853273137697,
+        "f1": 0.997737556561086,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.004514672686230248,
+        "macro_detection_rate": 0.9954853273137697,
+        "category_macro_f1": 0.498868778280543,
+        "categories": {
+          "WEB_ATTACK": {
+            "flows": 443,
+            "detection_rate": 0.9954853273137697,
+            "correct_type_rate": 0.9954853273137697
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "WEB_ATTACK": {
+            "precision": 1.0,
+            "recall": 0.9954853273137697,
+            "f1": 0.997737556561086,
+            "support": 443
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN",
+          "WEB_ATTACK"
+        ],
+        "category_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            441
+          ]
+        ]
+      },
+      "tue-benign-dns-dc-17-test": {
+        "flows": 2419,
+        "binary_confusion_matrix": [
+          [
+            2408,
+            11
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0045473336089293095,
+        "false_negative_rate": null,
+        "macro_detection_rate": null,
+        "category_macro_f1": 0.24943028796353842,
+        "categories": {
+          "BENIGN": {
+            "flows": 2419,
+            "detection_rate": 0.0045473336089293095,
+            "correct_type_rate": 0.9954526663910707
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 1.0,
+            "recall": 0.9954526663910707,
+            "f1": 0.9977211518541537,
+            "support": 2419
+          },
+          "BRUTE_FORCE": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "INFILTRATION": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Unknown anomaly": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN",
+          "BRUTE_FORCE",
+          "INFILTRATION",
+          "Unknown anomaly"
+        ],
+        "category_confusion_matrix": [
+          [
+            2408,
+            2,
+            8,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "false_positive_rate_95pct_wilson": [
+          0.002541050221241448,
+          0.00812477291800133
+        ]
+      },
+      "tue-benign-dns-dc-18-test": {
+        "flows": 1987,
+        "binary_confusion_matrix": [
+          [
+            1967,
+            20
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.010065425264217413,
+        "false_negative_rate": null,
+        "macro_detection_rate": null,
+        "category_macro_f1": 0.33164727701905244,
+        "categories": {
+          "BENIGN": {
+            "flows": 1987,
+            "detection_rate": 0.010065425264217413,
+            "correct_type_rate": 0.9899345747357826
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 1.0,
+            "recall": 0.9899345747357826,
+            "f1": 0.9949418310571573,
+            "support": 1987
+          },
+          "INFILTRATION": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Unknown anomaly": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN",
+          "INFILTRATION",
+          "Unknown anomaly"
+        ],
+        "category_confusion_matrix": [
+          [
+            1967,
+            18,
+            2
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "false_positive_rate_95pct_wilson": [
+          0.0065251898398668885,
+          0.01549645166089339
+        ]
+      },
+      "tue-benign-dns-dc-22-test": {
+        "flows": 3644,
+        "binary_confusion_matrix": [
+          [
+            3608,
+            36
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.009879253567508232,
+        "false_negative_rate": null,
+        "macro_detection_rate": null,
+        "category_macro_f1": 0.19900717043574184,
+        "categories": {
+          "BENIGN": {
+            "flows": 3644,
+            "detection_rate": 0.009879253567508232,
+            "correct_type_rate": 0.9901207464324918
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 1.0,
+            "recall": 0.9901207464324918,
+            "f1": 0.9950358521787093,
+            "support": 3644
+          },
+          "BRUTE_FORCE": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "DDOS_LOIT": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "INFILTRATION": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Unknown anomaly": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN",
+          "BRUTE_FORCE",
+          "DDOS_LOIT",
+          "INFILTRATION",
+          "Unknown anomaly"
+        ],
+        "category_confusion_matrix": [
+          [
+            3608,
+            8,
+            1,
+            25,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "false_positive_rate_95pct_wilson": [
+          0.007144618354461811,
+          0.01364619668531404
+        ]
+      },
+      "tue-benign-web-server-19-test": {
+        "flows": 51,
+        "binary_confusion_matrix": [
+          [
+            51,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": null,
+        "macro_detection_rate": null,
+        "category_macro_f1": 1.0,
+        "categories": {
+          "BENIGN": {
+            "flows": 51,
+            "detection_rate": 0.0,
+            "correct_type_rate": 1.0
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 51
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN"
+        ],
+        "category_confusion_matrix": [
+          [
+            51
+          ]
+        ],
+        "false_positive_rate_95pct_wilson": [
+          0.0,
+          0.07004901388726806
+        ]
+      },
+      "tue-benign-web-server-20-test": {
+        "flows": 61,
+        "binary_confusion_matrix": [
+          [
+            60,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.01639344262295082,
+        "false_negative_rate": null,
+        "macro_detection_rate": null,
+        "category_macro_f1": 0.49586776859504134,
+        "categories": {
+          "BENIGN": {
+            "flows": 61,
+            "detection_rate": 0.01639344262295082,
+            "correct_type_rate": 0.9836065573770492
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 1.0,
+            "recall": 0.9836065573770492,
+            "f1": 0.9917355371900827,
+            "support": 61
+          },
+          "BOT": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN",
+          "BOT"
+        ],
+        "category_confusion_matrix": [
+          [
+            60,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "false_positive_rate_95pct_wilson": [
+          0.002899656114363977,
+          0.08719065627768062
+        ]
+      },
+      "tue-benign-web-server-21-test": {
+        "flows": 75,
+        "binary_confusion_matrix": [
+          [
+            75,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": null,
+        "macro_detection_rate": null,
+        "category_macro_f1": 1.0,
+        "categories": {
+          "BENIGN": {
+            "flows": 75,
+            "detection_rate": 0.0,
+            "correct_type_rate": 1.0
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 75
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN"
+        ],
+        "category_confusion_matrix": [
+          [
+            75
+          ]
+        ],
+        "false_positive_rate_95pct_wilson": [
+          0.0,
+          0.04872554590470005
+        ]
+      },
+      "tue-benign-web-server-22-test": {
+        "flows": 57,
+        "binary_confusion_matrix": [
+          [
+            56,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.017543859649122806,
+        "false_negative_rate": null,
+        "macro_detection_rate": null,
+        "category_macro_f1": 0.49557522123893805,
+        "categories": {
+          "BENIGN": {
+            "flows": 57,
+            "detection_rate": 0.017543859649122806,
+            "correct_type_rate": 0.9824561403508771
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 1.0,
+            "recall": 0.9824561403508771,
+            "f1": 0.9911504424778761,
+            "support": 57
+          },
+          "Unknown anomaly": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN",
+          "Unknown anomaly"
+        ],
+        "category_confusion_matrix": [
+          [
+            56,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "false_positive_rate_95pct_wilson": [
+          0.003103584706680096,
+          0.09290966938262721
+        ]
+      },
+      "tue-benign-web-server-23-test": {
+        "flows": 31,
+        "binary_confusion_matrix": [
+          [
+            29,
+            2
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.06451612903225806,
+        "false_negative_rate": null,
+        "macro_detection_rate": null,
+        "category_macro_f1": 0.32222222222222224,
+        "categories": {
+          "BENIGN": {
+            "flows": 31,
+            "detection_rate": 0.06451612903225806,
+            "correct_type_rate": 0.9354838709677419
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 1.0,
+            "recall": 0.9354838709677419,
+            "f1": 0.9666666666666667,
+            "support": 31
+          },
+          "BOT": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Unknown anomaly": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN",
+          "BOT",
+          "Unknown anomaly"
+        ],
+        "category_confusion_matrix": [
+          [
+            29,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "false_positive_rate_95pct_wilson": [
+          0.017874407775063147,
+          0.20718988318746434
+        ]
+      },
+      "tue-ftp-patator-ftp-patator-08-test": {
+        "flows": 545,
+        "binary_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            545
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.0,
+        "macro_detection_rate": 1.0,
+        "category_macro_f1": 1.0,
+        "categories": {
+          "BRUTE_FORCE": {
+            "flows": 545,
+            "detection_rate": 1.0,
+            "correct_type_rate": 1.0
+          }
+        },
+        "class_metrics": {
+          "BRUTE_FORCE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 545
+          }
+        },
+        "category_confusion_labels": [
+          "BRUTE_FORCE"
+        ],
+        "category_confusion_matrix": [
+          [
+            545
+          ]
+        ]
+      },
+      "tue-ftp-patator-ftp-patator-09-test": {
+        "flows": 566,
+        "binary_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            566
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.0,
+        "macro_detection_rate": 1.0,
+        "category_macro_f1": 1.0,
+        "categories": {
+          "BRUTE_FORCE": {
+            "flows": 566,
+            "detection_rate": 1.0,
+            "correct_type_rate": 1.0
+          }
+        },
+        "class_metrics": {
+          "BRUTE_FORCE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 566
+          }
+        },
+        "category_confusion_labels": [
+          "BRUTE_FORCE"
+        ],
+        "category_confusion_matrix": [
+          [
+            566
+          ]
+        ]
+      },
+      "tue-ssh-patator-ssh-patator-08-test": {
+        "flows": 247,
+        "binary_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            247
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.0,
+        "macro_detection_rate": 1.0,
+        "category_macro_f1": 1.0,
+        "categories": {
+          "BRUTE_FORCE": {
+            "flows": 247,
+            "detection_rate": 1.0,
+            "correct_type_rate": 1.0
+          }
+        },
+        "class_metrics": {
+          "BRUTE_FORCE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 247
+          }
+        },
+        "category_confusion_labels": [
+          "BRUTE_FORCE"
+        ],
+        "category_confusion_matrix": [
+          [
+            247
+          ]
+        ]
+      },
+      "tue-ssh-patator-ssh-patator-09-test": {
+        "flows": 240,
+        "binary_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            240
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.0,
+        "macro_detection_rate": 1.0,
+        "category_macro_f1": 1.0,
+        "categories": {
+          "BRUTE_FORCE": {
+            "flows": 240,
+            "detection_rate": 1.0,
+            "correct_type_rate": 1.0
+          }
+        },
+        "class_metrics": {
+          "BRUTE_FORCE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 240
+          }
+        },
+        "category_confusion_labels": [
+          "BRUTE_FORCE"
+        ],
+        "category_confusion_matrix": [
+          [
+            240
+          ]
+        ]
+      },
+      "wed-benign-dns-dc-21-test": {
+        "flows": 1904,
+        "binary_confusion_matrix": [
+          [
+            1893,
+            11
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.005777310924369748,
+        "false_negative_rate": null,
+        "macro_detection_rate": null,
+        "category_macro_f1": 0.2492757440084277,
+        "categories": {
+          "BENIGN": {
+            "flows": 1904,
+            "detection_rate": 0.005777310924369748,
+            "correct_type_rate": 0.9942226890756303
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 1.0,
+            "recall": 0.9942226890756303,
+            "f1": 0.9971029760337108,
+            "support": 1904
+          },
+          "BRUTE_FORCE": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "INFILTRATION": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Unknown anomaly": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN",
+          "BRUTE_FORCE",
+          "INFILTRATION",
+          "Unknown anomaly"
+        ],
+        "category_confusion_matrix": [
+          [
+            1893,
+            1,
+            9,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "false_positive_rate_95pct_wilson": [
+          0.003228991986243889,
+          0.010315948012967787
+        ]
+      },
+      "wed-benign-web-server-18-test": {
+        "flows": 48,
+        "binary_confusion_matrix": [
+          [
+            47,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.020833333333333332,
+        "false_negative_rate": null,
+        "macro_detection_rate": null,
+        "category_macro_f1": 0.49473684210526314,
+        "categories": {
+          "BENIGN": {
+            "flows": 48,
+            "detection_rate": 0.020833333333333332,
+            "correct_type_rate": 0.9791666666666666
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 1.0,
+            "recall": 0.9791666666666666,
+            "f1": 0.9894736842105263,
+            "support": 48
+          },
+          "Unknown anomaly": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN",
+          "Unknown anomaly"
+        ],
+        "category_confusion_matrix": [
+          [
+            47,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "false_positive_rate_95pct_wilson": [
+          0.003687015979399688,
+          0.10899469137531158
+        ]
+      },
+      "wed-benign-web-server-19-test": {
+        "flows": 48,
+        "binary_confusion_matrix": [
+          [
+            48,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": null,
+        "macro_detection_rate": null,
+        "category_macro_f1": 1.0,
+        "categories": {
+          "BENIGN": {
+            "flows": 48,
+            "detection_rate": 0.0,
+            "correct_type_rate": 1.0
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 48
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN"
+        ],
+        "category_confusion_matrix": [
+          [
+            48
+          ]
+        ],
+        "false_positive_rate_95pct_wilson": [
+          0.0,
+          0.0741026511527422
+        ]
+      },
+      "wed-benign-web-server-20-test": {
+        "flows": 56,
+        "binary_confusion_matrix": [
+          [
+            56,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": null,
+        "macro_detection_rate": null,
+        "category_macro_f1": 1.0,
+        "categories": {
+          "BENIGN": {
+            "flows": 56,
+            "detection_rate": 0.0,
+            "correct_type_rate": 1.0
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 56
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN"
+        ],
+        "category_confusion_matrix": [
+          [
+            56
+          ]
+        ],
+        "false_positive_rate_95pct_wilson": [
+          0.0,
+          0.06419614448811528
+        ]
+      },
+      "wed-benign-web-server-21-test": {
+        "flows": 64,
+        "binary_confusion_matrix": [
+          [
+            63,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.015625,
+        "false_negative_rate": null,
+        "macro_detection_rate": null,
+        "category_macro_f1": 0.49606299212598426,
+        "categories": {
+          "BENIGN": {
+            "flows": 64,
+            "detection_rate": 0.015625,
+            "correct_type_rate": 0.984375
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 1.0,
+            "recall": 0.984375,
+            "f1": 0.9921259842519685,
+            "support": 64
+          },
+          "INFILTRATION": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN",
+          "INFILTRATION"
+        ],
+        "category_confusion_matrix": [
+          [
+            63,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "false_positive_rate_95pct_wilson": [
+          0.0027634707504014047,
+          0.08334298900290629
+        ]
+      },
+      "wed-benign-web-server-22-test": {
+        "flows": 45,
+        "binary_confusion_matrix": [
+          [
+            44,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.022222222222222223,
+        "false_negative_rate": null,
+        "macro_detection_rate": null,
+        "category_macro_f1": 0.4943820224719101,
+        "categories": {
+          "BENIGN": {
+            "flows": 45,
+            "detection_rate": 0.022222222222222223,
+            "correct_type_rate": 0.9777777777777777
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 1.0,
+            "recall": 0.9777777777777777,
+            "f1": 0.9887640449438202,
+            "support": 45
+          },
+          "Unknown anomaly": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN",
+          "Unknown anomaly"
+        ],
+        "category_confusion_matrix": [
+          [
+            44,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "false_positive_rate_95pct_wilson": [
+          0.003933497522757505,
+          0.11566946388718813
+        ]
+      },
+      "wed-dos-goldeneye-dos-goldeneye-04-test": {
+        "flows": 285,
+        "binary_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            285
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.0,
+        "macro_detection_rate": 1.0,
+        "category_macro_f1": 1.0,
+        "categories": {
+          "DOS": {
+            "flows": 285,
+            "detection_rate": 1.0,
+            "correct_type_rate": 1.0
+          }
+        },
+        "class_metrics": {
+          "DOS": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 285
+          }
+        },
+        "category_confusion_labels": [
+          "DOS"
+        ],
+        "category_confusion_matrix": [
+          [
+            285
+          ]
+        ]
+      },
+      "wed-dos-hulk-dos-hulk-04-test": {
+        "flows": 50818,
+        "binary_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            50818
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.0,
+        "macro_detection_rate": 1.0,
+        "category_macro_f1": 0.499891747200189,
+        "categories": {
+          "DOS": {
+            "flows": 50818,
+            "detection_rate": 1.0,
+            "correct_type_rate": 0.9995670825298123
+          }
+        },
+        "class_metrics": {
+          "DOS": {
+            "precision": 1.0,
+            "recall": 0.9995670825298123,
+            "f1": 0.999783494400378,
+            "support": 50818
+          },
+          "PORT_SCAN": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "category_confusion_labels": [
+          "DOS",
+          "PORT_SCAN"
+        ],
+        "category_confusion_matrix": [
+          [
+            50796,
+            22
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "wed-dos-slowhttptest-dos-slowhttptest-04-test": {
+        "flows": 441,
+        "binary_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            441
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.0,
+        "macro_detection_rate": 1.0,
+        "category_macro_f1": 0.4977220956719818,
+        "categories": {
+          "DOS": {
+            "flows": 441,
+            "detection_rate": 1.0,
+            "correct_type_rate": 0.9909297052154195
+          }
+        },
+        "class_metrics": {
+          "DOS": {
+            "precision": 1.0,
+            "recall": 0.9909297052154195,
+            "f1": 0.9954441913439636,
+            "support": 441
+          },
+          "WEB_ATTACK": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "category_confusion_labels": [
+          "DOS",
+          "WEB_ATTACK"
+        ],
+        "category_confusion_matrix": [
+          [
+            437,
+            4
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "wed-dos-slowloris-dos-slowloris-04-test": {
+        "flows": 3671,
+        "binary_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            3671
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.0,
+        "macro_detection_rate": 1.0,
+        "category_macro_f1": 1.0,
+        "categories": {
+          "DOS": {
+            "flows": 3671,
+            "detection_rate": 1.0,
+            "correct_type_rate": 1.0
+          }
+        },
+        "class_metrics": {
+          "DOS": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 3671
+          }
+        },
+        "category_confusion_labels": [
+          "DOS"
+        ],
+        "category_confusion_matrix": [
+          [
+            3671
+          ]
+        ]
+      }
+    }
+  },
+  "latency_single_flow": {
+    "mean_ms": 5.0291265,
+    "p50_ms": 4.4881,
+    "p95_ms": 7.758619999999997,
+    "p99_ms": 9.636982999999985,
+    "max_ms": 12.0229
+  },
+  "overlap": {
+    "reference_rows": 600884,
+    "target_rows": 147735,
+    "overlap_rows": 53148,
+    "novel_rows": 94587,
+    "rounding_decimals": 3,
+    "policy": "primary metrics exclude signed-log1p feature fingerprints rounded to 3 decimals matching earlier roles",
+    "limitation": "quantized near-duplicate screening is not an exhaustive nearest-neighbor search"
+  },
+  "acceptance": {
+    "fpr_point_estimate_at_most_3pct": true,
+    "macro_detection_at_least_70pct": true,
+    "p95_single_flow_at_most_15ms": true,
+    "scope": "independent synthetic Docker sessions; sample uncertainty and external validation remain",
+    "passed": true
+  },
+  "reload_predictions_identical": true
+}
