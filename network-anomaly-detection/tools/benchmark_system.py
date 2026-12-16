@@ -9,7 +9,6 @@ import sys
 import time
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -96,6 +95,7 @@ def benchmark(pcap, output, legacy_if=None, legacy_rf=None):
     report["alert_normalization_ms"] = measure(lambda: from_ml(row, verdict))
     if legacy_if and legacy_rf:
         import joblib
+
         from src.pipeline import TwoStagePipeline
         saved = joblib.load(legacy_rf)
         saved["model"].n_jobs = 1

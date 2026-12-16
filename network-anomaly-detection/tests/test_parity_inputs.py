@@ -1,7 +1,6 @@
 import zipfile
 
 import pytest
-
 from parity_check import load_published
 
 

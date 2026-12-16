@@ -9,7 +9,13 @@ import pytest
 from src.feature_contract import IncompatibleFlows
 from src.flow_extractor import extract_flows
 from src.lab_data import remap_flags, repair_first_packet
-from src.pipeline import LEGACY_CANDIDATES, UNKNOWN_ANOMALY, UNKNOWN_ATTACK, TwoStagePipeline, to_numeric_frame
+from src.pipeline import (
+    LEGACY_CANDIDATES,
+    UNKNOWN_ANOMALY,
+    UNKNOWN_ATTACK,
+    TwoStagePipeline,
+    to_numeric_frame,
+)
 
 MODELS = Path(__file__).resolve().parents[1] / "models"
 SAVED_IF = Path(os.environ.get("IF_MODEL_PATH", MODELS / "iforest_v0.1.0.joblib"))

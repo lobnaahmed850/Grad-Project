@@ -16,19 +16,18 @@ Inputs used throughout:
     class_names : label_encoder.inverse_transform(model.classes_) -> readable names
 """
 
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
 import seaborn as sns
-
 from sklearn.metrics import (
-    roc_auc_score,
+    accuracy_score,
     average_precision_score,
+    confusion_matrix,
+    f1_score,
     precision_score,
     recall_score,
-    f1_score,
-    accuracy_score,
-    confusion_matrix,
+    roc_auc_score,
 )
 
 

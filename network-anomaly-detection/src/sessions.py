@@ -1,8 +1,8 @@
 """Capture provenance, complete-session splits and conservative overlap checks."""
 from __future__ import annotations
 
-import json
 import ipaddress
+import json
 from pathlib import Path
 
 import numpy as np

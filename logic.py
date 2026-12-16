@@ -3,12 +3,21 @@ import hashlib
 import json
 import os
 import socket
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
-from netguard.syslog import (
-    CISCO_EVENT_MAP, CISCO_PATTERN, LINUX_EVENT_MAP, PARSER_VERSION,
-    WINDOWS_EVENT_MAP, WINDOWS_PATTERN, map_severity, normalize,
-    normalize_cisco_timestamp, parse_gns3_event, parse_linux_event, parse_windows_event,
+from netguard.syslog import (  # noqa: F401
+    CISCO_EVENT_MAP,
+    CISCO_PATTERN,
+    LINUX_EVENT_MAP,
+    PARSER_VERSION,
+    WINDOWS_EVENT_MAP,
+    WINDOWS_PATTERN,
+    map_severity,
+    normalize,
+    normalize_cisco_timestamp,
+    parse_gns3_event,
+    parse_linux_event,
+    parse_windows_event,
 )
 
 UDP_IP = os.environ.get("NETGUARD_SYSLOG_HOST", "0.0.0.0")
@@ -31,7 +40,7 @@ def main():
             while True:
                 data, address = sock.recvfrom(65535)
                 raw = data.decode(errors="replace").strip()
-                received = datetime.now(timezone.utc).isoformat()
+                received = datetime.now(UTC).isoformat()
                 save_event({"event_id": hashlib.sha256(raw.encode()).hexdigest()[:16], "received_at": received,
                             "source_ip": address[0], "raw_payload": raw}, RAW_LOGS_FILE)
                 event = normalize(raw, address[0], received)

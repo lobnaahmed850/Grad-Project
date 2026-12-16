@@ -1,8 +1,8 @@
 import struct
 
 import pytest
-
 from check_extractor import check, flag_layout, normalize_columns
+
 from src.flow_extractor import extract_flows
 
 

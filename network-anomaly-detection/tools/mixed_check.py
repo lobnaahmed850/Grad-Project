@@ -19,6 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from e2e_real_traffic import clean_label, row_keys  # noqa: E402
 from parity_check import load_published, pair_rows  # noqa: E402
+
 from src.feature_contract import validate_flows  # noqa: E402
 from src.flow_extractor import extract_flows  # noqa: E402
 from src.pipeline import TwoStagePipeline  # noqa: E402
@@ -64,7 +65,7 @@ def attack_flows(args) -> tuple[pd.DataFrame, np.ndarray]:
     extracted = pd.read_parquet(args.friday_flows) if args.friday_flows else extract_flows(args.friday_pcap, "training")
     paired = pair_rows(published, extracted)
     labels = np.array([clean_label(v) for v in paired["label"]])
-    view = paired.rename(columns=lambda c: c[:-10] if c.endswith("_published") else c)
+    view = paired.rename(columns=lambda c: c.removesuffix("_published"))
     keys = row_keys(view)
 
     data = load_cicids(args.csv_dir)
@@ -73,7 +74,7 @@ def attack_flows(args) -> tuple[pd.DataFrame, np.ndarray]:
     saved_test = set(row_keys(pd.read_parquet(args.saved_holdout)))
     keep = keys.isin(candidate_test).to_numpy() & keys.isin(saved_test).to_numpy() & (labels != "BENIGN")
 
-    flows = paired[keep].rename(columns=lambda c: c[:-10] if c.endswith("_extracted") else c)
+    flows = paired[keep].rename(columns=lambda c: c.removesuffix("_extracted"))
     flows = flows.loc[:, ~flows.columns.str.endswith("_published")].reset_index(drop=True)
     return flows, labels[keep]
 

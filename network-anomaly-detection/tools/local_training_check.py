@@ -20,7 +20,12 @@ from sklearn.ensemble import RandomForestClassifier
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.feature_contract import PORTABLE_FEATURES, PORTABLE_WITH_TIMING  # noqa: E402
-from src.lab_data import add_true_labels, load_lab_csvs, remap_flags, repair_first_packet  # noqa: E402
+from src.lab_data import (  # noqa: E402
+    add_true_labels,
+    load_lab_csvs,
+    remap_flags,
+    repair_first_packet,
+)
 from src.pipeline import to_numeric_frame  # noqa: E402
 from src.training import RF_PARAMS, load_cicids, split_rows  # noqa: E402
 

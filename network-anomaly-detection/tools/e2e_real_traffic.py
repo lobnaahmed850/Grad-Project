@@ -23,6 +23,7 @@ from sklearn.metrics import roc_auc_score
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from parity_check import load_published, pair_rows  # noqa: E402
+
 from src.flow_extractor import extract_flows  # noqa: E402
 from src.lab_data import remap_flags, repair_first_packet  # noqa: E402
 
@@ -99,7 +100,7 @@ if __name__ == "__main__":
     print({p: len(frame) for p, frame in paired.items()}, "of", len(published), flush=True)
 
     def flows_from(frame):
-        out = frame.rename(columns=lambda c: c[:-10] if c.endswith("_extracted") else c)
+        out = frame.rename(columns=lambda c: c.removesuffix("_extracted"))
         out = out.loc[:, ~out.columns.str.endswith("_published")]
         return out
 
@@ -112,7 +113,7 @@ if __name__ == "__main__":
     defective_pairs = defective_pairs.merge(joined, on=key_cols).reset_index(drop=True)
 
     labels = np.array([clean_label(v) for v in training["label"]])
-    published_view = training.rename(columns=lambda c: c[:-10] if c.endswith("_published") else c)
+    published_view = training.rename(columns=lambda c: c.removesuffix("_published"))
     keys = row_keys(published_view)
 
     train_flows = flows_from(training)

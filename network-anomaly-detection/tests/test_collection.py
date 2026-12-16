@@ -1,9 +1,8 @@
 import hashlib
 import json
 
-import pytest
-
 import collect_sessions
+import pytest
 
 
 def existing_plan(tmp_path, monkeypatch):

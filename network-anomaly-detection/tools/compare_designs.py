@@ -13,14 +13,19 @@ from pathlib import Path
 
 import joblib
 import numpy as np
-import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from train_candidates import chain_results  # noqa: E402
+
 from src.feature_contract import PORTABLE_WITH_TIMING  # noqa: E402
-from src.lab_data import add_true_labels, load_lab_csvs, remap_flags, repair_first_packet  # noqa: E402
+from src.lab_data import (  # noqa: E402
+    add_true_labels,
+    load_lab_csvs,
+    remap_flags,
+    repair_first_packet,
+)
 from src.pipeline import TwoStagePipeline  # noqa: E402
 from src.training import fit_classifier, load_cicids, split_rows, unseen_rows  # noqa: E402
-from train_candidates import chain_results  # noqa: E402
 
 MIN_CLASS_FLOWS = 20
 

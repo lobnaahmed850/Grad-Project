@@ -18,7 +18,12 @@ from sklearn.metrics import roc_auc_score
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.feature_contract import PORTABLE_FEATURES, PORTABLE_WITH_TIMING  # noqa: E402
-from src.lab_data import add_true_labels, load_lab_csvs, remap_flags, repair_first_packet  # noqa: E402
+from src.lab_data import (  # noqa: E402
+    add_true_labels,
+    load_lab_csvs,
+    remap_flags,
+    repair_first_packet,
+)
 from src.training import fit_detector, load_cicids  # noqa: E402
 
 SEEN_DAYS = ("monday", "tuesday", "wednesday")
@@ -60,7 +65,7 @@ def local_threshold_test(detector, benign_flows, attack_flows, attack_classes, t
         per_class.append([(attack_scores[attack_classes == c] >= threshold).mean() for c in classes])
     return {
         "target false alarms": target,
-        "benign flows": int(len(benign_scores)),
+        "benign flows": len(benign_scores),
         "false alarms median": float(np.median(false_alarms)),
         "false alarms 5th to 95th percentile": [float(np.quantile(false_alarms, q)) for q in (0.05, 0.95)],
         "attack recall median": float(np.median(recalls)),

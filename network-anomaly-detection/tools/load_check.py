@@ -7,9 +7,9 @@ import time
 from pathlib import Path
 
 import pandas as pd
-
-from collect_sessions import compose, docker, ROOT
+from collect_sessions import ROOT, compose, docker
 from demo_integration import events_since, get
+
 from src.metrics import summarize
 
 
