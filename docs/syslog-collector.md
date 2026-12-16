@@ -129,3 +129,8 @@ acknowledgement, so compare sender and receiver counts in every real-network run
 
 The team's earlier GNS3 measurements of the branch-local collector are preserved in
 [siem/load-generator-report-lobna.md](siem/load-generator-report-lobna.md).
+
+To measure the collector across GNS3 routers or between VMs, follow
+[siem/gns3-vm-load-test.md](siem/gns3-vm-load-test.md). It uses
+`tools/syslog_vm_loadtest.py` and its acceptance criteria. That run is still
+outstanding.
