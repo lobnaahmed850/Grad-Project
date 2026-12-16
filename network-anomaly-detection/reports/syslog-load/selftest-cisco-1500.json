@@ -1,0 +1,28 @@
+{
+  "mode": "selftest-loopback",
+  "rcvbuf_requested": 0,
+  "rcvbuf_effective": 212992,
+  "python": "3.11.17",
+  "machine": "x86_64",
+  "tag": "c712d950910b",
+  "format": "cisco",
+  "sent": 15000,
+  "target_eps": 1500,
+  "send_seconds": 9.999,
+  "achieved_send_eps": 1500.1,
+  "expected": 15000,
+  "stored": 15000,
+  "quarantined": 0,
+  "lost": 0,
+  "loss_pct": 0.0,
+  "first_missing": [],
+  "latency_ms": {
+    "note": "stored_at has millisecond resolution",
+    "min": -0.765,
+    "p50": 1.432,
+    "p95": 5.766,
+    "p99": 7.745,
+    "max": 11.458
+  },
+  "database": "/tmp/ngload-waeq68fz/events.sqlite"
+}

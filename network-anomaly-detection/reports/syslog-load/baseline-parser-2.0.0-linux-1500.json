@@ -1,0 +1,39 @@
+{
+  "mode": "selftest-loopback",
+  "rcvbuf_requested": 0,
+  "rcvbuf_effective": 212992,
+  "python": "3.11.17",
+  "machine": "x86_64",
+  "tag": "24cae22caa61",
+  "format": "linux",
+  "sent": 15000,
+  "target_eps": 1500,
+  "send_seconds": 9.999,
+  "achieved_send_eps": 1500.1,
+  "expected": 15000,
+  "stored": 7302,
+  "quarantined": 0,
+  "lost": 7698,
+  "loss_pct": 51.32,
+  "first_missing": [
+    2711,
+    2712,
+    2713,
+    2714,
+    2715,
+    2716,
+    2717,
+    2718,
+    2719,
+    2720
+  ],
+  "latency_ms": {
+    "note": "stored_at has millisecond resolution",
+    "min": -0.901,
+    "p50": 214.429,
+    "p95": 517.968,
+    "p99": 586.75,
+    "max": 633.666
+  },
+  "database": "/tmp/ngload-j31navbx/events.sqlite"
+}

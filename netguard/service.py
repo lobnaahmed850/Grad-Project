@@ -5,6 +5,7 @@ import argparse
 import hmac
 import json
 import os
+import queue
 import signal
 import socket
 import threading
@@ -15,7 +16,7 @@ from urllib.parse import parse_qs, urlsplit
 
 from netguard.alerts import from_syslog, now
 from netguard.storage import EventStore
-from netguard.syslog import normalize
+from netguard.syslog import ConfigError, normalize, validate_config
 
 
 class IngestServer(ThreadingHTTPServer):
@@ -130,24 +131,66 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(400, {"error": "Invalid normalized event"})
 
 
-def syslog_loop(address, store, stop, ready=None, bound_socket=None):
+SYSLOG_QUEUE_LIMIT = 50000
+SYSLOG_BATCH = 64
+
+
+def _syslog_writer(store, pending, stop):
+    """Normalize and persist queued datagrams in batches so SQLite commits never block recvfrom."""
+    while not (stop.is_set() and pending.empty()):
+        try:
+            item = pending.get(timeout=0.2)
+        except queue.Empty:
+            continue
+        batch = [item]
+        while len(batch) < SYSLOG_BATCH:
+            try:
+                batch.append(pending.get_nowait())
+            except queue.Empty:
+                break
+        events = []
+        for text, sender, received in batch:
+            event = normalize(text, sender, received)
+            if event is None:
+                store.quarantine(text, sender, "unsupported format or invalid fields/timestamp")
+            else:
+                events.append(from_syslog(event))
+        if events:
+            store.put_many(events)
+
+
+def syslog_loop(address, store, stop, ready=None, bound_socket=None, queue_limit=SYSLOG_QUEUE_LIMIT):
+    pending = queue.Queue(maxsize=queue_limit)
+    writer = threading.Thread(target=_syslog_writer, args=(store, pending, stop), daemon=True)
+    dropped = 0
     with bound_socket or socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
+        rcvbuf = int(os.environ.get("NETGUARD_SYSLOG_RCVBUF", "0") or 0)
+        if rcvbuf > 0:
+            sock.setsockopt(socket.SOL_SOCKET, socket.SO_RCVBUF, rcvbuf)
         if bound_socket is None:
             sock.bind(address)
         sock.settimeout(0.2)
+        writer.start()
         if ready:
             ready(sock.getsockname())
-        while not stop.is_set():
-            try:
-                raw, sender = sock.recvfrom(65535)
-            except socket.timeout:
-                continue
-            text = raw.decode(errors="replace").strip()
-            event = normalize(text, sender[0], now())
-            if event is None:
-                store.quarantine(text, sender[0], "unsupported format or invalid fields/timestamp")
-            else:
-                store.put(from_syslog(event))
+        try:
+            while not stop.is_set():
+                try:
+                    raw, sender = sock.recvfrom(65535)
+                except socket.timeout:
+                    if dropped:
+                        store.count("syslog_queue_dropped", dropped)
+                        dropped = 0
+                    continue
+                try:
+                    pending.put_nowait((raw.decode(errors="replace").strip(), sender[0], now()))
+                except queue.Full:
+                    dropped += 1
+        finally:
+            stop.set()
+            writer.join(timeout=10)
+            if dropped:
+                store.count("syslog_queue_dropped", dropped)
 
 
 def main():
@@ -160,6 +203,10 @@ def main():
     token = os.environ.get("NETGUARD_TOKEN", "")
     if args.host not in ("127.0.0.1", "::1", "localhost") and not token:
         parser.error("NETGUARD_TOKEN is required for a non-loopback listener")
+    try:
+        validate_config()
+    except ConfigError as error:
+        parser.error(str(error))
     store = EventStore(args.database)
     server = IngestServer((args.host, args.port), store, token)
     stop = threading.Event()

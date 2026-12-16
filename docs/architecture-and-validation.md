@@ -152,8 +152,11 @@ NXLog JSON and a supported MSWinEventLog text form. Cisco padded days,
 fractionless times and nearest-year rollover are handled explicitly. Linux
 process attribution comes from the header, never a `sudo` substring in content.
 Invalid timestamps or unsupported structures return `None` for quarantine.
-Timezone-less devices use `NETGUARD_DEVICE_TIMEZONE` (UTC by default);
-timestamps identify that assumption. Not every Windows/NXLog format is supported.
+Timezone-less senders use `NETGUARD_SOURCE_TIMEZONES` (per IP), then
+`NETGUARD_DEVICE_TIMEZONE`, then UTC; each event records the zone and clock skew.
+Snare records from any provider, untagged IOS debug lines and Cisco ACL hits are
+parsed. See [syslog-collector.md](syslog-collector.md) for formats, configuration
+and measured load/loss.
 
 `netguard-alert-v1` includes UUID, event/ingestion timestamps, event source,
 source/destination IP, severity/category, decision, detection method, model
