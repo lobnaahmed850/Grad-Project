@@ -1,0 +1,15 @@
+nohup: ignoring input
+Extracting training and calibration sessions
+Frozen choice: causal-rf32-confidence-0.5. Opening final test sessions now.
+{
+  "default_release": "models/releases/repro-v1",
+  "false_positive_rate": 0.00046040515653775324,
+  "macro_detection_rate": 0.9995455037333622,
+  "latency": {
+    "mean_ms": 5.664630959999999,
+    "p50_ms": 5.30243,
+    "p95_ms": 6.822122399999992,
+    "p99_ms": 7.847324019999998,
+    "max_ms": 43.584169
+  }
+}

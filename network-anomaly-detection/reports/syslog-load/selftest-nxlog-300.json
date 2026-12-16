@@ -1,0 +1,28 @@
+{
+  "mode": "selftest-loopback",
+  "rcvbuf_requested": 0,
+  "rcvbuf_effective": 212992,
+  "python": "3.11.17",
+  "machine": "x86_64",
+  "tag": "dfa16cc1c915",
+  "format": "nxlog",
+  "sent": 3000,
+  "target_eps": 300,
+  "send_seconds": 9.997,
+  "achieved_send_eps": 300.1,
+  "expected": 3000,
+  "stored": 3000,
+  "quarantined": 0,
+  "lost": 0,
+  "loss_pct": 0.0,
+  "first_missing": [],
+  "latency_ms": {
+    "note": "stored_at has millisecond resolution",
+    "min": -0.684,
+    "p50": -0.195,
+    "p95": 0.374,
+    "p99": 0.438,
+    "max": 0.709
+  },
+  "database": "/tmp/ngload-9dnxwjun/events.sqlite"
+}

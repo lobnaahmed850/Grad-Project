@@ -1,0 +1,11 @@
+# Keep LF line endings in every checkout. Model release manifests record SHA-256 hashes of the
+# source files, so a Windows checkout with CRLF endings produces releases that never match.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.joblib binary
+*.pcap binary
+*.pcapng binary
+*.docx binary
+*.png binary
+*.svg text
+*.zip binary
