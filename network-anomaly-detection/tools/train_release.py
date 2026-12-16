@@ -50,7 +50,7 @@ def latency(model, sample, repeats=100):
     }
 
 
-def train(manifest_path, release_dir, reports, unknown_threshold=0.4, max_p95_ms=15.0):
+def train(manifest_path, release_dir, reports, unknown_threshold=0.4, max_p95_ms=15.0, *, unseen_labels=()):
     if release_dir.exists():
         raise ValueError("Release directory exists; never overwrite an evaluated model")
     reports.mkdir(parents=True, exist_ok=True)
@@ -61,6 +61,9 @@ def train(manifest_path, release_dir, reports, unknown_threshold=0.4, max_p95_ms
     calibration_all, cal_excluded = load_role(manifest, "calibration", ROOT, config)
     calibration, cal_overlap = exclude_overlap(training, calibration_all, FEATURES_41)
     expected = set(training["label"])
+    unseen = set(unseen_labels)
+    if unseen & (expected | set(calibration_all["label"])):
+        raise ValueError("Declared unseen labels must be absent from training and calibration")
     if set(calibration["label"]) != expected or "BENIGN" not in expected or len(expected) < 2:
         raise ValueError("Independent calibration must retain benign and every training attack category after overlap removal")
 
@@ -129,10 +132,12 @@ def train(manifest_path, release_dir, reports, unknown_threshold=0.4, max_p95_ms
     test_all, test_excluded = load_role(manifest, "test", ROOT, config)
     reference = pd.concat([training, calibration_all], ignore_index=True)
     test, test_overlap = exclude_overlap(reference, test_all, FEATURES_41)
-    if set(test["label"]) != expected:
-        raise ValueError("Final test lacks independently novel examples for one or more classes")
+    if set(test["label"]) != expected | unseen:
+        raise ValueError("Final test must contain independently novel examples for every known and declared unseen class")
 
     final = evaluate(model, test)
+    final["unseen_test_labels"] = sorted(unseen)
+    final["promotion_allowed"] = not unseen
     final["all_independent_session_rows_secondary"] = evaluate(model, test_all)
     final["latency_single_flow"] = latency(model, test, repeats=200)
     final["overlap"] = test_overlap
@@ -166,6 +171,8 @@ def train(manifest_path, release_dir, reports, unknown_threshold=0.4, max_p95_ms
 
     if not final["acceptance"]["passed"]:
         raise ValueError("Frozen model failed final acceptance; artifact retained but default was not promoted")
+    if unseen:
+        return final
     pointer = release_dir.parent / "current.json"
     temporary = pointer.with_suffix(".tmp")
     temporary.write_text(json.dumps({"release": release_dir.name, "feature_version": FEATURE_VERSION}, indent=2) + "\n")
@@ -192,6 +199,8 @@ if __name__ == "__main__":
     parser.add_argument("--reports", type=Path, default=ROOT / "network-anomaly-detection/reports/lab-v3")
     parser.add_argument("--unknown-threshold", type=float, default=0.4)
     parser.add_argument("--max-p95-ms", type=float, default=15.0)
+    parser.add_argument("--unseen-label", action="append", default=[],
+                        help="Declare a test-only class. Any resulting bundle is evaluation-only.")
     args = parser.parse_args()
     train(
         args.manifest,
@@ -199,4 +208,5 @@ if __name__ == "__main__":
         args.reports,
         unknown_threshold=args.unknown_threshold,
         max_p95_ms=args.max_p95_ms,
+        unseen_labels=args.unseen_label,
     )
