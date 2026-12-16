@@ -16,7 +16,7 @@ NOW = "2026-01-01T00:00:00+00:00"
 def test_cisco_padding_optional_fraction_and_year_rollover(date, expected):
     event = logic.parse_gns3_event(f"<189>12: R1: *{date}: %LINEPROTO-5-UPDOWN: Interface changed", "127.0.0.1", NOW)
     assert event["@timestamp"] == expected
-    assert event["parser"]["version"] == "2.0.0"
+    assert event["parser"]["version"] == "2.1.0"
 
 
 def test_device_timezone_is_explicit(monkeypatch):
@@ -56,6 +56,20 @@ def test_windows_text_json_and_nxlog_formats(payload):
 def test_rfc5424_timestamp_with_offset():
     event = normalize("<38>1 2026-01-02T03:04:05-05:00 ubuntu sshd 9 - - Accepted publickey", "127.0.0.1", NOW)
     assert event["@timestamp"] == "2026-01-02T08:04:05.000Z"
+
+
+@pytest.mark.parametrize("message,action,source", [
+    ("ignored v2 packet from 192.0.2.10 (invalid authentication)", "routing-auth-failure", "192.0.2.10"),
+    ("received v2 update from 192.0.2.11", "routing-update", "192.0.2.11"),
+    ("received v2 update from 999.0.2.11", "routing-update", "127.0.0.1"),
+])
+def test_cisco_rip_debug_preserves_router_and_validates_reported_peer(message, action, source):
+    event = normalize(f"<191>12: R1: *Dec 31 23:59:59.100: RIP: {message}", "127.0.0.1", NOW)
+    assert event["@timestamp"] == "2025-12-31T23:59:59.100Z"
+    assert event["event"]["action"] == action
+    assert event["event"]["sequence"] == 12
+    assert event["host"]["ip"] == "127.0.0.1"
+    assert event["source"]["ip"] == source
 
 
 @pytest.mark.parametrize("payload", [

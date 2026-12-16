@@ -83,6 +83,11 @@ docker build --builder default \
   -t netguard-lab-host:standard-verified network-anomaly-detection/lab
 ```
 
+Note: since the Net-Guard lab rework, the host image is
+`network-anomaly-detection/lab/images/host.Dockerfile` and the lab images need
+`network-anomaly-detection/lab/certs/generate.sh` to run first. The commands above are kept as
+they were executed.
+
 ## Live validation
 
 All Compose commands inherit the local `NETGUARD_TOKEN`.
@@ -133,7 +138,9 @@ LEGACY_CANDIDATE_DIR=/home/mahmoud/dev/isd/mentorship/ai-netguard-ml-fix/network
   --junitxml=network-anomaly-detection/reports/lab-v2/tests.xml
 ```
 
-Final result: 118 passed, 0 failed, 0 skipped.
+Result recorded for the `lab-v2` release: 118 passed, 0 failed, 0 skipped. For the
+current tree use `make test` (see CONTRIBUTING.md); the 2026-12-16 combined preview of
+all open integration PRs ran 155 passed, 1 skipped.
 
 ## Public Friday parity and saved-model diagnostic
 

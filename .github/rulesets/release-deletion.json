@@ -1,0 +1,8 @@
+{
+  "name": "ENG-SCM-001 release deletion",
+  "target": "branch",
+  "enforcement": "disabled",
+  "conditions": {"ref_name": {"include": ["refs/heads/release/*"], "exclude": []}},
+  "bypass_actors": [],
+  "rules": [{"type": "deletion"}]
+}

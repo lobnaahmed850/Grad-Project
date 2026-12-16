@@ -1,0 +1,26 @@
+File name:           captures/run2_heartbleed.pcap
+File type:           Wireshark/tcpdump/... - pcap
+File encapsulation:  Ethernet
+File timestamp precision:  microseconds (6)
+Packet size limit:   file hdr: 262144 bytes
+Number of packets:   135
+File size:           109 kB
+Data size:           107 kB
+Capture duration:    28.670170 seconds
+Earliest packet time: 2026-12-07 03:48:44.425131
+Latest packet time:   2026-12-07 03:49:13.095301
+Data byte rate:      3,743 bytes/s
+Data bit rate:       29 kbps
+Average packet size: 795.08 bytes
+Average packet rate: 4 packets/s
+SHA256:              5aedbd851f78ddc331530632cb3de7d9c9b9c1c64c612e9a03703606739c77a2
+SHA1:                753fc92cc9cadb1c2bcf1ba3abb8f4a42c1f2efd
+Strict time order:   True
+Number of interfaces in file: 1
+Interface #0 info:
+                     Encapsulation = Ethernet (1 - ether)
+                     Capture length = 262144
+                     Time precision = microseconds (6)
+                     Time ticks per second = 1000000
+                     Number of stat entries = 0
+                     Number of packets = 135

@@ -146,3 +146,53 @@ def test_udp_and_http_events_share_storage_and_dashboard_api(tmp_path):
         http.join(timeout=2)
         server.server_close()
         store.close()
+
+
+def _run_loop(store, payloads, **kwargs):
+    stop, ready = threading.Event(), queue.Queue()
+    thread = threading.Thread(target=syslog_loop, args=(("127.0.0.1", 0), store, stop, ready.put), kwargs=kwargs)
+    thread.start()
+    address = ready.get(timeout=5)
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sender:
+        for payload in payloads:
+            sender.sendto(payload.encode(), address)
+    return stop, thread
+
+
+def test_syslog_loop_batches_and_flushes_everything_on_shutdown(tmp_path):
+    store = EventStore(tmp_path / "events.sqlite")
+    lines = [f"<38>Jan  2 03:04:05 host sshd[{index}]: Accepted publickey for user{index}" for index in range(200)]
+    stop, thread = _run_loop(store, lines + ["not syslog"])
+    deadline = time.time() + 5
+    while time.time() < deadline and sum(row["count"] for row in store.summary()["counts"]) < 200:
+        time.sleep(0.05)
+    stop.set()
+    thread.join(timeout=15)
+    assert not thread.is_alive()
+    summary = store.summary()
+    assert sum(row["count"] for row in summary["counts"]) == 200
+    assert summary["counters"]["quarantined"] == 1
+
+
+def test_syslog_loop_counts_queue_overflow_instead_of_blocking(tmp_path, monkeypatch):
+    import netguard.service as service
+
+    release = threading.Event()
+    original = service.normalize
+
+    def slow_normalize(*args):
+        release.wait(5)
+        return original(*args)
+
+    monkeypatch.setattr(service, "normalize", slow_normalize)
+    store = EventStore(tmp_path / "events.sqlite")
+    lines = [f"<38>Jan  2 03:04:05 host sshd[{index}]: Accepted publickey" for index in range(50)]
+    stop, thread = _run_loop(store, lines, queue_limit=5)
+    time.sleep(0.5)
+    release.set()
+    stop.set()
+    thread.join(timeout=15)
+    counters = store.summary()["counters"]
+    stored = sum(row["count"] for row in store.summary()["counts"])
+    assert counters["syslog_queue_dropped"] > 0
+    assert stored + counters["syslog_queue_dropped"] == 50

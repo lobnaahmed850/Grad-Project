@@ -1,0 +1,30 @@
+# PROPOSED, not active. GitHub only reads a file named exactly CODEOWNERS in .github/,
+# the repository root or docs/. The repository owner activates this one by copying it to
+# .github/CODEOWNERS in a reviewed PR, after the people listed confirm.
+# Owners come from commit authorship (GitHub commits API). Every path has at least two
+# owners, so no PR waits on its own author.
+
+*                                               @lobnaahmed850 @orcalinux
+
+# Workflow, CI and standards
+/.github/                                       @lobnaahmed850 @orcalinux
+/docs/standards/                                @lobnaahmed850 @orcalinux
+/docs/security/                                 @lobnaahmed850 @monawalied
+
+# SIEM collector and syslog parsers (Lobna and Shahinda branches)
+/netguard/                                      @lobnaahmed850 @shahy23 @monawalied
+/docs/siem/                                     @lobnaahmed850 @shahy23
+/docs/syslog-collector.md                       @lobnaahmed850 @shahy23
+/docs/windows-event-forwarding.md               @shahy23 @monawalied
+
+# Network lab (Security and Net-Guard branches)
+/network-anomaly-detection/lab/                 @lobnaahmed850 @monawalied
+/docs/lab/                                      @lobnaahmed850 @monawalied
+
+# ML pipeline
+/network-anomaly-detection/src/                 @ZakiRokba @mennatarik @orcalinux
+/network-anomaly-detection/models/              @mennatarik @orcalinux @ZakiRokba
+/network-anomaly-detection/tools/               @mennatarik @orcalinux @mariiamahmd
+/network-anomaly-detection/notebooks/           @ZakiRokba @mennatarik @mariiamahmd
+/network-anomaly-detection/manifests/           @mariiamahmd @mennatarik
+/network-anomaly-detection/models/archive/unknown-attack-eval/ @mariiamahmd @mennatarik

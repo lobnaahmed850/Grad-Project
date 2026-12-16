@@ -72,7 +72,8 @@ seed, operations/errors, tool Python, image identity, capture SHA-256 and kernel
 loss statistics. Zero-operation, failed-operation or lossy runs are rejected.
 Each run receives its training/calibration/test role before collection.
 
-The active `lab-v2` dataset has 36 sessions: 12 per role, each with four benign,
+The active `lab-v3` release uses a newly collected set of 36 sessions (none shared
+with `lab-v2`, which used an earlier set with the same layout): 12 per role, each with four benign,
 two concurrent benign/flood, two scan, two HTTP-flood and two slow-HTTP runs.
 Concurrent runs label each source actor explicitly. The prior `lab-v1` had 27
 shorter sessions and failed a later concurrent-workload check. Its results and
@@ -152,8 +153,11 @@ NXLog JSON and a supported MSWinEventLog text form. Cisco padded days,
 fractionless times and nearest-year rollover are handled explicitly. Linux
 process attribution comes from the header, never a `sudo` substring in content.
 Invalid timestamps or unsupported structures return `None` for quarantine.
-Timezone-less devices use `NETGUARD_DEVICE_TIMEZONE` (UTC by default);
-timestamps identify that assumption. Not every Windows/NXLog format is supported.
+Timezone-less senders use `NETGUARD_SOURCE_TIMEZONES` (per IP), then
+`NETGUARD_DEVICE_TIMEZONE`, then UTC; each event records the zone and clock skew.
+Snare records from any provider, untagged IOS debug lines and Cisco ACL hits are
+parsed. See [syslog-collector.md](syslog-collector.md) for formats, configuration
+and measured load/loss.
 
 `netguard-alert-v1` includes UUID, event/ingestion timestamps, event source,
 source/destination IP, severity/category, decision, detection method, model

@@ -375,20 +375,23 @@ def build_day(args):
 
 
 def merge_manifests(args):
-    merged, seen, scopes = [], set(), []
+    merged, seen, hashes, scopes = [], set(), set(), []
     for path in args.manifests:
         m = read_manifest(path.resolve(), ROOT)
         scopes.append(m.get("scope", path.name))
         for s in m["sessions"]:
             if s["session_id"] in seen:
                 raise ValueError(f"Duplicate session_id: {s['session_id']}")
+            if s["sha256"] in hashes:
+                raise ValueError(f"Duplicate capture checksum: {s['session_id']}")
             seen.add(s["session_id"])
+            hashes.add(s["sha256"])
             merged.append(s)
     out = args.out.resolve()
-    if out.exists():
-        raise FileExistsError(f"Refusing to overwrite {out}")
-    combined = {"schema": "netguard-sessions-v2", "scope": " + ".join(scopes), "sessions": merged}
-    out.write_text(json.dumps(combined, indent=2) + "\n", encoding="utf-8")
+    combined = {"schema": "netguard-sessions-v1", "scope": " + ".join(scopes), "sessions": merged}
+    with out.open("x", encoding="utf-8") as output:
+        json.dump(combined, output, indent=2)
+        output.write("\n")
     read_manifest(out, ROOT)
     print(f"Merged {len(merged)} sessions into {out}")
 
