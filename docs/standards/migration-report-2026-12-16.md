@@ -44,6 +44,7 @@ The draft PRs are stacked on #15 to keep their diffs independently reviewable. P
 | PR #15 and drafts #17–#21 | GitHub `tests` passed. The manual isolated demo job was skipped. |
 | Combined candidate | 122 application tests passed and one legacy-candidate test skipped when run with the local original Isolation Forest. The standalone worktree without that artifact gave 120 passed and three skips. |
 | PR policy, Actions and rulesets | 11 policy tests passed. `actionlint` passed. Seven disabled ruleset templates passed validation against the official REST create-ruleset request schema. |
+| Post-squash rehearsal | Verified the exact task patch for all six stacked branches using #15's restore commit as the explicit merge base. A plain merge of the simulated squash produced false conflicts in #16. |
 | Build and dependency checks | `pip check`, Python compilation, Docker Compose configuration validation and the runtime Docker build passed. |
 | Isolated runtime smoke | The sensor reported `capturing`, benign HTTP returned 200 and the API showed stored `ml` and `syslog` events using the rebuilt runtime. No production endpoints were involved. |
 | Secret and artifact checks | Gitleaks found zero findings in the tested migration commit range. No private-key markers, private-key filenames, raw PCAPs or assistant instructions were present in the tested combined tree. The original Security and Net-Guard refs contain private keys. A full historical credential review and dependency advisory scan remain open. |
@@ -55,7 +56,7 @@ For the full file inventory, `git diff --name-status origin/fix/GH-14-restore-re
 
 ## Rollout and release gates
 
-1. Obtain independent approval on #15 and squash-merge it with green checks. Merge the new `origin/develop` into the #16 task branch and push before retargeting. That updates the merge base after the squash. Verify the resulting PR diff, rerun checks and obtain independent approval.
+1. Obtain independent approval on #15 and squash-merge it with green checks. Follow the tested [stacked-branch synchronization procedure](repository-settings-checklist.md#synchronize-a-stacked-branch-after-15) before retargeting #16. Verify the resulting PR diff, rerun checks and obtain independent approval.
 2. Retarget and review #17 and #20 for the collector, #21 and #19 for capture provenance, and #18 for evaluation. Keep the source refs throughout. Revalidate the combined `develop` head after merging.
 3. Have the repository owner apply the [settings checklist](repository-settings-checklist.md). The active account has Write access. Rulesets, CODEOWNERS, default branch, merge options, head cleanup, environments and scanning settings remain pending.
 4. Confirm credentials and capture provenance, independently rerun the evaluation, and record QA acceptance, the immutable artifact digest and the approved version. Cut a release branch from validated `develop`. A release PR to `main` requires the standard's release approvals, checks and staging sign-off.

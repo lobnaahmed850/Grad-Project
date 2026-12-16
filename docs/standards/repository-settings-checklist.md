@@ -30,13 +30,33 @@ are ready to run by an owner.
 
 ## Order to follow (so nothing breaks)
 
-1. Obtain independent approval and passing checks before squash-merging #15. For each stacked PR, merge the updated `origin/develop` into its task branch and push, then retarget it to `develop`. Verify each diff and get fresh reviews for changed heads.
+1. Obtain independent approval and passing checks before squash-merging #15. Synchronize each stacked branch using the procedure below, push, then retarget it to `develop`. Verify each diff and get fresh reviews for changed heads.
 2. In **Settings → General → Pull Requests**, disable automatic deletion during the migration so stacked PR bases remain reachable. Keep squash and merge commits available. Set the squash title to PR title and the message to blank.
 3. In **Settings → General → Default branch**, select `develop` after the restoration. Closing keywords take effect only on the default branch.
 4. Have the repository owner identify maintainers and add `.github/CODEOWNERS` through a reviewed PR on the protected targets. List maintainers with write access for the ingestion, model, lab and workflow paths.
 5. Import each disabled ruleset in **Settings → Rules → Rulesets → New ruleset → Import a ruleset**. Add the named actors to the scoped release and hotfix controls. Check the actual GitHub Actions `tests` and `pr-policy` contexts, approvals and review settings before activation. Keep ownership and merge-method checks anchored in rulesets and reviews. GitHub allows both squash and merge commits on `develop` so reviewers select the method based on the PR type.
 6. Create **Development**, **Staging**, and **Production** under **Settings → Environments**. Assign Production reviewers, restrict its deployment refs to the approved branch and version tags, and configure environment credentials and deployment concurrency once deployment automation exists.
 7. Turn on automatic head-branch deletion after migrating stacked PRs and confirming that release and hotfix branches survive until their back-merges. Record results in #14.
+
+## Synchronize a stacked branch after #15
+
+A squash preserves #15's tree but changes ancestry. A plain merge can produce false add/add conflicts in files reintroduced by #15. Use the reviewed restore commit as the comparison base only while `develop` exactly matches the restored tree. Run from the clean task worktree using Git with `merge-tree --merge-base` support.
+
+```bash
+git fetch origin
+restore=191752faef79dccd16260aca5a8942b006314087
+if test -z "$(git status --porcelain)" && git merge-base --is-ancestor "$restore" HEAD \
+   && git diff --quiet "$restore" origin/develop \
+   && tree=$(git merge-tree --write-tree --merge-base="$restore" HEAD origin/develop) \
+   && test "$tree" = "$(git rev-parse 'HEAD^{tree}')" \
+   && bridge=$(git commit-tree "$tree" -p HEAD -p origin/develop \
+      -m 'chore(github): synchronize restored integration [GH-14]'); then
+  git merge --ff-only "$bridge"
+  git diff --stat origin/develop...HEAD
+fi
+```
+
+If any condition fails, inspect the updated base and integrate intervening changes through a normal reviewed merge. After verifying the task-only diff, push the task branch and retarget its PR with `gh pr edit <number> --base develop`.
 
 ## Commands for a repository admin
 
