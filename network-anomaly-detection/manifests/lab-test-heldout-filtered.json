@@ -1,0 +1,194 @@
+{
+  "schema": "netguard-sessions-v1",
+  "scope": "Own lab held-out test captures (second 50% + unseen Heartbleed)",
+  "sessions": [
+    {
+      "session_id": "lab-ddos_run3-filtered-part2-test",
+      "role": "test",
+      "scenario": "lab-ddos_run3-filtered",
+      "label": "DDOS_LOIT",
+      "pcap": "artifacts/sessions/lab_test_filtered_split/lab-ddos_run3-filtered-part2-test.pcap",
+      "sha256": "949b65e203900fb356577c3b50f91b56daa44fefe1640472019a6af78a8d731e",
+      "bytes": 11764788,
+      "actor_ips": [
+        "10.10.3.20"
+      ],
+      "server_ip": "10.10.10.11",
+      "metadata": {
+        "source": "own lab capture",
+        "flows_extracted": 828,
+        "dst_ports": 1,
+        "split_part": "second_50pct_chronological"
+      },
+      "capture_statistics": "Standalone lab capture; drop counter unknown.",
+      "capture_dropped_packets": 0
+    },
+    {
+      "session_id": "lab-run1_goldeneye-filtered-part2-test",
+      "role": "test",
+      "scenario": "lab-run1_goldeneye-filtered",
+      "label": "DOS",
+      "pcap": "artifacts/sessions/lab_test_filtered_split/lab-run1_goldeneye-filtered-part2-test.pcap",
+      "sha256": "62dddd9677b96f23ab0c63fb54e715150a58d69ee9acbb4e931c0f03e2452d07",
+      "bytes": 885053,
+      "actor_ips": [
+        "10.10.1.11"
+      ],
+      "server_ip": "10.10.10.10",
+      "metadata": {
+        "source": "own lab capture",
+        "flows_extracted": 1181,
+        "dst_ports": 3,
+        "split_part": "second_50pct_chronological"
+      },
+      "capture_statistics": "Standalone lab capture; drop counter unknown.",
+      "capture_dropped_packets": 0
+    },
+    {
+      "session_id": "lab-run1_hulk-filtered-part2-test",
+      "role": "test",
+      "scenario": "lab-run1_hulk-filtered",
+      "label": "DOS",
+      "pcap": "artifacts/sessions/lab_test_filtered_split/lab-run1_hulk-filtered-part2-test.pcap",
+      "sha256": "08103d15c545401e21ebe642630f5980e64e0fa8ac1b38f5c6996c0d16b02b79",
+      "bytes": 3795854,
+      "actor_ips": [
+        "10.10.1.11"
+      ],
+      "server_ip": "10.10.10.10",
+      "metadata": {
+        "source": "own lab capture",
+        "flows_extracted": 5988,
+        "dst_ports": 1,
+        "split_part": "second_50pct_chronological"
+      },
+      "capture_statistics": "Standalone lab capture; drop counter unknown.",
+      "capture_dropped_packets": 0
+    },
+    {
+      "session_id": "lab-run1_ssh_patator-filtered-part2-test",
+      "role": "test",
+      "scenario": "lab-run1_ssh_patator-filtered",
+      "label": "BRUTE_FORCE",
+      "pcap": "artifacts/sessions/lab_test_filtered_split/lab-run1_ssh_patator-filtered-part2-test.pcap",
+      "sha256": "979992b65ffa752eedd86770e914975e26b432142b9635bca61fd7bf72b57e35",
+      "bytes": 91214,
+      "actor_ips": [
+        "10.10.1.11"
+      ],
+      "server_ip": "10.10.10.10",
+      "metadata": {
+        "source": "own lab capture",
+        "flows_extracted": 162,
+        "dst_ports": 1,
+        "split_part": "second_50pct_chronological"
+      },
+      "capture_statistics": "Standalone lab capture; drop counter unknown.",
+      "capture_dropped_packets": 0
+    },
+    {
+      "session_id": "lab-run2_ftp_patator-filtered-part2-test",
+      "role": "test",
+      "scenario": "lab-run2_ftp_patator-filtered",
+      "label": "BRUTE_FORCE",
+      "pcap": "artifacts/sessions/lab_test_filtered_split/lab-run2_ftp_patator-filtered-part2-test.pcap",
+      "sha256": "b46d5762fb2e95bfcdd4f82ec880d6e7ae8484296507a6a6ef286959470545d0",
+      "bytes": 100202,
+      "actor_ips": [
+        "10.10.1.11"
+      ],
+      "server_ip": "10.10.10.11",
+      "metadata": {
+        "source": "own lab capture",
+        "flows_extracted": 49,
+        "dst_ports": 1,
+        "split_part": "second_50pct_chronological"
+      },
+      "capture_statistics": "Standalone lab capture; drop counter unknown.",
+      "capture_dropped_packets": 0
+    },
+    {
+      "session_id": "lab-run2_heartbleed-filtered-test",
+      "role": "test",
+      "scenario": "lab-run2_heartbleed-filtered",
+      "label": "HEARTBLEED",
+      "pcap": "artifacts/sessions/lab_test_filtered/run2_heartbleed-filtered.pcap",
+      "sha256": "96e9b9fc26f24844c6c8d3e2d2f4f0ec46216a7faafe2245f2c58e5b382f4705",
+      "bytes": 109520,
+      "actor_ips": [
+        "10.10.1.11"
+      ],
+      "server_ip": "10.10.10.30",
+      "metadata": {
+        "source": "own lab capture",
+        "flows_extracted": 13,
+        "dst_ports": 1
+      },
+      "capture_statistics": "Standalone lab capture; drop counter unknown.",
+      "capture_dropped_packets": 0
+    },
+    {
+      "session_id": "lab-run2_infiltration-filtered-part2-test",
+      "role": "test",
+      "scenario": "lab-run2_infiltration-filtered",
+      "label": "INFILTRATION",
+      "pcap": "artifacts/sessions/lab_test_filtered_split/lab-run2_infiltration-filtered-part2-test.pcap",
+      "sha256": "088e6b6dd2c83c51e11c525374ffd0b04f08542d914e16667cb6b323008b5926",
+      "bytes": 72686,
+      "actor_ips": [
+        "10.10.1.11"
+      ],
+      "server_ip": "10.10.10.12",
+      "metadata": {
+        "source": "own lab capture",
+        "flows_extracted": 498,
+        "dst_ports": 498,
+        "split_part": "second_50pct_chronological"
+      },
+      "capture_statistics": "Standalone lab capture; drop counter unknown.",
+      "capture_dropped_packets": 0
+    },
+    {
+      "session_id": "lab-run2_scan-filtered-part2-test",
+      "role": "test",
+      "scenario": "lab-run2_scan-filtered",
+      "label": "PORT_SCAN",
+      "pcap": "artifacts/sessions/lab_test_filtered_split/lab-run2_scan-filtered-part2-test.pcap",
+      "sha256": "d4637d8c5c363cd6aeb0d47aadc02a68deba1180346a55f96601d817c0249346",
+      "bytes": 720382,
+      "actor_ips": [
+        "10.10.1.11"
+      ],
+      "server_ip": "10.10.10.11",
+      "metadata": {
+        "source": "own lab capture",
+        "flows_extracted": 5002,
+        "dst_ports": 5002,
+        "split_part": "second_50pct_chronological"
+      },
+      "capture_statistics": "Standalone lab capture; drop counter unknown.",
+      "capture_dropped_packets": 0
+    },
+    {
+      "session_id": "lab-win_benign_20261206_2354-filtered-part2-test",
+      "role": "test",
+      "scenario": "lab-win_benign_20261206_2354-filtered",
+      "label": "BENIGN",
+      "pcap": "artifacts/sessions/lab_test_filtered_split/lab-win_benign_20261206_2354-filtered-part2-test.pcap",
+      "sha256": "c86f7e01136fdb6a43da2be328b600bcbde21b3979f8d9d36dced4cb835e3bc9",
+      "bytes": 198667,
+      "actor_ips": [
+        "10.10.50.10"
+      ],
+      "server_ip": "10.10.10.11",
+      "metadata": {
+        "source": "own lab capture",
+        "flows_extracted": 87,
+        "dst_ports": 2,
+        "split_part": "second_50pct_chronological"
+      },
+      "capture_statistics": "Standalone lab capture; drop counter unknown.",
+      "capture_dropped_packets": 0
+    }
+  ]
+}

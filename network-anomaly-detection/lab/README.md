@@ -1,78 +1,76 @@
 # Isolated test lab
 
-Two subnets of Linux hosts joined by two OSPF routers, running in Docker. It follows the layout of the team's GNS3 lab, using open-source parts in place of the licensed Cisco images. Several clients generate normal traffic from both subnets, and an `attacker` host runs the security-testing tools.
+Three client LANs and a server farm, joined by three OSPF routers (FRRouting), running in Docker.
+It follows the layout of the team's GNS3 lab, using open-source parts in place of the licensed
+Cisco images. Each LAN has benign clients (Alpine and Debian) and one attacker, and every packet
+is recorded at a single point: r1's interface facing the servers.
 
 ```
- lan_a (10.10.1.0/24)                        lan_b (10.10.3.0/24)
- server-a  client-a1  client-a2  attacker    server-b  client-b1
-   .10       .20        .21       .11           .10       .20
-     \_________\__________\__________\            \_________\
-                     r1 ==== core link ==== r2
-                              |
-                           capture   (sniffs the monitored r1-r2 link)
+ lan_a 10.10.1.0/24        lan_b 10.10.3.0/24        lan_c 10.10.4.0/24
+ attacker .11              attacker-b .11            attacker-c .11
+ client-a1..a3 .20-.22     client-b1..b2 .20-.21     client-c1..c2 .20-.21
+        |                         |                         |
+        r1 ============= core 10.10.2.0/24 (shaped) ======= r2, r3
+        |
+ servers 10.10.10.0/24: server-a web .10, server-b files .11, server-c db .12,
+                        victim-tls .30, dns .53
+ capture sidecar: tcpdump on r1's servers interface
 ```
 
-Every network is `internal`, so the lab has no route to your LAN or the internet.
+Every network is `internal`, so the lab has no route to your LAN or the internet. Attacks only
+target the lab's own servers and are bounded by count or duration.
+
+The full design, labelling rules, verification and troubleshooting are in
+[`LAB_CHANGES.md`](LAB_CHANGES.md). The session capture pipeline is described in
+[`docs/lab/session-capture-pipeline.md`](../../docs/lab/session-capture-pipeline.md).
 
 ## Use it
 
 Run these from this folder:
 
 ```bash
+certs/generate.sh                # once per checkout: lab CA, web certificate, SSH key (not committed)
 docker compose up -d --build
-./set_link.sh                        # 250 microseconds each way, 100 Mbit
-./capture_benign.sh my_capture 20    # Writes captures/my_capture.pcap
-./capture_profiles.sh 200            # benign_lan, benign_wan and benign_slow at three link speeds
-docker compose down                  # Stop the lab
+sudo ./setup_host.sh             # firewall rules between lab subnets; HOST_NIC=<nic> overrides ens160
+entrypoints/set_link.sh          # turn off offload and shape the core links, after every `compose up`
 ```
 
-Run `set_link.sh` again after every `docker compose up`. Besides setting the link speed, it turns off segmentation offload. With offload on, virtual interfaces merge packets, and captures show 50 KB "packets" that never appear on a real network.
-
-Before trusting a new capture, check that its largest packet is about 1,500 bytes or less and that its traffic mix varies.
-
-## Generate attacks
+One capture of each kind:
 
 ```bash
-./attack_traffic.sh attack_lan   # scan, HTTP flood, SYN flood against server-b:8080
-./slow_attacks.sh attack_lan     # slowloris (slow-HTTP DoS) and a wrk high-concurrency flood
+attacks/port_scan.sh run1
+attacks/brute_force.sh run1 ssh          # ssh | ftp | postgres | smb
+attacks/http_flood.sh run1 wrk           # SOURCES=3 floods from all three LANs
+attacks/slow_dos.sh run1 H               # H | B | R | X
+attacks/l4_flood.sh run1 syn             # syn | udp
+attacks/heartbleed.sh run1
+benign/capture_benign.sh b1 60 4         # name, activities per client, number of clients
 ```
 
-This runs three bounded attacks from server-a against server-b with standard published tools —
-`nmap` (port scan), `nping` (a SYN flood spread across many source ports) and `curl` (an HTTP flood) —
-and captures each on the same `r1-r2` link as the benign traffic. It is safe to run only because the
-lab is isolated (`internal` networks, the lab's own container as the target) and each attack is
-bounded to a fixed count. This is how CICIDS2017 itself was made, so the test matches the training
-data; all attacks target the live service on port 8080. A separate Debian `attacker` container
-(`attacker.Dockerfile`, `10.10.1.11`) adds `slowhttptest` (the slowloris / GoldenEye slow-HTTP class)
-and `wrk` (high-concurrency flood), which the Alpine image could not provide.
+A full dataset: `./collect_sessions.sh`, then `sessions/build_manifest.sh` writes
+`sessions/manifest.csv`. `./run_profiles.sh` repeats a capture at several link speeds.
 
-With matched normal and attack captures on one network you can ask the two questions that matter:
+Stop the lab with `docker compose down`.
 
-```bash
-# Detection and false alarms on ONE network
-python tools/lab_retrain_check.py --csv-dir data/raw/MachineLearningCVE \
-    --benign lab/captures/benign_lan.pcap lab/captures/benign_wan.pcap lab/captures/benign_slow.pcap \
-    --attack "PortScan=lab/captures/attack_lan_scan.pcap" "SYN flood=lab/captures/attack_lan_synflood.pcap" \
-             "HTTP flood=lab/captures/attack_lan_httpflood.pcap" \
-    --saved-if models/candidates/if_portable_timing_65536.joblib --out reports/lab_retrain_detector.json
-```
+`iptables-save` is a reference snapshot of the host firewall from a working lab host
+(5 December 2026). Compare against it when `setup_host.sh` rules seem to be missing; bridge names
+differ on every host.
 
-## Test a capture
+## Private keys
 
-Run this from `network-anomaly-detection/`:
+Earlier commits on the `Net-Guard` and `Security` branches contained the lab CA key, the web
+server key and the SSH key. Those keys are public now and must be treated as compromised: never
+reuse them outside this lab. `certs/generate.sh` creates fresh keys per checkout, and
+`certs/.gitignore` keeps them out of Git.
 
-```bash
-python tools/test_capture.py lab/captures/my_capture.pcap \
-    --if-model models/iforest_v0.1.0.joblib \
-    --rf-model models/random_forest_final.joblib
-```
+## Integration demo
 
-It extracts the flows, checks them against the feature contract, and scores the same packets through the old and fixed extraction. It reports the saved models and the chosen design.
-
-To test whole pipelines, `tools/mixed_check.py` scores the lab captures per link speed and traffic type. It then mixes them with real attack flows from the public Friday capture, keeping only attack flows that the models held out of training.
+`integration/compose.yml` runs the sensor, ingest service and traffic generator used by
+`tools/demo_integration.py` and the CI integration job. It does not need the lab certificates.
 
 ## Limits
 
-The lab's normal traffic is scripted — browsing, downloads, API calls, DNS and SSH — so it doesn't represent real users. Hosts run Alpine Linux, so TCP window and header values differ from the team's Red Hat and Windows VMs, and the Docker links have their own timing. A detector trained on this lab may therefore not transfer to the real deployment network; the lab is for controlled experiments, and the data that fixes the deployed model should come from a network that looks like production.
-
-The attacks (`attack_traffic.sh`) and the normal traffic are now captured on the **same** network, which is what retraining needs. But both are still scripted and bounded, so detection and false-alarm figures from the lab show direction, not real-world accuracy.
+The lab's traffic is scripted and bounded, so detection and false-alarm figures from it show
+direction, not real-world accuracy. Docker links have their own timing, and host operating
+systems differ from the team's Red Hat and Windows VMs. Models meant for deployment need normal
+and attack captures from a network that looks like production.

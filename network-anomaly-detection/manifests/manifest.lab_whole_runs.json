@@ -1,0 +1,362 @@
+{
+  "schema": "netguard-sessions-v1",
+  "scope": "Whole-run lab captures (FTP+SSH merged into BRUTE_FORCE; Heartbleed excluded)",
+  "sessions": [
+    {
+      "session_id": "sess_b01",
+      "pcap": "artifacts/sessions/lab_sessions_new/sess_b01.pcap",
+      "label": "BENIGN",
+      "sha256": "5be8e13257ae10b8a7715ee082d180b8889c25ea4b316e81591554291bed09b4",
+      "role": "train",
+      "actor_ips": [
+        "10.10.3.21"
+      ],
+      "server_ip": "10.10.10.10",
+      "capture_dropped_packets": 0
+    },
+    {
+      "session_id": "sess_b02",
+      "pcap": "artifacts/sessions/lab_sessions_new/sess_b02.pcap",
+      "label": "BENIGN",
+      "sha256": "b06d2e997f1292236731608a944ca30b5d4099dfa5f8b7fe3d727db80ebabbb7",
+      "role": "train",
+      "actor_ips": [
+        "10.10.1.21",
+        "10.10.3.21",
+        "10.10.4.20"
+      ],
+      "server_ip": "10.10.10.12",
+      "capture_dropped_packets": 0
+    },
+    {
+      "session_id": "sess_b03",
+      "pcap": "artifacts/sessions/lab_sessions_new/sess_b03.pcap",
+      "label": "BENIGN",
+      "sha256": "27476d5158cfa28a2950f8f3e1e798a989d9ed7434799d07c56d152ad7fd96f2",
+      "role": "train",
+      "actor_ips": [
+        "10.10.1.20",
+        "10.10.3.21"
+      ],
+      "server_ip": "10.10.10.12",
+      "capture_dropped_packets": 0
+    },
+    {
+      "session_id": "sess_b04",
+      "pcap": "artifacts/sessions/lab_sessions_new/sess_b04.pcap",
+      "label": "BENIGN",
+      "sha256": "70e19385a050db8bd0724006012bc63e460993cec9f22b4304034949fb141226",
+      "role": "calibration",
+      "actor_ips": [
+        "10.10.1.20",
+        "10.10.1.21",
+        "10.10.1.22",
+        "10.10.3.20",
+        "10.10.3.21",
+        "10.10.4.20",
+        "10.10.4.21"
+      ],
+      "server_ip": "10.10.10.11",
+      "capture_dropped_packets": 0
+    },
+    {
+      "session_id": "sess_b05",
+      "pcap": "artifacts/sessions/lab_sessions_new/sess_b05.pcap",
+      "label": "BENIGN",
+      "sha256": "e48bb82aae66d82f59b98e392548f16dcbc92652c080b3126a908df29718dac2",
+      "role": "calibration",
+      "actor_ips": [
+        "10.10.1.20"
+      ],
+      "server_ip": "10.10.10.12",
+      "capture_dropped_packets": 0
+    },
+    {
+      "session_id": "sess_b06",
+      "pcap": "artifacts/sessions/lab_sessions_new/sess_b06.pcap",
+      "label": "BENIGN",
+      "sha256": "78062b388c8ce765728f47e64d14aba85486693c66c2b0a15e7acd3e2fb5fc6e",
+      "role": "test",
+      "actor_ips": [
+        "10.10.1.20",
+        "10.10.3.21",
+        "10.10.4.20",
+        "10.10.4.21"
+      ],
+      "server_ip": "10.10.10.12",
+      "capture_dropped_packets": 0
+    },
+    {
+      "session_id": "sess_d01_ddos",
+      "pcap": "artifacts/sessions/lab_sessions_new/sess_d01_ddos.pcap",
+      "label": "DDOS_LOIT",
+      "sha256": "15c4ce6259260be8a099852decfd291f2b78b26207ef1ffdc5abcdb76528d543",
+      "role": "train",
+      "actor_ips": [
+        "10.10.1.11",
+        "10.10.3.11",
+        "10.10.4.11"
+      ],
+      "server_ip": "10.10.10.11",
+      "capture_dropped_packets": 0
+    },
+    {
+      "session_id": "sess_d02_ddos",
+      "pcap": "artifacts/sessions/lab_sessions_new/sess_d02_ddos.pcap",
+      "label": "DDOS_LOIT",
+      "sha256": "f5d6bb2a307407a300c9a9ac4625ecb059cecc2a599ba877b5694c66cb7ac456",
+      "role": "train",
+      "actor_ips": [
+        "10.10.1.11",
+        "10.10.3.11",
+        "10.10.4.11"
+      ],
+      "server_ip": "10.10.10.11",
+      "capture_dropped_packets": 0
+    },
+    {
+      "session_id": "sess_d03_ddos",
+      "pcap": "artifacts/sessions/lab_sessions_new/sess_d03_ddos.pcap",
+      "label": "DDOS_LOIT",
+      "sha256": "f19e8a80bf77cce90ce31841a018b1f716fea5817e2d86a2ece4607446ed9037",
+      "role": "calibration",
+      "actor_ips": [
+        "10.10.1.11",
+        "10.10.3.11",
+        "10.10.4.11"
+      ],
+      "server_ip": "10.10.10.11",
+      "capture_dropped_packets": 0
+    },
+    {
+      "session_id": "sess_d04_ddos",
+      "pcap": "artifacts/sessions/lab_sessions_new/sess_d04_ddos.pcap",
+      "label": "DDOS_LOIT",
+      "sha256": "47f1b1c9c565fff9de587066cf33b0db49ccaa1c6b3665138afe02695162713b",
+      "role": "test",
+      "actor_ips": [
+        "10.10.1.11",
+        "10.10.3.11",
+        "10.10.4.11"
+      ],
+      "server_ip": "10.10.10.11",
+      "capture_dropped_packets": 0
+    },
+    {
+      "session_id": "sess_l01_goldeneye",
+      "pcap": "artifacts/sessions/lab_sessions_new/sess_l01_goldeneye.pcap",
+      "label": "DOS",
+      "sha256": "855882ce9a5f787043bc8b89f0a8b64772fdf9abf8daee9ed8b832ec44f34b07",
+      "role": "train",
+      "actor_ips": [
+        "10.10.3.11"
+      ],
+      "server_ip": "10.10.10.10",
+      "capture_dropped_packets": 0
+    },
+    {
+      "session_id": "sess_l02_goldeneye",
+      "pcap": "artifacts/sessions/lab_sessions_new/sess_l02_goldeneye.pcap",
+      "label": "DOS",
+      "sha256": "1759ff6bb2c740d88734a9daa169ecc2ab9a7d7efe327d7ed562068c3d4e8770",
+      "role": "calibration",
+      "actor_ips": [
+        "10.10.3.11"
+      ],
+      "server_ip": "10.10.10.10",
+      "capture_dropped_packets": 0
+    },
+    {
+      "session_id": "sess_t01_goldeneye",
+      "pcap": "artifacts/sessions/lab_sessions_new/sess_t01_goldeneye.pcap",
+      "label": "DOS",
+      "sha256": "2e405ddf459ee94498f897593beebe0834f17e15e85c2e5cf623ba07f2d0aaf8",
+      "role": "test",
+      "actor_ips": [
+        "10.10.4.11"
+      ],
+      "server_ip": "10.10.10.10",
+      "capture_dropped_packets": 0
+    },
+    {
+      "session_id": "sess_l01_hulk",
+      "pcap": "artifacts/sessions/lab_sessions_new/sess_l01_hulk.pcap",
+      "label": "DOS",
+      "sha256": "815037f7ed6fd7f5065ea46ead88e29c7cad47ed93e5deb3527897efc88276f3",
+      "role": "train",
+      "actor_ips": [
+        "10.10.3.11"
+      ],
+      "server_ip": "10.10.10.10",
+      "capture_dropped_packets": 0
+    },
+    {
+      "session_id": "sess_l02_hulk",
+      "pcap": "artifacts/sessions/lab_sessions_new/sess_l02_hulk.pcap",
+      "label": "DOS",
+      "sha256": "6eb1eb40f481434682dba6e987fcf8ed31a59c9eec725c32ecbf37fea9d01867",
+      "role": "calibration",
+      "actor_ips": [
+        "10.10.3.11"
+      ],
+      "server_ip": "10.10.10.10",
+      "capture_dropped_packets": 0
+    },
+    {
+      "session_id": "sess_t01_hulk",
+      "pcap": "artifacts/sessions/lab_sessions_new/sess_t01_hulk.pcap",
+      "label": "DOS",
+      "sha256": "1efc004fb8d23a91cdcbcef81508832a031dcee0bfb03e64148a80597c88ea46",
+      "role": "test",
+      "actor_ips": [
+        "10.10.4.11"
+      ],
+      "server_ip": "10.10.10.10",
+      "capture_dropped_packets": 0
+    },
+    {
+      "session_id": "sess_l01_slowhttptest",
+      "pcap": "artifacts/sessions/lab_sessions_new/sess_l01_slowhttptest.pcap",
+      "label": "DOS",
+      "sha256": "a80feec1d915f426f5aa505f72d0c86a06dc84bf57af50529088b60ca6e43209",
+      "role": "train",
+      "actor_ips": [
+        "10.10.3.11"
+      ],
+      "server_ip": "10.10.10.10",
+      "capture_dropped_packets": 0
+    },
+    {
+      "session_id": "sess_l02_slowhttptest",
+      "pcap": "artifacts/sessions/lab_sessions_new/sess_l02_slowhttptest.pcap",
+      "label": "DOS",
+      "sha256": "4f9e738e58931197b68bdd82df6e2ef6896ecd0b73730c663eb53e21c4e5e83f",
+      "role": "calibration",
+      "actor_ips": [
+        "10.10.3.11"
+      ],
+      "server_ip": "10.10.10.10",
+      "capture_dropped_packets": 0
+    },
+    {
+      "session_id": "sess_t01_slowhttptest",
+      "pcap": "artifacts/sessions/lab_sessions_new/sess_t01_slowhttptest.pcap",
+      "label": "DOS",
+      "sha256": "48ce6e5f7f5744b856bbbc79898d8dc3afdc28d30654ec7353324ade82093287",
+      "role": "test",
+      "actor_ips": [
+        "10.10.4.11"
+      ],
+      "server_ip": "10.10.10.10",
+      "capture_dropped_packets": 0
+    },
+    {
+      "session_id": "sess_l01_slowloris",
+      "pcap": "artifacts/sessions/lab_sessions_new/sess_l01_slowloris.pcap",
+      "label": "DOS",
+      "sha256": "d808513f5b58b7b1ec4845e559143e4e4a535731d6d69ff6eb3e52d49a01e872",
+      "role": "train",
+      "actor_ips": [
+        "10.10.3.11"
+      ],
+      "server_ip": "10.10.10.10",
+      "capture_dropped_packets": 0
+    },
+    {
+      "session_id": "sess_l02_slowloris",
+      "pcap": "artifacts/sessions/lab_sessions_new/sess_l02_slowloris.pcap",
+      "label": "DOS",
+      "sha256": "32d775053100eae5789ce54d6590ba94cbf646b037efba8331c171a388f7647b",
+      "role": "calibration",
+      "actor_ips": [
+        "10.10.3.11"
+      ],
+      "server_ip": "10.10.10.10",
+      "capture_dropped_packets": 0
+    },
+    {
+      "session_id": "sess_t01_slowloris",
+      "pcap": "artifacts/sessions/lab_sessions_new/sess_t01_slowloris.pcap",
+      "label": "DOS",
+      "sha256": "16ea28e0fb470ad750191273d4b4529374d3643145284e5e96e19a58ef32785e",
+      "role": "test",
+      "actor_ips": [
+        "10.10.4.11"
+      ],
+      "server_ip": "10.10.10.10",
+      "capture_dropped_packets": 0
+    },
+    {
+      "session_id": "sess_f01_ftp_patator",
+      "pcap": "artifacts/sessions/lab_sessions_new/sess_f01_ftp_patator.pcap",
+      "label": "BRUTE_FORCE",
+      "sha256": "485e3716541b744f25a6f1d6e25816ba51a38f608061c6b4e37abf78ea156804",
+      "role": "train",
+      "actor_ips": [
+        "10.10.1.11"
+      ],
+      "server_ip": "10.10.10.11",
+      "capture_dropped_packets": 0
+    },
+    {
+      "session_id": "sess_f02_ftp_patator",
+      "pcap": "artifacts/sessions/lab_sessions_new/sess_f02_ftp_patator.pcap",
+      "label": "BRUTE_FORCE",
+      "sha256": "0cfdcddb7e29575f7da1c1092290cea169499e7fd306c440d8b74f1404cf09b1",
+      "role": "calibration",
+      "actor_ips": [
+        "10.10.4.11"
+      ],
+      "server_ip": "10.10.10.11",
+      "capture_dropped_packets": 0
+    },
+    {
+      "session_id": "sess_s01_scan",
+      "pcap": "artifacts/sessions/lab_sessions_new/sess_s01_scan.pcap",
+      "label": "PORT_SCAN",
+      "sha256": "98d2f5d80d7d95780cc34447a9b9c2262ac17473948083705b7403bc9bccb23a",
+      "role": "train",
+      "actor_ips": [
+        "10.10.1.11"
+      ],
+      "server_ip": "10.10.10.11",
+      "capture_dropped_packets": 0
+    },
+    {
+      "session_id": "sess_s02_scan",
+      "pcap": "artifacts/sessions/lab_sessions_new/sess_s02_scan.pcap",
+      "label": "PORT_SCAN",
+      "sha256": "771df7f59c2a5f79dd5e76f2ea7e98942f9e6137c8e9015108b8b4f60e4bd4b6",
+      "role": "test",
+      "actor_ips": [
+        "10.10.3.11"
+      ],
+      "server_ip": "10.10.10.11",
+      "capture_dropped_packets": 0
+    },
+    {
+      "session_id": "sess_f01_ssh_patator",
+      "pcap": "artifacts/sessions/lab_sessions_new/sess_f01_ssh_patator.pcap",
+      "label": "BRUTE_FORCE",
+      "sha256": "fb535051288c498e52b47c8378647ec4cea41976533583d15555abf42a2b697f",
+      "role": "train",
+      "actor_ips": [
+        "10.10.1.11"
+      ],
+      "server_ip": "10.10.10.10",
+      "capture_dropped_packets": 0
+    },
+    {
+      "session_id": "sess_f02_ssh_patator",
+      "pcap": "artifacts/sessions/lab_sessions_new/sess_f02_ssh_patator.pcap",
+      "label": "BRUTE_FORCE",
+      "sha256": "5b8761438faf50e96c1a15654d15095f5bb58a0b411743eb1d870a989e017caf",
+      "role": "test",
+      "actor_ips": [
+        "10.10.4.11"
+      ],
+      "server_ip": "10.10.10.10",
+      "capture_dropped_packets": 0
+    }
+  ]
+}
