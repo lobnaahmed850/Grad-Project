@@ -1,7 +1,7 @@
 {
   "name": "ENG-SCM-001 tags v*",
   "target": "tag",
-  "enforcement": "active",
+  "enforcement": "disabled",
   "conditions": {
     "ref_name": {
       "include": [
@@ -12,9 +12,6 @@
   },
   "bypass_actors": [],
   "rules": [
-    {
-      "type": "creation"
-    },
     {
       "type": "update"
     },

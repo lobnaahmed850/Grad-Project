@@ -14,7 +14,7 @@ are ready to run by an owner.
 | `develop` branch | Permanent, cut once from `main` | Created from `main` at `19ef815` | Done |
 | Default branch | `develop` | `main` | **Admin needed** |
 | Rebase merging | Disabled | Enabled | **Admin needed** |
-| Squash merging | Allowed, message = PR title | Allowed, default message | **Admin needed** (message) |
+| Squash merging | Allowed, message = PR title | Allowed, commit or PR title plus commit messages | **Admin needed** (message) |
 | Merge commits | Allowed | Allowed | OK |
 | Delete head branches on merge | On | Off | **Admin needed** |
 | Ruleset: `main` | PR, 2 approvals, code owner, checks, no force push, no delete, merge commit only | None (`main` is not protected) | **Admin needed** |
@@ -23,19 +23,20 @@ are ready to run by an owner.
 | Ruleset: `hotfix/*` | No force push, restricted create and delete | None | **Admin needed** |
 | Tag ruleset: `v*` | Release managers only; no update or delete | None | **Admin needed** |
 | CODEOWNERS | Critical paths | None | Owner decision (names needed) |
-| Environments | Development, Staging, Production | Not checked (needs Admin) | Open |
+| Environments | Development, Staging, Production | REST API returned an empty list | **Admin needed** |
 | Secret scanning, push protection, Dependabot, code scanning | On where available | Not visible without Admin | Open |
 | PR template | Section 6 template | Added in `.github/pull_request_template.md` | Done |
 | CI on PRs | Lint, build, unit tests | `validate.yml` scoped to `develop`, `main`, `release/**`, `hotfix/**`; `pr-policy.yml` added | Done, first run pending |
 
 ## Order to follow (so nothing breaks)
 
-1. Merge PR #15 (restore of the reverted work) and the docs PR into `develop` with a reviewer who is not the author.
-2. Confirm the `tests` check passes on `develop`. The rulesets below require a check named `tests`.
-3. Set the default branch to `develop` **before** enabling the rulesets. Closing keywords (`Closes #n`) only work on the default branch.
-4. Apply the repository options.
-5. Add CODEOWNERS, then import the rulesets.
-6. Ask each branch owner to follow [`migration-from-legacy-branches.md`](migration-from-legacy-branches.md).
+1. Obtain independent approval and passing checks before squash-merging #15. Retarget #16 and the stacked migration PRs to `develop`. Verify each new diff after retargeting and get fresh reviews for changed heads.
+2. In **Settings → General → Pull Requests**, disable automatic deletion during the migration so stacked PR bases remain reachable. Keep squash and merge commits available. Set the squash title to PR title and the message to blank.
+3. In **Settings → General → Default branch**, select `develop` after the restoration. Closing keywords take effect only on the default branch.
+4. Have the repository owner identify maintainers and add `.github/CODEOWNERS` through a reviewed PR on the protected targets. List maintainers with write access for the ingestion, model, lab and workflow paths.
+5. Import each disabled ruleset in **Settings → Rules → Rulesets → New ruleset → Import a ruleset**. Add the named actors to the scoped release and hotfix controls. Check the actual GitHub Actions `tests` and `pr-policy` contexts, approvals and review settings before activation. Keep ownership and merge-method checks anchored in rulesets and reviews. GitHub allows both squash and merge commits on `develop` so reviewers select the method based on the PR type.
+6. Create **Development**, **Staging**, and **Production** under **Settings → Environments**. Assign Production reviewers, restrict its deployment refs to the approved branch and version tags, and configure environment credentials and deployment concurrency once deployment automation exists.
+7. Turn on automatic head-branch deletion after migrating stacked PRs and confirming that release and hotfix branches survive until their back-merges. Record results in #14.
 
 ## Commands for a repository admin
 
@@ -44,15 +45,22 @@ REPO=lobnaahmed850/Grad-Project
 
 # Default branch, merge options, branch cleanup
 gh repo edit "$REPO" --default-branch develop --enable-rebase-merge=false \
-  --enable-squash-merge --enable-merge-commit --delete-branch-on-merge
+  --enable-squash-merge --enable-merge-commit
 
 # Squash commit message = pull request title
 gh api -X PATCH "repos/$REPO" -f squash_merge_commit_title=PR_TITLE -f squash_merge_commit_message=BLANK
 
-# Rulesets (files are in .github/rulesets/)
-for f in main develop release hotfix tags; do
+# Import each disabled ruleset once; review existing names and IDs before creating.
+gh api "repos/$REPO/rulesets" --jq '.[] | [.id, .name, .enforcement] | @tsv'
+for f in main develop release release-deletion hotfix tags tag-creation; do
   gh api -X POST "repos/$REPO/rulesets" --input ".github/rulesets/$f.json"
 done
+
+# After owner assignment and successful migration checks, activate each reviewed ruleset by ID.
+gh api -X PUT "repos/$REPO/rulesets/$RULESET_ID" -f enforcement=active
+
+# After stacked PRs are retargeted and release/hotfix cleanup controls are verified.
+gh repo edit "$REPO" --delete-branch-on-merge
 
 # Secret scanning and push protection
 gh api -X PATCH "repos/$REPO" \
@@ -64,19 +72,13 @@ The same rulesets can be imported in the web UI: **Settings, Rules, Rulesets, Ne
 
 ## Caveats about the ruleset files
 
-- They were written from the standard's section 9 table and checked only as valid JSON. They were **not
-  applied or tested against GitHub**, because that needs Admin. Import them and check the result in the UI.
-- `bypass_actors` is empty on purpose. The standard limits bypass to *named* release and platform admins,
-  so an owner has to add those people or teams. Until then, nobody can delete `release/*`, create `hotfix/*`
-  or create `v*` tags except through a bypass entry.
+- The templates are validated against GitHub's REST request schema and start disabled. The account has Write access. Server-side acceptance and enforcement require an owner.
+- Set named release actors before activating `release-deletion`, `hotfix` and `tag-creation`. Keep the `release` and `tags` bypass lists empty. Ruleset bypass applies to the entire ruleset, so separate scopes preserve release review gates and version tag immutability.
 - `require_code_owner_review` has no effect until a `CODEOWNERS` file exists. With a 2-approval rule on
   `main`, the team needs at least three people able to review.
-- The required check is `tests` (the job in `validate.yml`). Add `pr-policy` after the legacy branches are
-  migrated, because legacy names such as `Net-Guard` fail it by design.
+- The templates stage `tests` (the job in `validate.yml`). Add `pr-policy` after the legacy branches are migrated and the actual check context is verified. Confirm a release and hotfix can pass the allowed integration paths before activation.
 - The optional merge queue for `develop` is not enabled.
 
 ## Why `main` looks empty today
 
-PR #10 merged the integration work into `main` and PR #11 reverted it, leaving 2 files. The work was not
-lost: PR #15 restores it into `develop` by reverting the revert, as section 8 of the standard advises. Until
-it is merged and a first release is cut, `main` correctly holds nothing but the last released state.
+PR #10 merged the integration work into `main` and PR #11 reverted it, leaving two tracked files. PR #15 proposes the byte-identical restoration into `develop`. The checked repository has no published version tags. Treat `main` as the stable ref while restoration and release validation proceed.

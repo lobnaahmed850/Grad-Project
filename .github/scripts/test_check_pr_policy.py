@@ -33,7 +33,7 @@ class PrPolicyTest(unittest.TestCase):
 
     def test_main_accepts_only_release_and_hotfix(self):
         self.assertTrue(check("feat(a): b [GH-1]", "feature/GH-1-login", "main"))
-        self.assertEqual(check("chore(release): 1.4.0", "release/1.4.0", "main"), [])
+        self.assertEqual(check("chore(release): publish 1.4.0 [GH-7]", "release/1.4.0", "main"), [])
         self.assertEqual(check("fix(auth): correct token expiry [INC-42]", "hotfix/INC-42-token-expiry", "main"), [])
 
     def test_release_branch_takes_fixes_only(self):
@@ -41,8 +41,14 @@ class PrPolicyTest(unittest.TestCase):
         self.assertTrue(check("feat(a): b [GH-2]", "feature/GH-2-new", "release/1.4.0"))
 
     def test_back_merge_branches(self):
-        self.assertEqual(check("chore(release): back-merge 1.4.0", "merge/release-1.4.0-into-develop", "develop"), [])
-        self.assertEqual(check("chore(release): back-merge 1.4.0", "release/1.4.0", "develop"), [])
+        title = "chore(release): back-merge 1.4.0 [GH-7]"
+        self.assertEqual(check(title, "merge/release-1.4.0-into-develop", "develop"), [])
+        self.assertEqual(check(title, "release/1.4.0", "develop"), [])
+        self.assertEqual(check("fix(auth): correct expiry [INC-42]", "hotfix/INC-42-token-expiry", "release/1.4.0"), [])
+
+    def test_summary_style_and_matching_ticket(self):
+        for title in ("fix(x): got this. [GH-1]", "fix(x): Got this [GH-1]", "fix(x): got this [GH-2]"):
+            self.assertTrue(check(title, "fix/GH-1-update", "develop"), title)
 
     def test_stacked_pr_base_is_not_policed(self):
         self.assertEqual(
