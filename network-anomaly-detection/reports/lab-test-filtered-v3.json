@@ -1,0 +1,1013 @@
+{
+  "metrics": {
+    "flows": 27412,
+    "binary_confusion_matrix": [
+      [
+        161,
+        13
+      ],
+      [
+        8219,
+        19019
+      ]
+    ],
+    "precision": 0.9993169398907104,
+    "recall": 0.698252441442103,
+    "f1": 0.822087745839637,
+    "false_positive_rate": 0.07471264367816093,
+    "false_negative_rate": 0.30174755855789703,
+    "macro_detection_rate": 0.7682446281647297,
+    "category_macro_f1": 0.07442581411072183,
+    "categories": {
+      "BENIGN": {
+        "flows": 174,
+        "detection_rate": 0.07471264367816093,
+        "correct_type_rate": 0.9252873563218391
+      },
+      "BRUTE_FORCE": {
+        "flows": 399,
+        "detection_rate": 0.40852130325814534,
+        "correct_type_rate": 0.10776942355889724
+      },
+      "DDOS_LOIT": {
+        "flows": 1650,
+        "detection_rate": 0.9951515151515151,
+        "correct_type_rate": 0.0
+      },
+      "DOS": {
+        "flows": 14173,
+        "detection_rate": 0.437663162350949,
+        "correct_type_rate": 0.4271502151979115
+      },
+      "HEARTBLEED": {
+        "flows": 13,
+        "detection_rate": 0.7692307692307693,
+        "correct_type_rate": 0.0
+      },
+      "INFILTRATION": {
+        "flows": 1001,
+        "detection_rate": 0.999000999000999,
+        "correct_type_rate": 0.0
+      },
+      "PORT_SCAN": {
+        "flows": 10002,
+        "detection_rate": 0.9999000199960008,
+        "correct_type_rate": 0.0
+      }
+    },
+    "class_metrics": {
+      "BENIGN": {
+        "precision": 0.01921241050119332,
+        "recall": 0.9252873563218391,
+        "f1": 0.03764320785597381,
+        "support": 174
+      },
+      "BRUTE_FORCE": {
+        "precision": 0.8269230769230769,
+        "recall": 0.10776942355889724,
+        "f1": 0.19068736141906872,
+        "support": 399
+      },
+      "DDOS_LOIT": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 1650
+      },
+      "DOS": {
+        "precision": 0.32181586221560704,
+        "recall": 0.4271502151979115,
+        "f1": 0.36707594361073215,
+        "support": 14173
+      },
+      "HEARTBLEED": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 13
+      },
+      "INFILTRATION": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 1001
+      },
+      "PORT_SCAN": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 10002
+      },
+      "WEB_ATTACK": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0
+      }
+    },
+    "category_confusion_labels": [
+      "BENIGN",
+      "BRUTE_FORCE",
+      "DDOS_LOIT",
+      "DOS",
+      "HEARTBLEED",
+      "INFILTRATION",
+      "PORT_SCAN",
+      "WEB_ATTACK"
+    ],
+    "category_confusion_matrix": [
+      [
+        161,
+        0,
+        0,
+        0,
+        0,
+        0,
+        9,
+        4
+      ],
+      [
+        236,
+        43,
+        0,
+        113,
+        0,
+        3,
+        0,
+        4
+      ],
+      [
+        8,
+        0,
+        0,
+        1640,
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        7970,
+        9,
+        1,
+        6054,
+        0,
+        0,
+        136,
+        3
+      ],
+      [
+        3,
+        0,
+        0,
+        5,
+        0,
+        0,
+        0,
+        5
+      ],
+      [
+        1,
+        0,
+        0,
+        1000,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        10000,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "false_positive_rate_95pct_wilson": [
+      0.0441790508301931,
+      0.12361970941487893
+    ],
+    "sessions": {
+      "lab-ddos_run3-filtered-test": {
+        "flows": 1650,
+        "binary_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            8,
+            1642
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 0.9951515151515151,
+        "f1": 0.9975698663426489,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.0048484848484848485,
+        "macro_detection_rate": 0.9951515151515151,
+        "category_macro_f1": 0.0,
+        "categories": {
+          "DDOS_LOIT": {
+            "flows": 1650,
+            "detection_rate": 0.9951515151515151,
+            "correct_type_rate": 0.0
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "DDOS_LOIT": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1650
+          },
+          "DOS": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "WEB_ATTACK": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN",
+          "DDOS_LOIT",
+          "DOS",
+          "WEB_ATTACK"
+        ],
+        "category_confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            8,
+            0,
+            1640,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "lab-run1_goldeneye-filtered-test": {
+        "flows": 2257,
+        "binary_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            1478,
+            779
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 0.34514842711564026,
+        "f1": 0.5131752305665349,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.6548515728843598,
+        "macro_detection_rate": 0.34514842711564026,
+        "category_macro_f1": 0.07337019120018429,
+        "categories": {
+          "DOS": {
+            "flows": 2257,
+            "detection_rate": 0.34514842711564026,
+            "correct_type_rate": 0.282233052724856
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "BRUTE_FORCE": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "DDOS_LOIT": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "DOS": {
+            "precision": 1.0,
+            "recall": 0.282233052724856,
+            "f1": 0.4402211472011057,
+            "support": 2257
+          },
+          "PORT_SCAN": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "WEB_ATTACK": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN",
+          "BRUTE_FORCE",
+          "DDOS_LOIT",
+          "DOS",
+          "PORT_SCAN",
+          "WEB_ATTACK"
+        ],
+        "category_confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1478,
+            9,
+            1,
+            637,
+            130,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "lab-run1_hulk-filtered-test": {
+        "flows": 11916,
+        "binary_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            6492,
+            5424
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 0.4551863041289023,
+        "f1": 0.62560553633218,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.5448136958710977,
+        "macro_detection_rate": 0.4551863041289023,
+        "category_macro_f1": 0.15626262043500835,
+        "categories": {
+          "DOS": {
+            "flows": 11916,
+            "detection_rate": 0.4551863041289023,
+            "correct_type_rate": 0.4545988586774085
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "DOS": {
+            "precision": 1.0,
+            "recall": 0.4545988586774085,
+            "f1": 0.6250504817400334,
+            "support": 11916
+          },
+          "PORT_SCAN": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "WEB_ATTACK": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN",
+          "DOS",
+          "PORT_SCAN",
+          "WEB_ATTACK"
+        ],
+        "category_confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            6492,
+            5417,
+            6,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "lab-run1_ssh_patator-filtered-test": {
+        "flows": 282,
+        "binary_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            158,
+            124
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 0.4397163120567376,
+        "f1": 0.6108374384236454,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.5602836879432624,
+        "macro_detection_rate": 0.4397163120567376,
+        "category_macro_f1": 0.015463917525773196,
+        "categories": {
+          "BRUTE_FORCE": {
+            "flows": 282,
+            "detection_rate": 0.4397163120567376,
+            "correct_type_rate": 0.031914893617021274
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "BRUTE_FORCE": {
+            "precision": 1.0,
+            "recall": 0.031914893617021274,
+            "f1": 0.061855670103092786,
+            "support": 282
+          },
+          "DOS": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "WEB_ATTACK": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN",
+          "BRUTE_FORCE",
+          "DOS",
+          "WEB_ATTACK"
+        ],
+        "category_confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            158,
+            9,
+            113,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "lab-run2_ftp_patator-filtered-test": {
+        "flows": 117,
+        "binary_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            78,
+            39
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 0.3333333333333333,
+        "f1": 0.5,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.6666666666666666,
+        "macro_detection_rate": 0.3333333333333333,
+        "category_macro_f1": 0.11258278145695365,
+        "categories": {
+          "BRUTE_FORCE": {
+            "flows": 117,
+            "detection_rate": 0.3333333333333333,
+            "correct_type_rate": 0.2905982905982906
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "BRUTE_FORCE": {
+            "precision": 1.0,
+            "recall": 0.2905982905982906,
+            "f1": 0.4503311258278146,
+            "support": 117
+          },
+          "INFILTRATION": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "WEB_ATTACK": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN",
+          "BRUTE_FORCE",
+          "INFILTRATION",
+          "WEB_ATTACK"
+        ],
+        "category_confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            78,
+            34,
+            3,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "lab-run2_heartbleed-filtered-test": {
+        "flows": 13,
+        "binary_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            10
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 0.7692307692307693,
+        "f1": 0.8695652173913043,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.23076923076923078,
+        "macro_detection_rate": 0.7692307692307693,
+        "category_macro_f1": 0.0,
+        "categories": {
+          "HEARTBLEED": {
+            "flows": 13,
+            "detection_rate": 0.7692307692307693,
+            "correct_type_rate": 0.0
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "DOS": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "HEARTBLEED": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 13
+          },
+          "WEB_ATTACK": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN",
+          "DOS",
+          "HEARTBLEED",
+          "WEB_ATTACK"
+        ],
+        "category_confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            5,
+            0,
+            5
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "lab-run2_infiltration-filtered-test": {
+        "flows": 1001,
+        "binary_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1000
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 0.999000999000999,
+        "f1": 0.9995002498750625,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.000999000999000999,
+        "macro_detection_rate": 0.999000999000999,
+        "category_macro_f1": 0.0,
+        "categories": {
+          "INFILTRATION": {
+            "flows": 1001,
+            "detection_rate": 0.999000999000999,
+            "correct_type_rate": 0.0
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "DOS": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "INFILTRATION": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1001
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN",
+          "DOS",
+          "INFILTRATION"
+        ],
+        "category_confusion_matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1000,
+            0
+          ]
+        ]
+      },
+      "lab-run2_scan-filtered-test": {
+        "flows": 10002,
+        "binary_confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            10001
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 0.9999000199960008,
+        "f1": 0.9999500074988752,
+        "false_positive_rate": null,
+        "false_negative_rate": 9.998000399920016e-05,
+        "macro_detection_rate": 0.9999000199960008,
+        "category_macro_f1": 0.0,
+        "categories": {
+          "PORT_SCAN": {
+            "flows": 10002,
+            "detection_rate": 0.9999000199960008,
+            "correct_type_rate": 0.0
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "DOS": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "PORT_SCAN": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 10002
+          },
+          "WEB_ATTACK": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN",
+          "DOS",
+          "PORT_SCAN",
+          "WEB_ATTACK"
+        ],
+        "category_confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            10000,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "lab-win_benign_20261206_2354-filtered-test": {
+        "flows": 174,
+        "binary_confusion_matrix": [
+          [
+            161,
+            13
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.07471264367816093,
+        "false_negative_rate": null,
+        "macro_detection_rate": null,
+        "category_macro_f1": 0.32039800995024875,
+        "categories": {
+          "BENIGN": {
+            "flows": 174,
+            "detection_rate": 0.07471264367816093,
+            "correct_type_rate": 0.9252873563218391
+          }
+        },
+        "class_metrics": {
+          "BENIGN": {
+            "precision": 1.0,
+            "recall": 0.9252873563218391,
+            "f1": 0.9611940298507463,
+            "support": 174
+          },
+          "PORT_SCAN": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "WEB_ATTACK": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "category_confusion_labels": [
+          "BENIGN",
+          "PORT_SCAN",
+          "WEB_ATTACK"
+        ],
+        "category_confusion_matrix": [
+          [
+            161,
+            9,
+            4
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "false_positive_rate_95pct_wilson": [
+          0.0441790508301931,
+          0.12361970941487893
+        ]
+      }
+    }
+  },
+  "confusion": {
+    "alert": {
+      "BENIGN": 13,
+      "BRUTE_FORCE": 163,
+      "DDOS_LOIT": 1642,
+      "DOS": 6203,
+      "HEARTBLEED": 10,
+      "INFILTRATION": 1000,
+      "PORT_SCAN": 10001
+    },
+    "benign": {
+      "BENIGN": 161,
+      "BRUTE_FORCE": 236,
+      "DDOS_LOIT": 8,
+      "DOS": 7970,
+      "HEARTBLEED": 3,
+      "INFILTRATION": 1,
+      "PORT_SCAN": 1
+    }
+  },
+  "excluded": {
+    "lab-ddos_run3-filtered-test": 340,
+    "lab-run1_goldeneye-filtered-test": 279,
+    "lab-run1_hulk-filtered-test": 1070,
+    "lab-run1_ssh_patator-filtered-test": 0,
+    "lab-run2_ftp_patator-filtered-test": 108,
+    "lab-run2_heartbleed-filtered-test": 0,
+    "lab-run2_infiltration-filtered-test": 1,
+    "lab-run2_scan-filtered-test": 0,
+    "lab-win_benign_20261206_2354-filtered-test": 0
+  }
+}

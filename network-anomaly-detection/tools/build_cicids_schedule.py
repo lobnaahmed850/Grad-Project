@@ -392,6 +392,7 @@ def merge_manifests(args):
     with out.open("x", encoding="utf-8") as output:
         json.dump(combined, output, indent=2)
         output.write("\n")
+    read_manifest(out, ROOT)
     print(f"Merged {len(merged)} sessions into {out}")
 
 

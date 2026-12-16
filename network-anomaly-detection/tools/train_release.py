@@ -50,7 +50,21 @@ def latency(model, sample, repeats=100):
     }
 
 
-def train(manifest_path, release_dir, reports, unknown_threshold=0.4, max_p95_ms=15.0, *, unseen_labels=()):
+def unknown_candidates(unknown_threshold, require_unknown_gate=False):
+    gated = tuple(dict.fromkeys((unknown_threshold, 0.5)))
+    return gated if require_unknown_gate else gated + (None,)
+
+
+def train(
+    manifest_path,
+    release_dir,
+    reports,
+    unknown_threshold=0.4,
+    max_p95_ms=15.0,
+    *,
+    unseen_labels=(),
+    require_unknown_gate=False,
+):
     if release_dir.exists():
         raise ValueError("Release directory exists; never overwrite an evaluated model")
     reports.mkdir(parents=True, exist_ok=True)
@@ -83,7 +97,7 @@ def train(manifest_path, release_dir, reports, unknown_threshold=0.4, max_p95_ms
         )),
     ]).fit(matrix(training, FEATURES_24), training["label"].to_numpy())
 
-    for unk_thresh in (unknown_threshold, 0.5, None):
+    for unk_thresh in unknown_candidates(unknown_threshold, require_unknown_gate):
         tag_label = "none" if unk_thresh is None else f"{unk_thresh:g}"
         identifier = f"rf24-t32-d12-conf-0.5-unk-{tag_label}"
         model = ReleaseModel(
@@ -201,6 +215,8 @@ if __name__ == "__main__":
     parser.add_argument("--max-p95-ms", type=float, default=15.0)
     parser.add_argument("--unseen-label", action="append", default=[],
                         help="Declare a test-only class. Any resulting bundle is evaluation-only.")
+    parser.add_argument("--require-unknown-gate", action="store_true",
+                        help="Only consider candidates with an unknown-score gate (drops the 'unk-none' candidate).")
     args = parser.parse_args()
     train(
         args.manifest,
@@ -209,4 +225,5 @@ if __name__ == "__main__":
         unknown_threshold=args.unknown_threshold,
         max_p95_ms=args.max_p95_ms,
         unseen_labels=args.unseen_label,
+        require_unknown_gate=args.require_unknown_gate,
     )
