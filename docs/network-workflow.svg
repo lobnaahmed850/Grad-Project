@@ -44,13 +44,13 @@
   <rect x="898" y="264" width="327" height="170" rx="12" class="card"/>
   <text x="920" y="296" class="eyebrow">03 / EXTRACT</text>
   <text x="920" y="330" class="name">Causal feature contract</text>
-  <text x="920" y="361" class="mono">41 ordered model features</text>
+  <text x="920" y="361" class="mono">24 ordered model features</text>
   <text x="920" y="394" class="small">Source rate: starts in (t − 1 s, t] / 1 s</text>
   <text x="920" y="416" class="small">Sampled at flow start · no future packets</text>
   <rect x="1308" y="264" width="414" height="170" rx="12" fill="#fff" stroke="#75a6df" stroke-width="1.7"/>
   <text x="1330" y="296" class="eyebrow">04 / CLASSIFY</text>
-  <text x="1330" y="330" class="name">Released model · lab-v2</text>
-  <text x="1330" y="361" class="mono">Random Forest · 64 trees · confidence 0.5</text>
+  <text x="1330" y="330" class="name">Released model · lab-v3</text>
+  <text x="1330" y="361" class="mono">Random Forest · 32 trees · confidence 0.5</text>
   <text x="1330" y="394" class="small">Normal · HTTP flood · port scan · slow HTTP</text>
   <text x="1330" y="416" class="small">Checksum + schema + implementation checks</text>
   <rect x="40" y="545" width="1720" height="277" rx="20" fill="#edf5f2" stroke="#c0d9ce"/>

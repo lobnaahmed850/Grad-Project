@@ -72,7 +72,8 @@ seed, operations/errors, tool Python, image identity, capture SHA-256 and kernel
 loss statistics. Zero-operation, failed-operation or lossy runs are rejected.
 Each run receives its training/calibration/test role before collection.
 
-The active `lab-v2` dataset has 36 sessions: 12 per role, each with four benign,
+The active `lab-v3` release uses a newly collected set of 36 sessions (none shared
+with `lab-v2`, which used an earlier set with the same layout): 12 per role, each with four benign,
 two concurrent benign/flood, two scan, two HTTP-flood and two slow-HTTP runs.
 Concurrent runs label each source actor explicitly. The prior `lab-v1` had 27
 shorter sessions and failed a later concurrent-workload check. Its results and

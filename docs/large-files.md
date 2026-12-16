@@ -43,8 +43,8 @@ The candidate models (about 158 MB in total) can be rebuilt with
 
 ## What is already in Git
 
-The default model, `network-anomaly-detection/models/releases/lab-v2/model.joblib`
-(SHA-256 `9a895917ab1964abcf8e59ad20a0518a4cbeab8718f3f9a51fffd0d5cca8bec0`),
+The default model, `network-anomaly-detection/models/releases/lab-v3/model.joblib`
+(SHA-256 `72b8156d284088d0a5c00eaeeb92c8e2573d019a8a352910edfafe85226fcdde`),
 and `random_forest_final.joblib` are tracked, so the live system and its tests
 run without any of the files above, except the original Isolation Forest used
 by the legacy comparison tests.

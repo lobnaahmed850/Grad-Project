@@ -37,12 +37,12 @@ laboratory with scripted traffic. None of them prove production performance.
 - **Causal source-flow-rate feature:** counts only flow starts in the previous second, so it uses no future data. It replaces the old capture-wide calculation.
 - **Packet capture** (`netguard/capture.py`): Linux AF_PACKET ring buffer with kernel timestamps and counters for drops and truncation.
 - **Sensor** (`netguard/sensor.py`): capture, features, model, queue, durable outbox, authenticated delivery. Events survive an ingestion outage and a sensor restart.
-- **Model release** (`src/release.py`, `models/releases/lab-v2/`): immutable bundle with checksum, feature order, classes, thresholds and source hashes. It is the actual default. SHA-256 `9a895917ab1964abcf8e59ad20a0518a4cbeab8718f3f9a51fffd0d5cca8bec0`.
+- **Model release** (`src/release.py`, `models/releases/lab-v3/`): immutable bundle with checksum, feature order, classes, thresholds and source hashes. It is the actual default (`current.json`). SHA-256 `72b8156d284088d0a5c00eaeeb92c8e2573d019a8a352910edfafe85226fcdde`. `lab-v1` and `lab-v2` are kept as earlier bundles.
 - **Session-based evaluation** (`src/sessions.py`, `src/metrics.py`, `tools/train_release.py`): train, calibration and test come from separate capture sessions. The selection is saved before test data is read.
 - **SIEM integration** (`netguard/`): one alert schema (`netguard-alert-v1`), SQLite storage, authenticated HTTP API, UDP syslog listener on 5514, and a dashboard that shows syslog and ML alerts together.
 - **Syslog fixes** (`netguard/syslog.py`): Cisco padded days and missing fractional seconds, the Linux `sudo` misclassification, Windows key/value, NXLog JSON and MSWinEventLog formats. Bad input goes to quarantine instead of getting a made-up timestamp.
 - **Docker laboratory** (`network-anomaly-detection/lab/integration/compose.yml`): two internal bridges, server, two clients, attack simulator, capture, sensor and ingest. No privileged containers, no host networking, resource limits.
-- **Tests and CI:** 118 automated tests pass (0 failed, 0 skipped). A GitHub Actions workflow exists but has never run.
+- **Tests and CI:** the GitHub Actions `tests` job runs on every pull request and passes on the open integration PRs. The combined preview of all open PRs ran 155 passed, 1 skipped (2026-12-16).
 - **Documentation:** technical report, architecture, command list, topology diagram, large-file list.
 
 ### 2.3 Measured results (laboratory only)
@@ -127,9 +127,9 @@ Each item has an ID used in the plan in section 4.
 | 4 | Security team | On the real network (GNS3 or VMs), capture normal traffic: tens of thousands of flows, mixed web, DNS, SSH, and Windows traffic, over several days | Pcaps and a provenance file for each session | A1, C1 |
 | 5 | Security team | Capture each attack at least 5 times, on different days or machines: port scan, SYN flood, slowloris, Hulk, GoldenEye, Bot, FTP-Patator, and any others the team wants | Same, with attack source addresses recorded | A1, B3 |
 | 6 | AI team | Re-extract all pcaps with `src/flow_extractor.py`, build a session manifest, and run the leakage checks | Manifest passes `src/sessions.py` checks | A1 |
-| 7 | AI team | Retrain as `lab-v3` with `tools/train_release.py`: whole sessions for train, calibration and test. Keep the selection gates (calibration FPR at most 3%, macro detection at least 70%) | New bundle promoted by the gates, old bundle kept | B1, B3 |
+| 7 | AI team | **Lab part done:** `lab-v3` was trained on Docker-lab sessions and promoted by the gates. Still to do: retrain with `tools/train_release.py` on the real-network sessions from steps 4–6 as `lab-v4`/`net-v1`, keeping the gates (calibration FPR at most 3%, macro detection at least 70%) | New bundle promoted by the gates, old bundle kept | B1, B3 |
 | 8 | AI team | For rare classes, merge more data (other public datasets or generated attacks). Remove the mislabeled reverse flows and the unreliable UDP columns when retraining the 15-class models | Each class has enough rows to measure | B2, B5 |
-| 9 | AI team | Test unknown attacks: hold one attack type out of training and measure the detector arm | Result added to the report | B4, B6 |
+| 9 | AI team | Test unknown attacks: hold one attack type out of training and measure the detector arm. **In progress:** `tools/unknown_attack_eval.py` is under review in PR #18 | Result added to the report | B4, B6 |
 | 10 | AI team | Run the parity check on the other CICIDS2017 days if pcaps are available | Per-day parity table | A4 |
 | 11 | Security team + AI team | Send real Cisco and Windows syslog into the collector. Add the real messages as test fixtures. Fix parser gaps and set timezones per device | Fixtures from real devices pass | C1, C2 |
 | 12 | AI team | Decide what the latency target means (model only, or packet to alert). If packet to alert, shorten the idle timeout and re-measure the false alarms | Written definition and a new benchmark | D1 |

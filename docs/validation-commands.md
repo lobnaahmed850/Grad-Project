@@ -133,7 +133,9 @@ LEGACY_CANDIDATE_DIR=/home/mahmoud/dev/isd/mentorship/ai-netguard-ml-fix/network
   --junitxml=network-anomaly-detection/reports/lab-v2/tests.xml
 ```
 
-Final result: 118 passed, 0 failed, 0 skipped.
+Result recorded for the `lab-v2` release: 118 passed, 0 failed, 0 skipped. For the
+current tree use `make test` (see CONTRIBUTING.md); the 2026-12-16 combined preview of
+all open integration PRs ran 155 passed, 1 skipped.
 
 ## Public Friday parity and saved-model diagnostic
 

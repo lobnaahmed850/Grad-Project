@@ -2,6 +2,10 @@
 
 December 16, 2026 · Tracking issue #14 · **Conditional GO for review. Production release remains blocked.**
 
+> The first four sections record the first migration pass. Where they differ from
+> [Final reconciliation](#final-reconciliation) at the end of this file (for example
+> the status of #13 and #19–#21), the final section is authoritative.
+
 ## Repository state and recoverability
 
 GitHub's default branch is `main`. The `main` and `develop` trees at `19ef815` contain `README.md` and `logic.py`. PR #10 brought in the integrated application and PR #11 reverted it. PR #11's recorded explanation is that it reverts #10. The first commit in #15 (`191752f`) has the same tree hash as PR #10's merge commit `b44ebfb`, `16393d5ae06287b7d9bf559761853c1756488b5d`. The follow-up commit `37c57c6` changes one notebook line to remove a PAT-shaped credential. The six stacked PRs incorporate the same removal.
@@ -62,3 +66,77 @@ For the full file inventory, `git diff --name-status origin/fix/GH-14-restore-re
 2. Retarget and review #17 and #20 for the collector, #21 and #19 for capture provenance, and #18 for evaluation. Keep the source refs throughout. Revalidate the combined `develop` head after merging.
 3. Have the repository owner apply the [settings checklist](repository-settings-checklist.md). The active account has Write access. Rulesets, CODEOWNERS, default branch, merge options, head cleanup, environments and scanning settings remain pending.
 4. Confirm credentials and capture provenance, independently rerun the evaluation, and record QA acceptance, the immutable artifact digest and the approved version. Cut a release branch from validated `develop`. A release PR to `main` requires the standard's release approvals, checks and staging sign-off.
+
+## Final reconciliation
+
+Second pass on December 16, 2026, started after a report that a team member had uploaded more work.
+
+### Remote state
+
+All remote refs were fetched again and compared with `grad-project-reconcile-20261216T131254Z.remote-refs`. Every developer branch (`AI`, `RF`, `Lobna`, `Shahinda`, `Security`, `Net-Guard`, `eval/unknown-attack-eval`, `engineering/integrated-netguard`) is at the same commit as in that backup. The only changed or new refs are the integration branches pushed in this pass. **No new teammate upload was found on GitHub.** If more work exists, it has not been pushed to this repository.
+
+Final backup: `../backups/grad-project-final-20261216T140129Z.bundle`, with a `.sha256` and an `ls-remote` listing. `git bundle verify` passed, and it contains every branch and pull-request head. The only refs it omits are GitHub's synthetic `refs/pull/*/merge` commits. All earlier bundles remain, and the earlier reconcile bundle still passes its checksum.
+
+### Pull requests
+
+| PR | Branch → base | Final state | Contents |
+|---|---|---|---|
+| #15 | `fix/GH-14-restore-reverted-integration` → `develop` | Open, ready, CI green, **needs approval** | Restores PR #10's tree, with one notebook credential redacted |
+| #22 | `feature/GH-14-integrate-netguard-lab` → #15 | Open, draft, CI green | Net-Guard lab rework and Security's unique work. Lab private keys are removed and generated per checkout |
+| #18 | `fix/GH-14-isolate-unseen-evaluation` → #15 | Open, draft, CI green | Unknown-attack evaluation, including Mariam's seven later commits. Unseen labels are kept test-only |
+| #17 | `fix/GH-14-preserve-routing-syslog` → #15 | Open, draft, CI green | Lobna's and Shahinda's collector work: parser 2.1.0 and a non-blocking UDP receiver |
+| #16 | `docs/GH-14-adopt-workflow-standard` → #15 | Open, ready, CI and pr-policy green | Workflow standard, policy checks, documentation index, this report |
+| #13 | `Net-Guard` → `main` | Closed, superseded by #22 | |
+| #19, #21 | Security and Net-Guard notes | Closed, superseded by #22 | |
+| #20 | Windows forwarding | Closed, superseded by #17 | |
+
+Merge order: **#15 → #22 → #18 → #17 → #16**. Retarget each PR to `develop` after #15 is merged, then follow the [stacked-branch procedure](repository-settings-checklist.md#synchronize-a-stacked-branch-after-15).
+
+### Preservation of developer work
+
+| Source branch | How it is preserved in the combined tree |
+|---|---|
+| `AI`, `RF`, `engineering/integrated-netguard`, `eval/unknown-attack-eval` (`b39cb2b`) | Ancestors of the combined tree, so every commit is included |
+| `Net-Guard` | Merged in #22. Its `lab-v3` bundle is archived as `models/archive/netguard-lab-v3/` |
+| `Security` | Ported by content in #22: `localdata/*.csv` (`Benign-P1` checked by name; line endings renormalized), the GNS3 topology doc and the Drive link. Its older `lab/` snapshot is superseded by Net-Guard's |
+| `Lobna` | Ported by content in #17: parsers, 2,938 real lab events (0 quarantined), the load generator report and attack scenarios |
+| `Shahinda` | Ported by content in #17: NXLog/Snare parsing, Windows forwarding doc, 540 real events (0 quarantined) |
+
+Some content is intentionally left out of the tree: raw historical logs, standalone duplicate collectors, the committed private keys and empty pcaps. These remain unchanged on their original branches and in the backups.
+
+### Combined preview
+
+The local preview applies #15, then merges #22, #18, #17 and #16, with 0 conflicts:
+
+| Check | Result |
+|---|---|
+| `make test` (original Isolation Forest supplied) | 155 passed, 1 skipped (legacy candidate models absent) |
+| PR-policy unit tests | OK |
+| `compileall`, `pip check` | OK |
+| `actionlint` | exit 0 |
+| `pip-audit` | no known vulnerabilities |
+| gitleaks on the exported tree | 0 findings |
+| Both Compose configs | valid |
+| Live `demo_integration.py` in the isolated lab | Passed. Benign FPR 0 (61 flows); recall: scan 1.0, flood 0.994, slow HTTP 1.0. ML and syslog shared ingestion, a 200-event outage drained, sensor restart OK, model `lab-v3` |
+
+The `NETGUARD_TOKEN` value in `validate.yml` is a fixed CI placeholder for the isolated job, not a credential.
+
+### Decisions that need an owner
+
+- **Default model:** develop's `lab-v3` (`72b8156d`, the evaluated default) vs Net-Guard's `netguard-lab-v3` (`0973256c`, archived) vs `repro-v1` (`758bc9c1`, archived; cannot be served by the current `release.py`). Promoting an archived bundle requires retraining with the serving extractor and an independent evaluation.
+- **Unknown-attack evaluation:** none of the six release records has a committed `model.joblib`. Mariam must say whether the files still exist.
+- **Credential incident (open):** revocation of the notebook PAT is unconfirmed, and the private keys in `Net-Guard`/`Security` history must be treated as compromised and rotated wherever they were trusted. History has not been rewritten.
+- **Repository settings (owner, Admin):** set the default branch to `develop`, plus rulesets, CODEOWNERS, merge methods and head-branch cleanup. See the [checklist](repository-settings-checklist.md).
+
+### Branch cleanup inventory (nothing deleted)
+
+| Branch | Status |
+|---|---|
+| Branches of closed #19, #20, #21 | Superseded; candidates for deletion after the merges, with owner approval |
+| PR branches #15–#18, #22 | Delete after merge (auto-delete once enabled) |
+| `AI`, `RF`, `Lobna`, `Shahinda`, `Security`, `Net-Guard`, `eval/unknown-attack-eval`, `engineering/integrated-netguard` | Keep until the owners confirm. All are recoverable from the backups |
+| Local `backup/before-agent-file-removal`, `grad-project-ml-fix` worktree, `../backups/` | Keep |
+
+### Release
+
+`release/1.0.0` has not been cut. It needs a validated `develop` holding all five merges, the credential incident closed and the owner settings applied. The syslog load results come from loopback only, so a run on GNS3 or VMs is still needed. Status: **Conditional GO** for review and merge into `develop`. **No-go** for a production release.
