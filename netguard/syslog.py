@@ -17,6 +17,11 @@ CISCO_PATTERN = re.compile(
     r":\s*%(?P<facility>[A-Z0-9_]+)-(?P<severity>[0-7])-(?P<mnemonic>[A-Z0-9_]+):\s*(?P<message>.*)$",
     re.DOTALL,
 )
+CISCO_RIP_PATTERN = re.compile(
+    r"^<(?P<pri>\d{1,3})>(?:(?P<seq>\d+):\s*)?(?:(?P<hostname>[\w.-]+):\s+)?"
+    r"[*.]?(?P<timestamp>[A-Za-z]{3}\s+\d{1,2}\s+\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?)"
+    r":\s*(?P<message>RIP:\s+.*)$",
+)
 WINDOWS_PATTERN = re.compile(
     r"^(?:<(?P<pri>\d{1,3})>)?(?P<timestamp>\d{4}-\d\d-\d\d[ T]\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)?)"
     r"\s+computer=(?P<computer>\S+)\s+event_id=(?P<event_id>\d+)\s+(?:user=(?P<user>\S+)\s+)?"
@@ -113,7 +118,7 @@ def _base(raw, source, received, fields, parser, dataset, categories, types, sev
 def parse_gns3_event(raw_message, source_ip, iso_now):
     match = CISCO_PATTERN.fullmatch(raw_message)
     if not match:
-        return None
+        return parse_cisco_rip(raw_message, source_ip, iso_now)
     fields = match.groupdict()
     fields["yearless"] = True
     key = f"{fields['facility']}-{fields['mnemonic']}"
@@ -134,6 +139,32 @@ def parse_gns3_event(raw_message, source_ip, iso_now):
                 event["source"]["ip"] = str(ipaddress.ip_address(details[2]))
             except ValueError:
                 pass
+    return event
+
+
+def parse_cisco_rip(raw_message, source_ip, iso_now):
+    match = CISCO_RIP_PATTERN.fullmatch(raw_message)
+    if not match:
+        return None
+    fields = match.groupdict()
+    fields["yearless"] = True
+    message = fields["message"]
+    denied = "ignored v2 packet" in message.lower() and "invalid authentication" in message.lower()
+    try:
+        event = _base(raw_message, source_ip, iso_now, fields, "cisco_rip", "gns3.debug",
+                      ["network", "intrusion_detection"] if denied else ["network"],
+                      ["denied"] if denied else ["info"], 4 if denied else 6)
+    except (ValueError, OverflowError):
+        return None
+    event["event"]["action"] = "routing-auth-failure" if denied else "routing-update"
+    if fields["seq"]:
+        event["event"]["sequence"] = int(fields["seq"])
+    peer = re.search(r"\bfrom\s+([0-9.]+)(?=\s|:|$|[,;)])", message)
+    if peer:
+        try:
+            event["source"]["ip"] = str(ipaddress.IPv4Address(peer[1]))
+        except ValueError:
+            pass
     return event
 
 
