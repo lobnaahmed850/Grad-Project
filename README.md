@@ -99,6 +99,51 @@ and [selection](network-anomaly-detection/reports/lab-v3/selection.json).
 Historical reports and research notebooks are retained for context. Their random
 flow splits and old capture-wide source-rate numbers are not release evidence.
 
+## Workflow rules at a glance
+
+The full rules are in the
+[ENG-SCM-001 v1.2 standard](docs/standards/ENG-SCM-001-branching-workflow-standard.md)
+(also available as the approved
+[DOCX](docs/standards/ENG-SCM-001_v1.2_Approved.docx)). The essentials:
+
+![Change lifecycle: ticket, branch, commit, pull request, CI, review, merge, release, deploy](docs/standards/img/fig01.png)
+
+- Every change to `main`, `develop` or `release/*` goes through a pull request.
+- Every change is linked to an issue (`[GH-14]`-style suffix in the PR title).
+- Required CI checks and an independent approval must pass. Nobody approves their own work.
+- Never force-push or delete `main` or `develop`, and never bypass protection.
+- Secrets are never committed. A committed secret is treated as leaked: rotate first.
+
+**Branches.** Only `main` (production) and `develop` (integration) are permanent.
+Task branches are temporary: `feature/*`, `fix/*`, `refactor/*`, `docs/*`,
+`chore/*`, `release/*`, `hotfix/*`.
+
+![Branch model over time](docs/standards/img/fig02.png)
+
+**Allowed merges.**
+
+![Allowed integration paths between branch types](docs/standards/img/fig03.png)
+
+| From | To | How |
+|---|---|---|
+| task branch | `develop` | PR, squash merge |
+| `develop` | `release/x.y.z` | cut a new branch, no PR |
+| `release/x.y.z` | `main` | PR, merge commit, then back-merge PR into `develop` |
+| `main` | `hotfix/*` | cut a new branch; PR back into `main`, then back-merge |
+
+Never merge `develop` straight into `main`.
+
+**Daily workflow.**
+
+![Eight-step developer workflow](docs/standards/img/fig05.png)
+
+**Commit titles** use Conventional Commits, for example `feat(api): add rate limit [GH-14]`.
+
+![Commit message anatomy](docs/standards/img/fig04.png)
+
+More diagrams (PR gates, releases, hotfix decision tree, versioning) are in the
+[full standard](docs/standards/ENG-SCM-001-branching-workflow-standard.md).
+
 ## Contributing
 
 This repository follows the [Branching Strategy & Development Workflow Standard (ENG-SCM-001 v1.2)](docs/standards/ENG-SCM-001-branching-workflow-standard.md).
