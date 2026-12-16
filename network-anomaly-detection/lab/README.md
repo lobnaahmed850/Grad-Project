@@ -22,7 +22,7 @@ Run these from this folder:
 docker compose up -d --build
 ./set_link.sh                        # 250 microseconds each way, 100 Mbit
 ./capture_benign.sh my_capture 20    # Writes captures/my_capture.pcap
-./capture_profiles.sh 200            # benign_lan, benign_wan and benign_slow at three link speeds
+./run_profiles.sh benign/capture_benign.sh benign 200 4   # same capture at lan, wan and slow link speeds
 docker compose down                  # Stop the lab
 ```
 
