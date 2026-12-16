@@ -5,3 +5,6 @@
 # The small Random Forest model is already tracked in Git.
 !random_forest_final.joblib
 !releases/**/*.joblib
+!archive/
+!archive/**/
+!archive/**/*.joblib
