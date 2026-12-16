@@ -44,7 +44,7 @@ A squash preserves #15's tree but changes ancestry. A plain merge can produce fa
 
 ```bash
 git fetch origin
-restore=191752faef79dccd16260aca5a8942b006314087
+restore=37c57c69940f93044ecfb58ec2512071c7d13368
 if test -z "$(git status --porcelain)" && git merge-base --is-ancestor "$restore" HEAD \
    && git diff --quiet "$restore" origin/develop \
    && tree=$(git merge-tree --write-tree --merge-base="$restore" HEAD origin/develop) \
@@ -101,4 +101,4 @@ The same rulesets can be imported in the web UI: **Settings, Rules, Rulesets, Ne
 
 ## Why `main` looks empty today
 
-PR #10 merged the integration work into `main` and PR #11 reverted it, leaving two tracked files. PR #15 proposes the byte-identical restoration into `develop`. The checked repository has no published version tags. Treat `main` as the stable ref while restoration and release validation proceed.
+PR #10 merged the integration work into `main` and PR #11 reverted it, leaving two tracked files. PR #15 restores the original tree and removes an embedded credential from a notebook in a separate commit. The checked repository has no published version tags. Treat `main` as the stable ref while restoration and release validation proceed.
