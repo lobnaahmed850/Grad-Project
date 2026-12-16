@@ -3,8 +3,8 @@
 Start with the [root README](../README.md) for the quick start, and with
 [CONTRIBUTING.md](../CONTRIBUTING.md) before opening a branch or pull request.
 
-Some links point to files added by the stacked integration PRs (#17, #18 and #22).
-They resolve once the PRs are merged in the order #15 → #22 → #18 → #17 → #16.
+Some links point to files added by the stacked integration PRs (#17, #18, #22 and #23).
+They resolve once the PRs are merged in the order #15 → #22 → #18 → #17 → #16 → #23.
 
 ## System and validation
 
@@ -48,6 +48,14 @@ The serving default is set by `network-anomaly-detection/models/releases/current
 | [windows-event-forwarding.md](windows-event-forwarding.md) | NXLog / Snare forwarding from Windows hosts |
 | [siem/gns3-attack-scenarios.md](siem/gns3-attack-scenarios.md) | GNS3 attack scenarios used to produce syslog captures |
 | [siem/load-generator-report-lobna.md](siem/load-generator-report-lobna.md) | Original syslog load-generator report |
+| [siem/gns3-vm-load-test.md](siem/gns3-vm-load-test.md) | GNS3/VM syslog load test: runbook, script and acceptance criteria L1–L6 |
+
+## Security and code quality
+
+| Document | What it covers |
+|---|---|
+| [security/credential-incident-GH-14.md](security/credential-incident-GH-14.md) | Open credential incident: exposed token and lab keys, required revocation and rotation |
+| [code-quality/ruff-triage.md](code-quality/ruff-triage.md) | Ruff findings by category, what was fixed (#23) and what was deferred |
 
 ## Engineering workflow
 
@@ -57,3 +65,7 @@ The serving default is set by `network-anomaly-detection/models/releases/current
 | [standards/repository-settings-checklist.md](standards/repository-settings-checklist.md) | Settings the repository owner must apply (rulesets, default branch, merge methods) |
 | [standards/migration-from-legacy-branches.md](standards/migration-from-legacy-branches.md) | How each legacy branch maps into the new workflow |
 | [standards/migration-report-2026-12-16.md](standards/migration-report-2026-12-16.md) | Migration and final reconciliation report |
+| [standards/reviewer-guide-GH-14.md](standards/reviewer-guide-GH-14.md) | What to review in each integration PR, with test evidence and risks |
+| [standards/release-readiness-1.0.0.md](standards/release-readiness-1.0.0.md) | Gates for the first release; not cut yet |
+| [standards/branch-cleanup-inventory.md](standards/branch-cleanup-inventory.md) | Every remote branch, where its work is preserved, and the deletion recommendation |
+| [standards/CODEOWNERS.proposed](standards/CODEOWNERS.proposed) | Proposed code owners from commit authorship; inactive until the owner adopts it |

@@ -85,12 +85,21 @@ Final backup: `../backups/grad-project-final-20261216T140129Z.bundle`, with a `.
 | #22 | `feature/GH-14-integrate-netguard-lab` → #15 | Open, draft, CI green | Net-Guard lab rework and Security's unique work. Lab private keys are removed and generated per checkout |
 | #18 | `fix/GH-14-isolate-unseen-evaluation` → #15 | Open, draft, CI green | Unknown-attack evaluation, including Mariam's seven later commits. Unseen labels are kept test-only |
 | #17 | `fix/GH-14-preserve-routing-syslog` → #15 | Open, draft, CI green | Lobna's and Shahinda's collector work: parser 2.1.0 and a non-blocking UDP receiver |
-| #16 | `docs/GH-14-adopt-workflow-standard` → #15 | Open, ready, CI and pr-policy green | Workflow standard, policy checks, documentation index, this report |
+| #16 | `docs/GH-14-adopt-workflow-standard` → #15 | Open, ready, CI and pr-policy green | Workflow standard, policy checks, documentation index, this report, reviewer guide, security checklist, release readiness, sync script |
+| #23 | `chore/GH-14-ruff-safe-fixes` → #15 | Open, draft, CI green | Behavior-preserving Ruff fixes only; see [ruff triage](../code-quality/ruff-triage.md) |
 | #13 | `Net-Guard` → `main` | Closed, superseded by #22 | |
 | #19, #21 | Security and Net-Guard notes | Closed, superseded by #22 | |
 | #20 | Windows forwarding | Closed, superseded by #17 | |
 
-Merge order: **#15 → #22 → #18 → #17 → #16**. Retarget each PR to `develop` after #15 is merged, then follow the [stacked-branch procedure](repository-settings-checklist.md#synchronize-a-stacked-branch-after-15).
+Merge order: **#15 → #22 → #18 → #17 → #16 → #23**. After each squash merge, synchronize the next PR with the [stacked-branch procedure](repository-settings-checklist.md#synchronize-a-stacked-branch-after-15), then retarget it to `develop`. The [reviewer guide](reviewer-guide-GH-14.md) has the per-PR evidence and risks.
+
+### Standard version (v1.1 or v1.2)
+
+The migration instructions referred to "ENG-SCM-001 v1.1". The approved Word file
+(`ENG-SCM-001_v1.2_Approved.docx`, SHA-256 `2651c5dd…`) shows "Version: 1.2 · Status: Approved
+(supersedes v1.1)". Its version table lists 1.1 as the original and 1.2 as the restructured approved
+edition. The only "1.1" elsewhere is the generic `cp:version` property in the document metadata, left over
+from its 2013 template. v1.2 is therefore authoritative. No policy text was changed.
 
 ### Preservation of developer work
 
@@ -139,4 +148,4 @@ The `NETGUARD_TOKEN` value in `validate.yml` is a fixed CI placeholder for the i
 
 ### Release
 
-`release/1.0.0` has not been cut. It needs a validated `develop` holding all five merges, the credential incident closed and the owner settings applied. The syslog load results come from loopback only, so a run on GNS3 or VMs is still needed. Status: **Conditional GO** for review and merge into `develop`. **No-go** for a production release.
+`release/1.0.0` has not been cut. It needs a validated `develop` holding all six merges (#15, #22, #18, #17, #16, #23), the credential incident closed and the owner settings applied. The syslog load results come from loopback only, so a run on GNS3 or VMs is still needed. Status: **Conditional GO** for review and merge into `develop`. **No-go** for a production release.

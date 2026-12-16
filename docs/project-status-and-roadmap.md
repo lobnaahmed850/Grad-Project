@@ -98,8 +98,8 @@ Each item has an ID used in the plan in section 4.
 
 ### E. Project housekeeping
 
-- **E1.** The pull requests into `develop` (#15 restore of the reverted work, then the workflow-standard docs PR) are open and not yet reviewed.
-- **E2.** The CI workflow has never run on GitHub.
+- **E1.** The six integration PRs (#15, #22, #18, #17, #16 and #23) are open and have no independent approval yet. See the [reviewer guide](standards/reviewer-guide-GH-14.md).
+- **E2.** CI (`tests` and `pr-policy`) runs on every PR and is green on all six heads. It has not run on `develop` yet, because nothing has been merged.
 - **E3.** The large files are not on Drive yet (see [large-files.md](large-files.md)).
 - **E4.** Old notebooks still describe the legacy workflow. They carry warnings, and `test_on_localdata.ipynb` still reads lab CSVs the old way.
 - **E5.** The folder `../ai-netguard-ml-fix` is a leftover. It has uncommitted changes that nobody compared with the new branch.
@@ -121,7 +121,7 @@ Each item has an ID used in the plan in section 4.
 
 | Step | Owner | Work | Done when | Items |
 |---|---|---|---|---|
-| 1 | Anyone | Let CI run on PR #15 and the docs PR, fix what it shows, get an independent review, squash-merge into `develop` | Branches merged and CI green | E1, E2 |
+| 1 | Anyone except the author | Review and approve #15, #22, #18, #17, #16 and #23 in that order. Squash-merge each, then synchronize the next one with `.github/scripts/sync_stacked_pr.sh` | All six merged and CI green on `develop` | E1, E2 |
 | 2 | Anyone | Upload the large files to Drive, add the link to `docs/large-files.md`, then delete the leftover folder `../ai-netguard-ml-fix` after comparing its uncommitted changes | Link in the repo and checksums verified | E3, E5 |
 | 3 | Security team | Check whether the old lab pcaps exist. Record the CICFlowMeter version. Run `tools/check_extractor.py` on that tool's output | Written answer in the repo | A2, A3 |
 | 4 | Security team | On the real network (GNS3 or VMs), capture normal traffic: tens of thousands of flows, mixed web, DNS, SSH, and Windows traffic, over several days | Pcaps and a provenance file for each session | A1, C1 |
