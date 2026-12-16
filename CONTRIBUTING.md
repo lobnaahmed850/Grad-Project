@@ -60,3 +60,4 @@ for what each owner should do.
 Branch rules, merge options and the default branch are configured by a repository admin. The current state
 and the exact steps are in
 [`docs/standards/repository-settings-checklist.md`](docs/standards/repository-settings-checklist.md).
+The [migration report](docs/standards/migration-report-2026-12-16.md) records branch decisions and verification.

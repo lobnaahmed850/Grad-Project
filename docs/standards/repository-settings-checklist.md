@@ -30,7 +30,7 @@ are ready to run by an owner.
 
 ## Order to follow (so nothing breaks)
 
-1. Obtain independent approval and passing checks before squash-merging #15. Retarget #16 and the stacked migration PRs to `develop`. Verify each new diff after retargeting and get fresh reviews for changed heads.
+1. Obtain independent approval and passing checks before squash-merging #15. For each stacked PR, merge the updated `origin/develop` into its task branch and push, then retarget it to `develop`. Verify each diff and get fresh reviews for changed heads.
 2. In **Settings → General → Pull Requests**, disable automatic deletion during the migration so stacked PR bases remain reachable. Keep squash and merge commits available. Set the squash title to PR title and the message to blank.
 3. In **Settings → General → Default branch**, select `develop` after the restoration. Closing keywords take effect only on the default branch.
 4. Have the repository owner identify maintainers and add `.github/CODEOWNERS` through a reviewed PR on the protected targets. List maintainers with write access for the ingestion, model, lab and workflow paths.
