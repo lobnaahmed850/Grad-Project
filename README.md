@@ -54,13 +54,18 @@ manifest, implementation hashes and runtime compatibility, then loads the
 serialized preprocessing and classifier once. Original public-dataset models
 and research candidates are retained separately.
 
-The shipped `lab-v2` model covers **BENIGN, PORT_SCAN, HTTP_FLOOD and SLOW_HTTP**
-under this lab's conditions. It does not replace validation of all CICIDS2017
-attack classes. Its final independent-session novel-flow test had a **0.41%
-false positive point estimate** on 981 eligible benign flows; the descriptive
-95% Wilson interval was **0.16–1.04%**. Flows within a run are correlated, so this
-is not a production or independent-run confidence guarantee.
-See the actual [evaluation](network-anomaly-detection/reports/lab-v2/evaluation.json).
+The shipped `lab-v3` model (`rf24-t32-d12-conf-0.5`: 24 features including causal
+source flow rate, 32 trees, depth 12) covers **BENIGN, PORT_SCAN, HTTP_FLOOD and
+SLOW_HTTP** under this lab's conditions. It does not replace validation of all
+CICIDS2017 attack classes. On 12 held-out test sessions (49,016 flows) it had a
+**0.18% false positive point estimate** (4 of 2,172 benign flows; descriptive 95%
+Wilson interval **0.07–0.47%**), recall 0.9985, precision 0.9999, macro detection
+0.9995 and single-flow latency p95 9.4 ms / p99 14.6 ms. HTTP floods are 94% of
+the test flows, and flows within a run are correlated, so this is not a
+production or independent-run confidence guarantee.
+See the actual [evaluation](network-anomaly-detection/reports/lab-v3/evaluation.json)
+and [selection](network-anomaly-detection/reports/lab-v3/selection.json).
+`lab-v1` and `lab-v2` remain in `models/releases/` as earlier evaluated bundles.
 
 ## Isolation and persistence
 
@@ -82,6 +87,7 @@ See the actual [evaluation](network-anomaly-detection/reports/lab-v2/evaluation.
 
 ## Further instructions and evidence
 
+- [Documentation index](docs/README.md)
 - [Architecture, features and methodology](docs/architecture-and-validation.md)
 - [ML and laboratory commands](network-anomaly-detection/README.md)
 - [Engineering progress](docs/engineering-progress.md)
@@ -92,3 +98,10 @@ See the actual [evaluation](network-anomaly-detection/reports/lab-v2/evaluation.
 
 Historical reports and research notebooks are retained for context. Their random
 flow splits and old capture-wide source-rate numbers are not release evidence.
+
+## Contributing
+
+This repository follows the [Branching Strategy & Development Workflow Standard (ENG-SCM-001 v1.2)](docs/standards/ENG-SCM-001-branching-workflow-standard.md).
+Start with [CONTRIBUTING.md](CONTRIBUTING.md): branch from `develop`, open an issue first, use Conventional Commit
+titles, and open a pull request. Existing branches and how to move them are in
+[docs/standards/migration-from-legacy-branches.md](docs/standards/migration-from-legacy-branches.md).

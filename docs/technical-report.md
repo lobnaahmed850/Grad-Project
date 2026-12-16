@@ -51,7 +51,19 @@ selected on the new calibration sessions before opening final-test features.
 
 ## Active model and independent evaluation
 
-The application default is **`lab-v2`**, selected as
+> **Current default (supersedes the lab-v2 description below):** the application
+> default is now **`lab-v3`** (`models/releases/current.json`), selected as
+> `rf24-t32-d12-conf-0.5-unk-none` by the policy "calibration FPR ≤ 3%, macro
+> detection ≥ 70%, P95 single-flow ≤ 15 ms; maximize category macro F1". It uses
+> 24 features (feature version `stream-v2-causal-start-rate`) and 12 train, 12
+> calibration and 12 test sessions. On the test sessions (49,016 flows): FPR
+> 0.184% (4/2,172 benign, Wilson 95% 0.07–0.47%), recall 0.9985, precision 0.9999,
+> macro detection 0.9995, single-flow p95 9.35 ms. `model.joblib` SHA-256
+> `72b8156d284088d0a5c00eaeeb92c8e2573d019a8a352910edfafe85226fcdde`.
+> Evidence: `network-anomaly-detection/reports/lab-v3/`. The text below documents
+> `lab-v2`, which is kept as an earlier evaluated bundle.
+
+The previous application default was **`lab-v2`**, selected as
 `causal-rf64-confidence-0.5`: 64 trees, maximum depth 12, minimum leaf size 2,
 balanced subsample class weights and fixed seed 42. The imputer is fitted only
 on training sessions. The bundle has 41 ordered features, including causal source
@@ -254,8 +266,9 @@ team's exact Java build remain unverified.
 ## Reproducibility and review artifacts
 
 - Actual default: `network-anomaly-detection/models/releases/current.json`.
-- Immutable evaluated artifact: `models/releases/lab-v2/{manifest.json,model.joblib}`.
-- Final evidence: `network-anomaly-detection/reports/lab-v2/`.
+- Immutable evaluated artifact: `models/releases/lab-v3/{manifest.json,model.joblib}`
+  (earlier: `lab-v1`, `lab-v2`).
+- Final evidence: `network-anomaly-detection/reports/lab-v3/` (earlier: `reports/lab-v2/`).
 - Baseline, first-release failures and rejected capture:
   `network-anomaly-detection/reports/integration/`.
 - Raw captures/manifests remain locally under `artifacts/sessions/`, ignored by

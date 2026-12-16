@@ -12,7 +12,7 @@ laboratory with scripted traffic. None of them prove production performance.
 | Laboratory system (capture, flows, model, alerts, dashboard) | Finished and tested |
 | Evidence on real network traffic (team GNS3 lab or VMs) | Not started |
 | Production hardening | Not started |
-| Review and merge into `AI` | Waiting for the team |
+| Review and merge into `develop` (PR #15 restore, then docs PR) | Waiting for the team |
 
 ## 2. What is finished
 
@@ -37,12 +37,12 @@ laboratory with scripted traffic. None of them prove production performance.
 - **Causal source-flow-rate feature:** counts only flow starts in the previous second, so it uses no future data. It replaces the old capture-wide calculation.
 - **Packet capture** (`netguard/capture.py`): Linux AF_PACKET ring buffer with kernel timestamps and counters for drops and truncation.
 - **Sensor** (`netguard/sensor.py`): capture, features, model, queue, durable outbox, authenticated delivery. Events survive an ingestion outage and a sensor restart.
-- **Model release** (`src/release.py`, `models/releases/lab-v2/`): immutable bundle with checksum, feature order, classes, thresholds and source hashes. It is the actual default. SHA-256 `9a895917ab1964abcf8e59ad20a0518a4cbeab8718f3f9a51fffd0d5cca8bec0`.
+- **Model release** (`src/release.py`, `models/releases/lab-v3/`): immutable bundle with checksum, feature order, classes, thresholds and source hashes. It is the actual default (`current.json`). SHA-256 `72b8156d284088d0a5c00eaeeb92c8e2573d019a8a352910edfafe85226fcdde`. `lab-v1` and `lab-v2` are kept as earlier bundles.
 - **Session-based evaluation** (`src/sessions.py`, `src/metrics.py`, `tools/train_release.py`): train, calibration and test come from separate capture sessions. The selection is saved before test data is read.
 - **SIEM integration** (`netguard/`): one alert schema (`netguard-alert-v1`), SQLite storage, authenticated HTTP API, UDP syslog listener on 5514, and a dashboard that shows syslog and ML alerts together.
 - **Syslog fixes** (`netguard/syslog.py`): Cisco padded days and missing fractional seconds, the Linux `sudo` misclassification, Windows key/value, NXLog JSON and MSWinEventLog formats. Bad input goes to quarantine instead of getting a made-up timestamp.
 - **Docker laboratory** (`network-anomaly-detection/lab/integration/compose.yml`): two internal bridges, server, two clients, attack simulator, capture, sensor and ingest. No privileged containers, no host networking, resource limits.
-- **Tests and CI:** 118 automated tests pass (0 failed, 0 skipped). A GitHub Actions workflow exists but has never run.
+- **Tests and CI:** the GitHub Actions `tests` job runs on every pull request and passes on the open integration PRs. The combined preview of all open PRs ran 155 passed, 1 skipped (2026-12-16).
 - **Documentation:** technical report, architecture, command list, topology diagram, large-file list.
 
 ### 2.3 Measured results (laboratory only)
@@ -98,8 +98,8 @@ Each item has an ID used in the plan in section 4.
 
 ### E. Project housekeeping
 
-- **E1.** The pull request into `AI` is not yet opened or reviewed.
-- **E2.** The CI workflow has never run on GitHub.
+- **E1.** The six integration PRs (#15, #22, #18, #17, #16 and #23) are open and have no independent approval yet. See the [reviewer guide](standards/reviewer-guide-GH-14.md).
+- **E2.** CI (`tests` and `pr-policy`) runs on every PR and is green on all six heads. It has not run on `develop` yet, because nothing has been merged.
 - **E3.** The large files are not on Drive yet (see [large-files.md](large-files.md)).
 - **E4.** Old notebooks still describe the legacy workflow. They carry warnings, and `test_on_localdata.ipynb` still reads lab CSVs the old way.
 - **E5.** The folder `../ai-netguard-ml-fix` is a leftover. It has uncommitted changes that nobody compared with the new branch.
@@ -108,11 +108,11 @@ Each item has an ID used in the plan in section 4.
 
 ### 4.1 Working rules (GitHub workflow)
 
-1. Never commit directly to `main` or `AI`. Work on a branch named `<area>/<short-description>`.
-2. Branch from the latest `engineering/integrated-netguard` until it is merged, then from `AI`.
+1. Never commit directly to `main` or `develop`. Work on a branch named `type/GH-<issue>-short-description` ([ENG-SCM-001](standards/ENG-SCM-001-branching-workflow-standard.md), section 4).
+2. Branch from the latest `develop`. Until PR #15 is merged, branch from `fix/GH-14-restore-reverted-integration`.
 3. Small commits with a message that says what and why.
 4. Run `make test` (or the command in [validation-commands.md](validation-commands.md)) before every push.
-5. Open a pull request. At least one teammate reviews it before merge.
+5. Open a pull request into `develop` with a Conventional Commit title ending in the ticket. One independent teammate approves it (never the author), then squash-merge.
 6. Large files go to Drive and are listed in `docs/large-files.md`. Never commit pcaps, datasets or models above a few MB.
 7. Every new capture gets provenance: date, machine, tool versions, attack command, and a SHA-256.
 8. Never choose a threshold or model using the final test sessions. Test sessions are used once.
@@ -121,15 +121,15 @@ Each item has an ID used in the plan in section 4.
 
 | Step | Owner | Work | Done when | Items |
 |---|---|---|---|---|
-| 1 | Anyone | Open the pull request, let CI run, fix what it shows, get team review, merge into `AI` | Branch merged and CI green | E1, E2 |
+| 1 | Anyone except the author | Review and approve #15, #22, #18, #17, #16 and #23 in that order. Squash-merge each, then synchronize the next one with `.github/scripts/sync_stacked_pr.sh` | All six merged and CI green on `develop` | E1, E2 |
 | 2 | Anyone | Upload the large files to Drive, add the link to `docs/large-files.md`, then delete the leftover folder `../ai-netguard-ml-fix` after comparing its uncommitted changes | Link in the repo and checksums verified | E3, E5 |
 | 3 | Security team | Check whether the old lab pcaps exist. Record the CICFlowMeter version. Run `tools/check_extractor.py` on that tool's output | Written answer in the repo | A2, A3 |
 | 4 | Security team | On the real network (GNS3 or VMs), capture normal traffic: tens of thousands of flows, mixed web, DNS, SSH, and Windows traffic, over several days | Pcaps and a provenance file for each session | A1, C1 |
 | 5 | Security team | Capture each attack at least 5 times, on different days or machines: port scan, SYN flood, slowloris, Hulk, GoldenEye, Bot, FTP-Patator, and any others the team wants | Same, with attack source addresses recorded | A1, B3 |
 | 6 | AI team | Re-extract all pcaps with `src/flow_extractor.py`, build a session manifest, and run the leakage checks | Manifest passes `src/sessions.py` checks | A1 |
-| 7 | AI team | Retrain as `lab-v3` with `tools/train_release.py`: whole sessions for train, calibration and test. Keep the selection gates (calibration FPR at most 3%, macro detection at least 70%) | New bundle promoted by the gates, old bundle kept | B1, B3 |
+| 7 | AI team | **Lab part done:** `lab-v3` was trained on Docker-lab sessions and promoted by the gates. Still to do: retrain with `tools/train_release.py` on the real-network sessions from steps 4–6 as `lab-v4`/`net-v1`, keeping the gates (calibration FPR at most 3%, macro detection at least 70%) | New bundle promoted by the gates, old bundle kept | B1, B3 |
 | 8 | AI team | For rare classes, merge more data (other public datasets or generated attacks). Remove the mislabeled reverse flows and the unreliable UDP columns when retraining the 15-class models | Each class has enough rows to measure | B2, B5 |
-| 9 | AI team | Test unknown attacks: hold one attack type out of training and measure the detector arm | Result added to the report | B4, B6 |
+| 9 | AI team | Test unknown attacks: hold one attack type out of training and measure the detector arm. **In progress:** `tools/unknown_attack_eval.py` is under review in PR #18 | Result added to the report | B4, B6 |
 | 10 | AI team | Run the parity check on the other CICIDS2017 days if pcaps are available | Per-day parity table | A4 |
 | 11 | Security team + AI team | Send real Cisco and Windows syslog into the collector. Add the real messages as test fixtures. Fix parser gaps and set timezones per device | Fixtures from real devices pass | C1, C2 |
 | 12 | AI team | Decide what the latency target means (model only, or packet to alert). If packet to alert, shorten the idle timeout and re-measure the false alarms | Written definition and a new benchmark | D1 |
