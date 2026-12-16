@@ -34,7 +34,7 @@ import argparse
 import json
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import numpy as np
@@ -235,7 +235,7 @@ def summarize(alerts_test, labels_test, alerts_unknown, known):
     per = {lab: float(alerts_test[labels_test == lab].mean()) for lab in known if (labels_test == lab).any()}
     row.update({f"known_detect_{lab}": value for lab, value in per.items()})
     row["known_macro_detection"] = float(np.mean(list(per.values()))) if per else float("nan")
-    row["unknown_flows"] = int(len(alerts_unknown))
+    row["unknown_flows"] = len(alerts_unknown)
     row["unknown_alerted"] = int(alerts_unknown.sum())
     row["unknown_detection"] = float(alerts_unknown.mean())
     return row
@@ -433,7 +433,7 @@ def main():
         raise SystemExit(f"Not attack labels in the training sessions: {bad}. Available: {attacks}")
 
     args.reports.mkdir(parents=True, exist_ok=True)
-    run_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    run_at = datetime.now(UTC).isoformat(timespec="seconds")
     arm_rows, score_rows, details = [], [], {}
     for held_out in folds:
         print(f"\n=== Holding out {held_out} (n_estimators={args.n_estimators}) ===", flush=True)

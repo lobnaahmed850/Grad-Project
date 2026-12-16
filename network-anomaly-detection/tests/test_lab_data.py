@@ -3,7 +3,12 @@ import pandas as pd
 import pytest
 
 from src.flow_extractor import TRAINING_FLAG_COLUMNS, extract_flows
-from src.lab_data import FIRST_PACKET_EXACT, add_true_labels, remap_flags, repair_first_packet
+from src.lab_data import (
+    FIRST_PACKET_EXACT,
+    add_true_labels,
+    remap_flags,
+    repair_first_packet,
+)
 
 
 @pytest.fixture(scope="module")

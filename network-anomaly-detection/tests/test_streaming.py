@@ -1,13 +1,17 @@
-import socket
 import struct
 
 import numpy as np
 import pandas as pd
 import pytest
-
 from known_answer_pcap import tcp_packet
+
 from src.feature_contract import PORTABLE_WITH_TIMING
-from src.flow_extractor import decode_frame, extract_flows, read_packets, add_source_flow_rate
+from src.flow_extractor import (
+    add_source_flow_rate,
+    decode_frame,
+    extract_flows,
+    read_packets,
+)
 from src.streaming import FlowConfig, SourceRate, StreamingFlows, replay_capture
 
 

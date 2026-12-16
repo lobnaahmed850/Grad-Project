@@ -12,21 +12,20 @@ Convention used throughout this file:
                 (for Isolation Forest this is the *converted* anomaly score, see below)
 """
 
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
 import seaborn as sns
-
 from sklearn.metrics import (
-    roc_auc_score,
     average_precision_score,
-    roc_curve,
+    classification_report,
+    confusion_matrix,
+    f1_score,
     precision_recall_curve,
     precision_score,
     recall_score,
-    f1_score,
-    confusion_matrix,
-    classification_report,
+    roc_auc_score,
+    roc_curve,
 )
 
 

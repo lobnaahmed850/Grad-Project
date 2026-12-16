@@ -4,17 +4,17 @@ from __future__ import annotations
 import ipaddress
 import math
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 SCHEMA_VERSION = "netguard-alert-v1"
 
 
 def now():
-    return datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+    return datetime.now(UTC).isoformat(timespec="milliseconds").replace("+00:00", "Z")
 
 
 def _timestamp(microseconds):
-    return datetime.fromtimestamp(microseconds / 1e6, timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+    return datetime.fromtimestamp(microseconds / 1e6, UTC).isoformat(timespec="milliseconds").replace("+00:00", "Z")
 
 
 def from_syslog(event, run_id=None):

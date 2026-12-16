@@ -16,7 +16,12 @@ import pandas as pd
 from sklearn.metrics import roc_auc_score
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from src.lab_data import add_true_labels, load_lab_csvs, remap_flags, repair_first_packet  # noqa: E402
+from src.lab_data import (  # noqa: E402
+    add_true_labels,
+    load_lab_csvs,
+    remap_flags,
+    repair_first_packet,
+)
 
 
 def clean_label(label) -> str:

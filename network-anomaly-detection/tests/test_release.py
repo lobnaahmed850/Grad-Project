@@ -104,7 +104,7 @@ def test_same_capture_cannot_appear_in_two_roles(tmp_path):
 
 
 def test_mixed_session_uses_actor_labels_before_evaluation(monkeypatch):
-    import src.sessions as sessions
+    from src import sessions
     frame = pd.DataFrame({"source ip": ["10.77.0.20", "10.77.0.21", "10.77.0.10"],
                           "destination ip": ["10.77.0.10", "10.77.0.10", "10.77.0.20"]})
     monkeypatch.setattr(sessions, "replay_capture", lambda *args: frame)

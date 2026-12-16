@@ -22,9 +22,20 @@ from sklearn.metrics import roc_auc_score
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.feature_contract import PORTABLE_FEATURES, PORTABLE_WITH_TIMING  # noqa: E402
-from src.lab_data import add_true_labels, load_lab_csvs, remap_flags, repair_first_packet  # noqa: E402
-from src.pipeline import BENIGN, TwoStagePipeline, to_numeric_frame  # noqa: E402
-from src.training import fit_classifier, fit_detector, load_cicids, split_rows, unseen_rows  # noqa: E402
+from src.lab_data import (  # noqa: E402
+    add_true_labels,
+    load_lab_csvs,
+    remap_flags,
+    repair_first_packet,
+)
+from src.pipeline import to_numeric_frame  # noqa: E402
+from src.training import (  # noqa: E402
+    fit_classifier,
+    fit_detector,
+    load_cicids,
+    split_rows,
+    unseen_rows,
+)
 
 FEATURE_SETS = {"portable": PORTABLE_FEATURES, "portable+timing": PORTABLE_WITH_TIMING}
 MAX_SAMPLES = [4096, 65536, 262144, 0.9612]
@@ -195,7 +206,7 @@ if __name__ == "__main__":
                     for c in np.unique(truth) if c != "BENIGN" and (truth == c).sum() >= MIN_CLASS_FLOWS
                 }
                 result[scope] = {
-                    "flows": int(len(rows)),
+                    "flows": len(rows),
                     "correct on attacks": float((predicted[attack] == truth[attack]).mean()),
                     "macro recall": float(np.mean(list(per_class.values()))),
                     "benign false alarms": float((predicted[~attack] != "BENIGN").mean()) if name == "RF15" else None,

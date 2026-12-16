@@ -37,7 +37,7 @@ def collect(output, normal_runs=2, attack_runs=1, seconds=5, mixed_runs=0, resum
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     manifest = {"schema": "netguard-sessions-v1", "scope": "synthetic isolated Docker lab", "sessions": [],
                 "environment": {"image_id": image["Id"], "docker": docker("version", "--format", "{{.Server.Version}}"),
-                                "git_base": revision, "created_at": datetime.datetime.now(datetime.timezone.utc).isoformat()}}
+                                "git_base": revision, "created_at": datetime.datetime.now(datetime.UTC).isoformat()}}
     configuration = {"normal_runs": normal_runs, "attack_runs": attack_runs, "mixed_runs": mixed_runs, "seconds": seconds}
     if resume:
         manifest = json.loads(output.read_text())
@@ -48,7 +48,7 @@ def collect(output, normal_runs=2, attack_runs=1, seconds=5, mixed_runs=0, resum
         for existing in manifest["sessions"]:
             if existing["capture_dropped_packets"] or hashlib.sha256((ROOT / existing["pcap"]).read_bytes()).hexdigest() != existing["sha256"]:
                 raise ValueError("Previously admitted capture is missing, changed or lossy")
-        manifest["environment"].setdefault("resumed_at", []).append(datetime.datetime.now(datetime.timezone.utc).isoformat())
+        manifest["environment"].setdefault("resumed_at", []).append(datetime.datetime.now(datetime.UTC).isoformat())
     manifest["collection_config"] = configuration
     admitted = 0
     for role_index, role in enumerate(("train", "calibration", "test")):

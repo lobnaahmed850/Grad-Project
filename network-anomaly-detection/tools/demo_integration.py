@@ -9,10 +9,10 @@ from pathlib import Path
 from urllib.parse import urlencode
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from src.metrics import summarize
-from collect_sessions import compose, docker, ROOT
-
 import pandas as pd
+from collect_sessions import ROOT, compose
+
+from src.metrics import summarize
 
 
 def get(endpoint, token, path):

@@ -20,8 +20,14 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from mixed_check import attack_flows, wilson  # noqa: E402
+
 from src.flow_extractor import extract_flows  # noqa: E402
-from src.lab_data import add_true_labels, load_lab_csvs, remap_flags, repair_first_packet  # noqa: E402
+from src.lab_data import (  # noqa: E402
+    add_true_labels,
+    load_lab_csvs,
+    remap_flags,
+    repair_first_packet,
+)
 from src.pipeline import TwoStagePipeline  # noqa: E402
 
 TARGETS = [None, 0.10, 0.05, 0.03]

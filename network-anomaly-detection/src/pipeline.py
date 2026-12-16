@@ -70,7 +70,7 @@ class TwoStagePipeline:
     def load(
         cls, detector_path: Path | str, classifier_path: Path | str, type_classifier_path: Path | str | None = None,
         **options,
-    ) -> "TwoStagePipeline":
+    ) -> TwoStagePipeline:
         """Load an IFDetector and {"model", "label_encoder"} Random Forest bundles."""
         bundle = joblib.load(classifier_path)
         names = [_clean_name(name) for name in bundle["label_encoder"].classes_]
