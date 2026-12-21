@@ -5,7 +5,7 @@
 #   tool     curl-new (new connection per request, HULK-like), curl-keepalive (GoldenEye-like),
 #            wrk, ab, siege, h2load (HTTP/2)
 #   scheme   http (port 80) or https (443); h2load always uses https
-#   target   any server; path: page, cache-busting page, large file, or API
+#   target   any server; path: page, cache-busting page, or API (URL_PATH fixes it)
 #   load     5-200 concurrent connections per source, 15-60 s
 #   sources  1-3 attacker containers on different LANs (2-3 = distributed, DDoS-like)
 # Fix choices with env vars, e.g. TOOL=wrk SCHEME=http SOURCES=3 attacks/http_flood.sh run1.
@@ -18,7 +18,8 @@ prefix="$1"
 pick tool curl-new curl-keepalive wrk ab siege h2load; tool="${2:-${TOOL:-$tool}}"
 pick scheme http https; scheme="${SCHEME:-$scheme}"; [ "$tool" = h2load ] && scheme=https
 pick target "${servers[@]}"
-pick path "/" "/index.html?q=RAND" "/file_1000000.bin" "/api/items"
+# No large-file path: a handful of 1 MB downloads looks like benign traffic yet carries the flood label.
+pick path "/" "/index.html?q=RAND" "/api/items"; path="${URL_PATH:-$path}"
 rint conc 5 200; conc="${CONC:-$conc}"
 rint duration 15 60; duration="${DURATION:-$duration}"
 rint nsrc 1 3; nsrc="${SOURCES:-$nsrc}"

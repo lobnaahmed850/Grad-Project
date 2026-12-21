@@ -44,7 +44,9 @@ start_capture() {
   # -s0: save whole packets. A truncated snapshot makes the flow decoder drop every packet
   # larger than the snapshot, leaving only header-only packets in the features.
   : > "captures/$1.actors.txt"
-  $compose exec -d -T capture tcpdump -i "$iface" -U -s0 -w "/captures/$1.pcap" "$filter"
+  # tcpdump's stderr goes to <name>.tcpdump.log: on exit it prints how many packets the kernel
+  # dropped, which stop_capture saves into <name>.params as capture_dropped_packets.
+  $compose exec -d -T capture sh -c "exec tcpdump -i '$iface' -U -s0 -w '/captures/$1.pcap' '$filter' 2> '/captures/$1.tcpdump.log'"
   if [ -n "${attacker:-}" ]; then
     register_actor "captures/$1.actors.txt" "$attacker" ATTACK
   fi
@@ -55,10 +57,17 @@ start_capture() {
 
 stop_capture() {
   stop_background
-  save_params "$1"
   $compose exec -T capture pkill -INT tcpdump || true
-  sleep 1
-  $compose exec -T capture chown "$(id -u):$(id -g)" "/captures/$1.pcap"
+  sleep 2   # tcpdump writes its packet statistics to stderr as it exits
+  $compose exec -T capture chown "$(id -u):$(id -g)" "/captures/$1.pcap" "/captures/$1.tcpdump.log" || true
+  local log="captures/$1.tcpdump.log" dropped dropped_if
+  # "|| true": a missing line must not abort the attack scripts, which run under set -e/pipefail.
+  dropped=$(grep -oE '^[0-9]+ packets dropped by kernel' "$log" 2>/dev/null | awk '{print $1}' || true)
+  dropped_if=$(grep -oE '^[0-9]+ packets dropped by interface' "$log" 2>/dev/null | awk '{print $1}' || true)
+  # "unknown" (no statistics line) must never be read as 0: the manifest builder rejects it.
+  param capture_dropped_packets "${dropped:-unknown}"
+  param capture_dropped_by_interface "${dropped_if:-0}"
+  save_params "$1"
   ls -la "captures/$1.pcap"
 }
 

@@ -1,0 +1,42 @@
+session_id,family,script,args,env,link,background,role,split_group,tool,variant,protocol
+sess_b01,BENIGN,benign/capture_benign.sh,60 4,,lan,0,train,train,benign,single,mixed
+sess_bf01,BRUTE_FORCE,attacks/brute_force.sh,,SERVICE=ssh TOOL=hydra,lan,0,train,train,hydra,hydra-ssh,ssh
+sess_http01,HTTP_FLOOD,attacks/http_flood.sh,curl-new,SCHEME=http URL_PATH=/ DURATION=30 SOURCES=1,lan,1,train,train,curl-new,curl-new-http,http
+sess_scan01,PORT_SCAN,attacks/port_scan.sh,,SCANNER=nmap STYPE=-sS TIMING=4 TARGET_MODE=single,lan,1,train,train,nmap,nmap-sS,tcp
+sess_slow01,SLOW_DOS,attacks/slow_dos.sh,H,SCHEME=http LENGTH=60,lan,0,train,train,slowhttptest,H,http
+sess_b02,BENIGN,benign/capture_benign.sh,60 4,,wan,0,train,train,benign,single,mixed
+sess_bf02,BRUTE_FORCE,attacks/brute_force.sh,,SERVICE=postgres TOOL=hydra,wan,1,train,train,hydra,hydra-postgres,postgres
+sess_http02,HTTP_FLOOD,attacks/http_flood.sh,curl-keepalive,SCHEME=https URL_PATH=/index.html?q=RAND DURATION=30 SOURCES=1,wan,0,train,train,curl-keepalive,curl-keepalive-https,https
+sess_scan02,PORT_SCAN,attacks/port_scan.sh,,SCANNER=nmap STYPE=-sT TIMING=3 TARGET_MODE=single,wan,0,train,train,nmap,nmap-sT,tcp
+sess_slow02,SLOW_DOS,attacks/slow_dos.sh,X,SCHEME=https LENGTH=60,wan,1,train,train,slowhttptest,X,https
+sess_b03,BENIGN,benign/capture_benign.sh,60 4,,slow,0,train,train,benign,single,mixed
+sess_bf03,BRUTE_FORCE,attacks/brute_force.sh,,SERVICE=ftp TOOL=medusa,slow,0,train,train,medusa,medusa-ftp,ftp
+sess_http03,HTTP_FLOOD,attacks/http_flood.sh,ab,SCHEME=http URL_PATH=/ DURATION=30 SOURCES=1,slow,1,train,train,ab,ab-http,http
+sess_scan03,PORT_SCAN,attacks/port_scan.sh,,SCANNER=nmap STYPE=-sU TIMING=4 TARGET_MODE=single,slow,1,train,train,nmap,nmap-sU,udp
+sess_slow03,SLOW_DOS,attacks/slow_dos.sh,H,SCHEME=https LENGTH=60,slow,1,train,train,slowhttptest,H,https
+sess_b04,BENIGN,benign/capture_benign_multi.sh,40 1,,lan,0,train,train,benign,multi,mixed
+sess_bf04,BRUTE_FORCE,attacks/brute_force.sh,,SERVICE=ssh TOOL=medusa,wan,1,train,train,medusa,medusa-ssh,ssh
+sess_http04,HTTP_FLOOD,attacks/http_flood.sh,wrk,SCHEME=https URL_PATH=/index.html?q=RAND DURATION=30 SOURCES=3,lan,0,train,train,wrk,wrk-ddos-https,https
+sess_scan04,PORT_SCAN,attacks/port_scan.sh,,SCANNER=nmap STYPE=-sS TIMING=5 TARGET_MODE=single,wan,0,calibration,calibration,nmap,nmap-sS,tcp
+sess_slow04,SLOW_DOS,attacks/slow_dos.sh,H,SCHEME=http LENGTH=60,wan,0,calibration,calibration,slowhttptest,H,http
+sess_b05,BENIGN,benign/capture_benign.sh,60 4,,wan,0,calibration,calibration,benign,single,mixed
+sess_bf05,BRUTE_FORCE,attacks/brute_force.sh,,SERVICE=ftp TOOL=patator,lan,1,train,train,patator,patator-ftp,ftp
+sess_http05,HTTP_FLOOD,attacks/http_flood.sh,wrk,SCHEME=http URL_PATH=/ DURATION=30 SOURCES=1,wan,1,calibration,calibration,wrk,wrk-http,http
+sess_scan05,PORT_SCAN,attacks/port_scan.sh,,SCANNER=nmap STYPE=-sT TIMING=4 TARGET_MODE=single,slow,1,test,test-seen,nmap,nmap-sT,tcp
+sess_slow05,SLOW_DOS,attacks/slow_dos.sh,X,SCHEME=http LENGTH=60,slow,0,test,test-seen,slowhttptest,X,http
+sess_b06,BENIGN,benign/capture_benign_multi.sh,40 1,,slow,0,calibration,calibration,benign,multi,mixed
+sess_bf06,BRUTE_FORCE,attacks/brute_force.sh,,SERVICE=postgres TOOL=patator,slow,0,calibration,calibration,patator,patator-postgres,postgres
+sess_http06,HTTP_FLOOD,attacks/http_flood.sh,curl-new,SCHEME=https URL_PATH=/index.html?q=RAND DURATION=30 SOURCES=1,slow,0,test,test-seen,curl-new,curl-new-https,https
+sess_scan06,PORT_SCAN,attacks/port_scan.sh,,SCANNER=masscan RATE=2000 PORTS=1-10000 TARGET_MODE=single,lan,0,test,test-unseen,masscan,masscan,tcp
+sess_slow06,SLOW_DOS,attacks/slow_dos.sh,B,SCHEME=http LENGTH=60,lan,1,test,test-unseen,slowhttptest,B,http
+sess_b07,BENIGN,benign/capture_benign_multi.sh,40 1,,wan,0,test,test,benign,multi,mixed
+sess_bf07,BRUTE_FORCE,attacks/brute_force.sh,,SERVICE=ftp TOOL=hydra,wan,0,test,test-seen,hydra,hydra-ftp,ftp
+sess_http07,HTTP_FLOOD,attacks/http_flood.sh,siege,SCHEME=http URL_PATH=/ DURATION=30 SOURCES=1,lan,1,test,test-unseen,siege,siege-http,http
+sess_scan07,PORT_SCAN,attacks/port_scan.sh,,SCANNER=nmap STYPE=-sX TIMING=4 TARGET_MODE=single,wan,1,test,test-unseen,nmap,nmap-sX,tcp
+sess_l4_01,L4_FLOOD,attacks/l4_flood.sh,syn,,wan,0,test,unseen-class,hping3,syn,tcp
+sess_b08,BENIGN,benign/capture_benign.sh,60 4,,slow,0,test,test,benign,single,mixed
+sess_bf08,BRUTE_FORCE,attacks/brute_force.sh,,SERVICE=ssh TOOL=ncrack,lan,1,test,test-unseen,ncrack,ncrack-ssh,ssh
+sess_http08,HTTP_FLOOD,attacks/http_flood.sh,h2load,SCHEME=https URL_PATH=/ DURATION=30 SOURCES=1,wan,0,test,test-unseen,h2load,h2load-https,https
+sess_l4_02,L4_FLOOD,attacks/l4_flood.sh,udp,,lan,1,test,unseen-class,hping3,udp,udp
+sess_hb01,HEARTBLEED,attacks/heartbleed.sh,,,lan,0,test,unseen-class,nmap-nse,ssl-heartbleed,tls
+sess_hb02,HEARTBLEED,attacks/heartbleed.sh,,,wan,1,test,unseen-class,nmap-nse,ssl-heartbleed,tls
