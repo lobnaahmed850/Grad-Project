@@ -248,6 +248,16 @@ services:
   victim-tls:
     image: vulnerables/cve-2014-0160
     hostname: victim-tls
+    # The stock image needs two things its /main.sh never does:
+    #   1. A route back to the client LANs. Without it victim-tls can't deliver its SYN-ACK
+    #      to attackers on 10.10.1/3/4.0/24, so 443 shows up as "filtered". NET_ADMIN lets
+    #      it add the same 10.10.0.0/16-via-r1 route the other servers get in host_start.sh.
+    #   2. The SSL vhost enabled. mod_ssl and the default-ssl site (SSLEngine on, snakeoil
+    #      cert) ship in the image but default-ssl is not in sites-enabled, so 443 serves
+    #      plain HTTP and there is no TLS heartbeat to exploit. a2ensite fixes that.
+    # Then exec the original entrypoint (Apache). /bin/sh, not bash, on this old-glibc image.
+    cap_add: [NET_ADMIN]
+    entrypoint: ["/bin/sh", "-c", "ip route replace 10.10.0.0/16 via 10.10.10.2 && a2ensite default-ssl && exec /main.sh"]
     networks:
       servers: {ipv4_address: 10.10.10.30}
     
