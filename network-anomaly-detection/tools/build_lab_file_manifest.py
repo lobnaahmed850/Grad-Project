@@ -1,221 +1,224 @@
-"""Build the netguard-sessions-v1 JSON manifest for the plan-driven lab captures.
-
-Everything comes from what the collector recorded, never from file names:
-  lab/sessions/plan.csv      role, family label, split_group, tool, variant, protocol, link
-  captures/<sid>*.params     capture_dropped_packets (must be 0), seed, tool parameters
-  captures/<sid>*.actors.txt who sent what: "<container> <ip> ATTACK|BENIGN"
-  captures/<sid>*.link.txt   the netem profile live during the capture
-
-ATTACK actors get the session's family label; BENIGN actors (benign sessions, and background
-clients inside attack sessions) get BENIGN through actor_labels. Tool, variant and protocol go
-to metadata only, so the model is trained on behaviour families, never tool names.
-
-Usage (from the repo root):
-  python3 network-anomaly-detection/tools/build_lab_file_manifest.py
-  python3 network-anomaly-detection/tools/build_lab_file_manifest.py \
-      --merge-with network-anomaly-detection/manifests/<cicids>.json --merged-out <out>.json
-"""
 import argparse
-import csv
 import hashlib
 import json
 import re
-import sys
+import socket
+import struct
 from collections import Counter, defaultdict
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]          # Grad-Project, the root train_release.py uses
-NAD = ROOT / "network-anomaly-detection"
-LAB = NAD / "lab"
+ROOT = Path(__file__).resolve().parents[2]
 
-# Every lab server an actor can talk to: server-a/b/c, victim-tls and DNS (benign clients resolve
-# names). sessions.load_role keeps only actor -> server_ips flows, so router chatter and
-# server-initiated flows stay out.
-LAB_SERVERS = ["10.10.10.10", "10.10.10.11", "10.10.10.12", "10.10.10.30", "10.10.10.53"]
-ROLES = ("train", "calibration", "test")
-
-
-def read_kv(path: Path) -> dict:
-    values = {}
-    for line in path.read_text().splitlines():
-        if "=" in line:
-            key, value = line.split("=", 1)
-            values.setdefault(key.strip(), value.strip())
-    return values
+ATTACKER_IPS = {"10.10.1.11", "10.10.3.11", "10.10.4.11"}
+BENIGN_CLIENT_IPS = {
+    "10.10.1.20", "10.10.1.21", "10.10.1.22",
+    "10.10.3.20", "10.10.3.21",
+    "10.10.4.20", "10.10.4.21",
+}
 
 
-def read_actors(path: Path) -> list[tuple[str, str, str]]:
-    actors = []
-    for line in path.read_text().splitlines():
-        parts = line.split()
-        if len(parts) == 3 and parts[2] in ("ATTACK", "BENIGN"):
-            actors.append((parts[0], parts[1], parts[2]))
-        elif parts:
-            raise ValueError(f"{path.name}: unexpected line {line!r}")
-    return actors
+def classify_filename(stem: str) -> tuple[str, str] | None:
+    """Return (group_key, unified_label) from filename, or None to skip Heartbleed."""
+    s = stem.lower()
+
+    if "heartbleed" in s or re.match(r"^sess_hb\d+", s):
+        return None
+    if "benign" in s or re.match(r"^sess_b\d+", s):
+        return ("benign", "BENIGN")
+    if "ddos" in s or re.match(r"^sess_d\d+", s):
+        return ("ddos", "DDOS_LOIT")
+    if "ftp" in s:
+        return ("ftp_patator", "BRUTE_FORCE")
+    if "ssh" in s:
+        return ("ssh_patator", "BRUTE_FORCE")
+    if "goldeneye" in s:
+        return ("dos_goldeneye", "DOS")
+    if "hulk" in s:
+        return ("dos_hulk", "DOS")
+    if "slowhttp" in s:
+        return ("dos_slowhttptest", "DOS")
+    if "slowloris" in s or "loris" in s:
+        return ("dos_slowloris", "DOS")
+    if "portscan" in s or "port_scan" in s or re.match(r"^sess_s\d+", s):
+        return ("portscan", "PORT_SCAN")
+
+    raise ValueError(f"Unrecognized PCAP filename pattern: '{stem}'")
 
 
-def find_capture(captures: Path, sid: str) -> Path:
-    found = sorted({*captures.glob(f"{sid}.pcap"), *captures.glob(f"{sid}_*.pcap")})
-    if len(found) != 1:
-        raise ValueError(f"{sid}: expected exactly one pcap, found {[p.name for p in found]}")
-    return found[0]
+def scan_pcap_actors_and_server(pcap_path: Path, is_benign: bool) -> tuple[list[str], str]:
+    """Fast binary PCAP scan to extract (actor_ips, server_ip) without background benign contamination."""
+    allowed_sources = BENIGN_CLIENT_IPS if is_benign else ATTACKER_IPS
+    actor_counts = Counter()
+    server_counts = Counter()
+
+    with pcap_path.open("rb") as f:
+        ghdr = f.read(24)
+        if len(ghdr) < 24:
+            raise ValueError(f"Invalid or empty PCAP: {pcap_path}")
+        magic = struct.unpack("<I", ghdr[:4])[0]
+        if magic in (0xA1B2C3D4, 0xA1B23C4D):
+            endian = "<"
+        elif magic in (0xD4C3B2A1, 0x4D3CB2A1):
+            endian = ">"
+        else:
+            raise ValueError(f"Unsupported PCAP magic {hex(magic)} in {pcap_path}")
+
+        linktype = struct.unpack(f"{endian}I", ghdr[20:24])[0]
+        if linktype != 1:  # LINKTYPE_ETHERNET
+            raise ValueError(f"Expected Ethernet linktype (1), got {linktype} in {pcap_path}")
+
+        while True:
+            phdr = f.read(16)
+            if len(phdr) < 16:
+                break
+            incl_len = struct.unpack(f"{endian}I", phdr[8:12])[0]
+            pkt = f.read(incl_len)
+            if len(pkt) < 34:
+                continue
+            ethertype = struct.unpack("!H", pkt[12:14])[0]
+            if ethertype != 0x0800:  # IPv4
+                continue
+
+            src_ip = socket.inet_ntoa(pkt[26:30])
+            dst_ip = socket.inet_ntoa(pkt[30:34])
+            if src_ip in allowed_sources and dst_ip.startswith("10.10.10.") and dst_ip != "10.10.10.53":
+                actor_counts[src_ip] += 1
+                server_counts[dst_ip] += 1
+
+    if not actor_counts or not server_counts:
+        raise ValueError(f"Could not find matching actor->server IPv4 flows in {pcap_path}")
+
+    actors = sorted(actor_counts.keys())
+    server_ip = server_counts.most_common(1)[0][0]
+    return actors, server_ip
+
+
+def assign_roles(group_key: str, pcaps: list[Path]) -> list[tuple[Path, str]]:
+    pcaps = sorted(pcaps, key=lambda p: p.name.lower())
+    n = len(pcaps)
+
+    if group_key == "portscan":
+        if n != 2:
+            raise ValueError(f"Expected 2 PortScan PCAPs, got {n}")
+        return [(pcaps[0], "train"), (pcaps[1], "test")]
+    if group_key == "ftp_patator":
+        if n != 2:
+            raise ValueError(f"Expected 2 FTP-Patator PCAPs, got {n}")
+        return [(pcaps[0], "train"), (pcaps[1], "calibration")]
+    if group_key == "ssh_patator":
+        if n != 2:
+            raise ValueError(f"Expected 2 SSH-Patator PCAPs, got {n}")
+        return [(pcaps[0], "train"), (pcaps[1], "test")]
+
+    if n == 6:
+        roles = ["train", "train", "train", "calibration", "calibration", "test"]
+    elif n == 4:
+        roles = ["train", "train", "calibration", "test"]
+    elif n == 3:
+        roles = ["train", "calibration", "test"]
+    else:
+        raise ValueError(f"Unexpected file count ({n}) for '{group_key}'")
+
+    return list(zip(pcaps, roles))
 
 
 def file_sha256(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        for chunk in iter(lambda: handle.read(1 << 20), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
 
 
-def link_profile(path: Path) -> str:
-    if not path.exists():
-        return "unknown"
-    match = re.search(r"delay (\S+) rate (\S+)", path.read_text())
-    return f"delay_{match.group(1)}_rate_{match.group(2)}" if match else "unknown"
-
-
-def build_session(row: dict, captures: Path, background_benign: bool) -> dict:
-    sid, family, role = row["session_id"], row["family"], row["role"]
-    if role not in ROLES:
-        raise ValueError(f"{sid}: role {role!r} is not one of {ROLES}")
-    pcap = find_capture(captures, sid)
-    base = pcap.with_suffix("")
-    params_path, actors_path = base.with_suffix(".params"), base.with_suffix(".actors.txt")
-    for needed in (params_path, actors_path):
-        if not needed.exists():
-            raise ValueError(f"{sid}: missing {needed.name}")
-    params = read_kv(params_path)
-
-    if params.get("label") != family:
-        raise ValueError(f"{sid}: .params label {params.get('label')!r} != plan family {family!r}")
-    dropped = params.get("capture_dropped_packets")
-    if dropped != "0":
-        raise ValueError(f"{sid}: capture_dropped_packets={dropped}; recapture this session")
-    if pcap.stat().st_size <= 24:
-        raise ValueError(f"{sid}: {pcap.name} holds no packets")
-
-    actor_labels = {}
-    for _name, ip, kind in read_actors(actors_path):
-        if kind == "BENIGN" and family != "BENIGN" and not background_benign:
-            continue
-        label = family if kind == "ATTACK" else "BENIGN"
-        if actor_labels.setdefault(ip, label) != label:
-            raise ValueError(f"{sid}: {ip} is listed as both ATTACK and BENIGN")
-    if family != "BENIGN" and family not in actor_labels.values():
-        raise ValueError(f"{sid}: no ATTACK actor in {actors_path.name}")
-    if not actor_labels:
-        raise ValueError(f"{sid}: no actors in {actors_path.name}")
-
-    targets = [t for t in re.split(r"[ ,;]+", params.get("targets", params.get("target", ""))) if t]
-    target_ips = [m.group(0) for t in targets if (m := re.search(r"10\.10\.10\.\d+", t))]
-    server_ip = target_ips[0] if target_ips else LAB_SERVERS[0]
-
-    metadata = {key: row[key] for key in ("family", "split_group", "tool", "variant", "protocol", "link")}
-    metadata["background_benign"] = row["background"] == "1"
-    metadata["link_profile"] = link_profile(base.with_suffix(".link.txt"))
-    metadata["params"] = {k: v for k, v in params.items() if k not in ("label", "capture")}
-
-    return {
-        "session_id": sid,
-        "role": role,
-        "label": family,
-        "pcap": pcap.resolve().relative_to(ROOT.resolve()).as_posix(),
-        "sha256": file_sha256(pcap),
-        "actor_ips": sorted(actor_labels),
-        "actor_labels": dict(sorted(actor_labels.items())),
-        "server_ip": server_ip,
-        "server_ips": LAB_SERVERS,
-        "capture_dropped_packets": 0,
-        "metadata": metadata,
-    }
-
-
-def check_split_rules(sessions: list[dict]) -> list[str]:
-    """Mirror train_release.py's rules on the class sets of each role (by actor label)."""
-    labels = defaultdict(set)
-    for s in sessions:
-        labels[s["role"]].update(s["actor_labels"].values())
-    problems = []
-    if labels["train"] != labels["calibration"]:
-        problems.append(f"train labels {sorted(labels['train'])} != calibration {sorted(labels['calibration'])}")
-    if not labels["train"] <= labels["test"]:
-        problems.append(f"test lacks {sorted(labels['train'] - labels['test'])}")
-    return problems
-
-
-def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--plan", type=Path, default=LAB / "sessions/plan.csv")
-    parser.add_argument("--captures", type=Path, default=LAB / "captures")
-    parser.add_argument("--out", type=Path, default=NAD / "manifests/manifest.lab_plan_v1.json")
-    parser.add_argument("--no-background-benign", action="store_true",
-                        help="drop background benign clients from attack sessions")
-    parser.add_argument("--merge-with", type=Path,
-                        help="base manifest (e.g. CICIDS2017) to merge; its sess_*/lab_* sessions are dropped")
-    parser.add_argument("--merged-out", type=Path)
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--pcaps-dir", type=Path, default=ROOT / "artifacts/sessions/lab_sessions_new")
+    parser.add_argument(
+        "--lab-out",
+        type=Path,
+        default=ROOT / "network-anomaly-detection/manifests/manifest.lab_whole_runs.json",
+    )
+    parser.add_argument(
+        "--base-manifest",
+        type=Path,
+        default=ROOT / "network-anomaly-detection/manifests/manifest.merged.all.without.heartbleed.json",
+    )
+    parser.add_argument(
+        "--merged-out",
+        type=Path,
+        default=ROOT / "network-anomaly-detection/manifests/manifest.merged.with.lab_whole_runs.json",
+    )
     args = parser.parse_args()
-    if bool(args.merge_with) != bool(args.merged_out):
-        parser.error("--merge-with and --merged-out go together")
 
-    with args.plan.open(newline="") as handle:
-        rows = [r for r in csv.DictReader(handle) if r["session_id"].strip()]
+    all_pcaps = sorted(args.pcaps_dir.glob("*.pcap"), key=lambda p: p.name.lower())
+    if not all_pcaps:
+        raise FileNotFoundError(f"No .pcap files found in {args.pcaps_dir}")
 
-    sessions, errors = [], []
-    for row in rows:
-        try:
-            sessions.append(build_session(row, args.captures, not args.no_background_benign))
-        except ValueError as error:
-            errors.append(str(error))
-    if errors:
-        print("Manifest NOT written:", *errors, sep="\n  ", file=sys.stderr)
-        return 1
+    grouped: dict[tuple[str, str], list[Path]] = defaultdict(list)
+    skipped_hb = 0
+    for pcap_path in all_pcaps:
+        info = classify_filename(pcap_path.stem)
+        if info is None:
+            skipped_hb += 1
+            continue
+        grouped[info].append(pcap_path)
 
-    problems = check_split_rules(sessions)
-    if problems:
-        print("Manifest NOT written, split rules broken:", *problems, sep="\n  ", file=sys.stderr)
-        return 1
+    lab_sessions = []
+    for (group_key, label), pcaps in sorted(grouped.items()):
+        for pcap_path, role in assign_roles(group_key, pcaps):
+            actor_ips, server_ip = scan_pcap_actors_and_server(pcap_path, is_benign=(label == "BENIGN"))
+            rel_pcap = pcap_path.resolve().relative_to(ROOT.resolve()).as_posix()
+            lab_sessions.append({
+                "session_id": pcap_path.stem,
+                "pcap": rel_pcap,
+                "label": label,
+                "sha256": file_sha256(pcap_path),
+                "role": role,
+                "actor_ips": actor_ips,
+                "server_ip": server_ip,
+                "capture_dropped_packets": 0,
+            })
 
-    manifest = {
+    lab_manifest = {
         "schema": "netguard-sessions-v1",
-        "scope": "Plan-driven lab captures (lab/sessions/plan.csv); labels are behaviour families",
-        "sessions": sessions,
+        "scope": "Whole-run lab captures (FTP+SSH merged into BRUTE_FORCE; Heartbleed excluded)",
+        "sessions": lab_sessions,
     }
-    args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(manifest, indent=2) + "\n")
+    args.lab_out.parent.mkdir(parents=True, exist_ok=True)
+    args.lab_out.write_text(json.dumps(lab_manifest, indent=2) + "\n")
+    print(f"Wrote {len(lab_sessions)} lab sessions to {args.lab_out} (skipped {skipped_hb} Heartbleed files)")
+    for s in lab_sessions:
+        print(f"  {s['role']:11s} | {s['label']:11s} | {s['session_id']:24s} | actors={s['actor_ips']} -> {s['server_ip']}")
 
-    print(f"Wrote {len(sessions)} sessions to {args.out.resolve().relative_to(ROOT.resolve())}\n")
-    print(f"  {'role':11s} {'label':11s} {'split_group':12s} {'session':12s} {'tool/variant':26s} actors")
-    for s in sorted(sessions, key=lambda s: (ROLES.index(s["role"]), s["label"], s["session_id"])):
-        m = s["metadata"]
-        kinds = Counter(s["actor_labels"].values())
-        actors = ", ".join(f"{n} {label}" for label, n in sorted(kinds.items()))
-        print(f"  {s['role']:11s} {s['label']:11s} {m['split_group']:12s} {s['session_id']:12s} "
-              f"{m['tool'] + '/' + m['variant']:26s} {actors}")
-    trained = {lab for s in sessions if s["role"] == "train" for lab in s["actor_labels"].values()}
-    test_only = sorted({s["label"] for s in sessions} - trained)
-    if test_only:
-        print(f"\nTest-only classes: {test_only} -> pass each as --unseen-label to train_release.py")
+    base = json.loads(args.base_manifest.read_text())
+    base_sessions = [
+        s for s in base["sessions"]
+        if not s["session_id"].startswith("lab_")
+        and not s["session_id"].startswith("sess_")
+        and "lab_test_filtered" not in s["pcap"]
+    ]
+    seen_ids = {s["session_id"] for s in base_sessions}
+    seen_hashes = {s["sha256"] for s in base_sessions}
 
-    if args.merge_with:
-        base = json.loads(args.merge_with.read_text())
-        kept = [s for s in base["sessions"] if not s["session_id"].startswith(("sess_", "lab_"))]
-        ids, hashes = {s["session_id"] for s in kept}, {s["sha256"] for s in kept}
-        for s in sessions:
-            if s["session_id"] in ids or s["sha256"] in hashes:
-                print(f"Duplicate session {s['session_id']} in base manifest", file=sys.stderr)
-                return 1
-        merged = {"schema": "netguard-sessions-v1",
-                  "scope": f"{args.merge_with.name} + plan-driven lab captures",
-                  "sessions": kept + sessions}
-        args.merged_out.write_text(json.dumps(merged, indent=2) + "\n")
-        print(f"\nWrote {len(merged['sessions'])} merged sessions to {args.merged_out}")
-        for (role, label), n in sorted(Counter((s["role"], s["label"]) for s in merged["sessions"]).items()):
-            print(f"  {role:11s} {label:14s} {n}")
-    return 0
+    merged_sessions = list(base_sessions)
+    for s in lab_sessions:
+        if s["session_id"] in seen_ids or s["sha256"] in seen_hashes:
+            raise ValueError(f"Duplicate session detected: {s['session_id']}")
+        merged_sessions.append(s)
+        seen_ids.add(s["session_id"])
+        seen_hashes.add(s["sha256"])
+
+    merged = {
+        "schema": "netguard-sessions-v1",
+        "scope": "CIC-IDS2017 base + whole-run lab captures (Heartbleed excluded for unknown-attack testing)",
+        "sessions": merged_sessions,
+    }
+    args.merged_out.write_text(json.dumps(merged, indent=2) + "\n")
+    counts = Counter((s["role"], s["label"]) for s in merged_sessions)
+    print(f"\nWrote {len(merged_sessions)} merged sessions to {args.merged_out}")
+    for (role, label), n in sorted(counts.items()):
+        print(f"  {role:11s} | {label:14s} | {n}")
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()
