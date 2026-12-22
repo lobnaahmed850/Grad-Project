@@ -41,12 +41,14 @@ init_capture() {
 }
 
 start_capture() {
+  # -B 262144: 256 MB kernel ring and buffered writes (no -U), so floods of ~50k packets/s are
+  # not dropped before tcpdump can write them.
   # -s0: save whole packets. A truncated snapshot makes the flow decoder drop every packet
   # larger than the snapshot, leaving only header-only packets in the features.
   : > "captures/$1.actors.txt"
   # tcpdump's stderr goes to <name>.tcpdump.log: on exit it prints how many packets the kernel
   # dropped, which stop_capture saves into <name>.params as capture_dropped_packets.
-  $compose exec -d -T capture sh -c "exec tcpdump -i '$iface' -U -s0 -w '/captures/$1.pcap' '$filter' 2> '/captures/$1.tcpdump.log'"
+  $compose exec -d -T capture sh -c "exec tcpdump -i '$iface' -B 262144 -s0 -w '/captures/$1.pcap' '$filter' 2> '/captures/$1.tcpdump.log'"
   if [ -n "${attacker:-}" ]; then
     register_actor "captures/$1.actors.txt" "$attacker" ATTACK
   fi

@@ -39,7 +39,7 @@ else
   pick ports 1-1000 1-5000 1-10000; ports="${PORTS:-$ports}"
   param tool masscan; param rate "$rate"; param ports "$ports"
   param target_mode "$target_mode"; param targets "$targets"
-  cmd="timeout 240 masscan -p$ports --rate $rate --wait 3 --router-ip \$GATEWAY $targets"
+  cmd="timeout 240 masscan -p$ports --rate $rate --wait 3 --interface eth0 --router-ip \$GATEWAY $targets"
 fi
 
 echo "== PortScan: $cmd =="
