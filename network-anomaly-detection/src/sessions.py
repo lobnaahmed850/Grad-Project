@@ -52,7 +52,10 @@ def load_role(manifest, role, root, config):
         frame = replay_capture(Path(root) / session["pcap"], config)
         if frame.empty:
             raise ValueError(f"No flows in {session['session_id']}")
-        keep = frame["source ip"].isin(session["actor_ips"]) & frame["destination ip"].eq(session["server_ip"])
+        # server_ips (optional list) lets one session keep actor flows to several servers, e.g. benign
+        # clients that use web, files and DNS; older manifests give a single server_ip.
+        servers = session.get("server_ips") or [session["server_ip"]]
+        keep = frame["source ip"].isin(session["actor_ips"]) & frame["destination ip"].isin(servers)
         excluded[session["session_id"]] = int((~keep).sum())
         frame = frame[keep].copy()
         if frame.empty:

@@ -1,0 +1,1968 @@
+{
+  "schema": "netguard-sessions-v1",
+  "scope": "Plan-driven lab captures (lab/sessions/plan.csv); labels are behaviour families",
+  "sessions": [
+    {
+      "session_id": "sess_b01",
+      "role": "train",
+      "label": "BENIGN",
+      "pcap": "network-anomaly-detection/lab/captures/sess_b01.pcap",
+      "sha256": "1368b8d743878226619684d5c3bcc32ad869507f6990220bc4a3023e541b4e29",
+      "actor_ips": [
+        "10.10.1.20",
+        "10.10.1.21",
+        "10.10.3.21",
+        "10.10.4.21"
+      ],
+      "actor_labels": {
+        "10.10.1.20": "BENIGN",
+        "10.10.1.21": "BENIGN",
+        "10.10.3.21": "BENIGN",
+        "10.10.4.21": "BENIGN"
+      },
+      "server_ip": "10.10.10.10",
+      "server_ips": [
+        "10.10.10.10",
+        "10.10.10.11",
+        "10.10.10.12",
+        "10.10.10.30",
+        "10.10.10.53"
+      ],
+      "capture_dropped_packets": 0,
+      "metadata": {
+        "family": "BENIGN",
+        "split_group": "train",
+        "tool": "benign",
+        "variant": "single",
+        "protocol": "mixed",
+        "link": "lan",
+        "background_benign": false,
+        "link_profile": "delay_250us_rate_100Mbit",
+        "params": {
+          "seed": "30711",
+          "background": "0",
+          "finished": "2026-12-21T23:41:33Z",
+          "capture_dropped_packets": "0",
+          "capture_dropped_by_interface": "0"
+        }
+      }
+    },
+    {
+      "session_id": "sess_bf01",
+      "role": "train",
+      "label": "BRUTE_FORCE",
+      "pcap": "network-anomaly-detection/lab/captures/sess_bf01_brute_ssh.pcap",
+      "sha256": "4c1d3dfca9f28d18cb2ed54be057f6405363137d042e184472e04ee742a1a88c",
+      "actor_ips": [
+        "10.10.3.11"
+      ],
+      "actor_labels": {
+        "10.10.3.11": "BRUTE_FORCE"
+      },
+      "server_ip": "10.10.10.12",
+      "server_ips": [
+        "10.10.10.10",
+        "10.10.10.11",
+        "10.10.10.12",
+        "10.10.10.30",
+        "10.10.10.53"
+      ],
+      "capture_dropped_packets": 0,
+      "metadata": {
+        "family": "BRUTE_FORCE",
+        "split_group": "train",
+        "tool": "hydra",
+        "variant": "hydra-ssh",
+        "protocol": "ssh",
+        "link": "lan",
+        "background_benign": false,
+        "link_profile": "delay_250us_rate_100Mbit",
+        "params": {
+          "seed": "22255",
+          "background": "0",
+          "finished": "2026-12-21T23:45:39Z",
+          "service": "ssh",
+          "target": "10.10.10.12:22",
+          "tool": "hydra",
+          "pattern": "single",
+          "users": "1",
+          "passwords": "241",
+          "tasks": "10",
+          "real_credential": "yes",
+          "capture_dropped_packets": "0",
+          "capture_dropped_by_interface": "0"
+        }
+      }
+    },
+    {
+      "session_id": "sess_http01",
+      "role": "train",
+      "label": "HTTP_FLOOD",
+      "pcap": "network-anomaly-detection/lab/captures/sess_http01_httpflood_curl-new.pcap",
+      "sha256": "15266daa3bed8ee42c09b65aebf3695c3c47040a9740ea0677185b7b511e15ea",
+      "actor_ips": [
+        "10.10.1.21",
+        "10.10.3.20",
+        "10.10.3.21",
+        "10.10.4.11"
+      ],
+      "actor_labels": {
+        "10.10.1.21": "BENIGN",
+        "10.10.3.20": "BENIGN",
+        "10.10.3.21": "BENIGN",
+        "10.10.4.11": "HTTP_FLOOD"
+      },
+      "server_ip": "10.10.10.10",
+      "server_ips": [
+        "10.10.10.10",
+        "10.10.10.11",
+        "10.10.10.12",
+        "10.10.10.30",
+        "10.10.10.53"
+      ],
+      "capture_dropped_packets": 0,
+      "metadata": {
+        "family": "HTTP_FLOOD",
+        "split_group": "train",
+        "tool": "curl-new",
+        "variant": "curl-new-http",
+        "protocol": "http",
+        "link": "lan",
+        "background_benign": true,
+        "link_profile": "delay_250us_rate_100Mbit",
+        "params": {
+          "seed": "3834",
+          "background": "1",
+          "finished": "2026-12-21T23:47:25Z",
+          "tool": "curl-new",
+          "url": "http://10.10.10.11/",
+          "concurrency_per_source": "17",
+          "duration_s": "30",
+          "sources": "attacker-c",
+          "capture_dropped_packets": "0",
+          "capture_dropped_by_interface": "0"
+        }
+      }
+    },
+    {
+      "session_id": "sess_scan01",
+      "role": "train",
+      "label": "PORT_SCAN",
+      "pcap": "network-anomaly-detection/lab/captures/sess_scan01_scan.pcap",
+      "sha256": "5eab4f8b25765a5563fcfcf76535b67a3722a439d23daa0c8bcc6259c1e43894",
+      "actor_ips": [
+        "10.10.1.20",
+        "10.10.1.21",
+        "10.10.3.20",
+        "10.10.4.11"
+      ],
+      "actor_labels": {
+        "10.10.1.20": "BENIGN",
+        "10.10.1.21": "BENIGN",
+        "10.10.3.20": "BENIGN",
+        "10.10.4.11": "PORT_SCAN"
+      },
+      "server_ip": "10.10.10.12",
+      "server_ips": [
+        "10.10.10.10",
+        "10.10.10.11",
+        "10.10.10.12",
+        "10.10.10.30",
+        "10.10.10.53"
+      ],
+      "capture_dropped_packets": 0,
+      "metadata": {
+        "family": "PORT_SCAN",
+        "split_group": "train",
+        "tool": "nmap",
+        "variant": "nmap-sS",
+        "protocol": "tcp",
+        "link": "lan",
+        "background_benign": true,
+        "link_profile": "delay_250us_rate_100Mbit",
+        "params": {
+          "seed": "27612",
+          "background": "1",
+          "finished": "2026-12-21T23:48:40Z",
+          "tool": "nmap",
+          "scan_type": "-sS",
+          "timing": "T4",
+          "ports": "--top-ports 1000",
+          "target_mode": "single",
+          "targets": "10.10.10.12",
+          "capture_dropped_packets": "0",
+          "capture_dropped_by_interface": "0"
+        }
+      }
+    },
+    {
+      "session_id": "sess_slow01",
+      "role": "train",
+      "label": "SLOW_DOS",
+      "pcap": "network-anomaly-detection/lab/captures/sess_slow01_slowdos_H.pcap",
+      "sha256": "7622dfef043aa6f19a55a62669db5784d79a49ade81001f4b2a0bb7083014dd7",
+      "actor_ips": [
+        "10.10.1.11"
+      ],
+      "actor_labels": {
+        "10.10.1.11": "SLOW_DOS"
+      },
+      "server_ip": "10.10.10.11",
+      "server_ips": [
+        "10.10.10.10",
+        "10.10.10.11",
+        "10.10.10.12",
+        "10.10.10.30",
+        "10.10.10.53"
+      ],
+      "capture_dropped_packets": 0,
+      "metadata": {
+        "family": "SLOW_DOS",
+        "split_group": "train",
+        "tool": "slowhttptest",
+        "variant": "H",
+        "protocol": "http",
+        "link": "lan",
+        "background_benign": false,
+        "link_profile": "delay_250us_rate_100Mbit",
+        "params": {
+          "seed": "29612",
+          "background": "0",
+          "finished": "2026-12-21T23:50:24Z",
+          "mode": "H",
+          "target": "http://10.10.10.11",
+          "connections": "536",
+          "conn_rate": "36",
+          "interval_s": "6",
+          "length_s": "60",
+          "capture_dropped_packets": "0",
+          "capture_dropped_by_interface": "0"
+        }
+      }
+    },
+    {
+      "session_id": "sess_b02",
+      "role": "train",
+      "label": "BENIGN",
+      "pcap": "network-anomaly-detection/lab/captures/sess_b02.pcap",
+      "sha256": "e5d21372bffbc1c48dffc7f5805e027d63e05f065f1972e55e5f74cb2477109d",
+      "actor_ips": [
+        "10.10.1.22",
+        "10.10.3.20",
+        "10.10.3.21",
+        "10.10.4.21"
+      ],
+      "actor_labels": {
+        "10.10.1.22": "BENIGN",
+        "10.10.3.20": "BENIGN",
+        "10.10.3.21": "BENIGN",
+        "10.10.4.21": "BENIGN"
+      },
+      "server_ip": "10.10.10.10",
+      "server_ips": [
+        "10.10.10.10",
+        "10.10.10.11",
+        "10.10.10.12",
+        "10.10.10.30",
+        "10.10.10.53"
+      ],
+      "capture_dropped_packets": 0,
+      "metadata": {
+        "family": "BENIGN",
+        "split_group": "train",
+        "tool": "benign",
+        "variant": "single",
+        "protocol": "mixed",
+        "link": "wan",
+        "background_benign": false,
+        "link_profile": "delay_2ms_rate_50Mbit",
+        "params": {
+          "seed": "25334",
+          "background": "0",
+          "finished": "2026-12-22T00:06:34Z",
+          "capture_dropped_packets": "0",
+          "capture_dropped_by_interface": "0"
+        }
+      }
+    },
+    {
+      "session_id": "sess_bf02",
+      "role": "train",
+      "label": "BRUTE_FORCE",
+      "pcap": "network-anomaly-detection/lab/captures/sess_bf02_brute_postgres.pcap",
+      "sha256": "6bec256f7aa35f51b29307b4c39b7c1ddbfabb807fddcf819164c5aedf0f20b7",
+      "actor_ips": [
+        "10.10.1.21",
+        "10.10.3.20",
+        "10.10.4.11",
+        "10.10.4.20"
+      ],
+      "actor_labels": {
+        "10.10.1.21": "BENIGN",
+        "10.10.3.20": "BENIGN",
+        "10.10.4.11": "BRUTE_FORCE",
+        "10.10.4.20": "BENIGN"
+      },
+      "server_ip": "10.10.10.12",
+      "server_ips": [
+        "10.10.10.10",
+        "10.10.10.11",
+        "10.10.10.12",
+        "10.10.10.30",
+        "10.10.10.53"
+      ],
+      "capture_dropped_packets": 0,
+      "metadata": {
+        "family": "BRUTE_FORCE",
+        "split_group": "train",
+        "tool": "hydra",
+        "variant": "hydra-postgres",
+        "protocol": "postgres",
+        "link": "wan",
+        "background_benign": true,
+        "link_profile": "delay_2ms_rate_50Mbit",
+        "params": {
+          "seed": "18938",
+          "background": "1",
+          "finished": "2026-12-22T00:07:45Z",
+          "service": "postgres",
+          "target": "10.10.10.12:5432",
+          "tool": "hydra",
+          "pattern": "single",
+          "users": "1",
+          "passwords": "119",
+          "tasks": "4",
+          "real_credential": "yes",
+          "capture_dropped_packets": "0",
+          "capture_dropped_by_interface": "0"
+        }
+      }
+    },
+    {
+      "session_id": "sess_http02",
+      "role": "train",
+      "label": "HTTP_FLOOD",
+      "pcap": "network-anomaly-detection/lab/captures/sess_http02_httpflood_curl-keepalive.pcap",
+      "sha256": "38e2b3dd0b2f221eb24d2151789e227041fbc0c46471a5351394cca93ce2f84a",
+      "actor_ips": [
+        "10.10.1.11"
+      ],
+      "actor_labels": {
+        "10.10.1.11": "HTTP_FLOOD"
+      },
+      "server_ip": "10.10.10.10",
+      "server_ips": [
+        "10.10.10.10",
+        "10.10.10.11",
+        "10.10.10.12",
+        "10.10.10.30",
+        "10.10.10.53"
+      ],
+      "capture_dropped_packets": 0,
+      "metadata": {
+        "family": "HTTP_FLOOD",
+        "split_group": "train",
+        "tool": "curl-keepalive",
+        "variant": "curl-keepalive-https",
+        "protocol": "https",
+        "link": "wan",
+        "background_benign": false,
+        "link_profile": "delay_2ms_rate_50Mbit",
+        "params": {
+          "seed": "14768",
+          "background": "0",
+          "finished": "2026-12-22T00:09:04Z",
+          "tool": "curl-keepalive",
+          "url": "https://10.10.10.11/index.html?q=RAND",
+          "concurrency_per_source": "194",
+          "duration_s": "30",
+          "sources": "attacker",
+          "capture_dropped_packets": "0",
+          "capture_dropped_by_interface": "0"
+        }
+      }
+    },
+    {
+      "session_id": "sess_scan02",
+      "role": "train",
+      "label": "PORT_SCAN",
+      "pcap": "network-anomaly-detection/lab/captures/sess_scan02_scan.pcap",
+      "sha256": "f697d817e9c3fd884ba37a8fbab4dddbe8baf0ab60c0cfc8e9e218367f580b86",
+      "actor_ips": [
+        "10.10.3.11"
+      ],
+      "actor_labels": {
+        "10.10.3.11": "PORT_SCAN"
+      },
+      "server_ip": "10.10.10.12",
+      "server_ips": [
+        "10.10.10.10",
+        "10.10.10.11",
+        "10.10.10.12",
+        "10.10.10.30",
+        "10.10.10.53"
+      ],
+      "capture_dropped_packets": 0,
+      "metadata": {
+        "family": "PORT_SCAN",
+        "split_group": "train",
+        "tool": "nmap",
+        "variant": "nmap-sT",
+        "protocol": "tcp",
+        "link": "wan",
+        "background_benign": false,
+        "link_profile": "delay_2ms_rate_50Mbit",
+        "params": {
+          "seed": "4635",
+          "background": "0",
+          "finished": "2026-12-22T00:09:55Z",
+          "tool": "nmap",
+          "scan_type": "-sT",
+          "timing": "T3",
+          "ports": "-p-",
+          "target_mode": "single",
+          "targets": "10.10.10.12",
+          "capture_dropped_packets": "0",
+          "capture_dropped_by_interface": "0"
+        }
+      }
+    },
+    {
+      "session_id": "sess_slow02",
+      "role": "train",
+      "label": "SLOW_DOS",
+      "pcap": "network-anomaly-detection/lab/captures/sess_slow02_slowdos_X.pcap",
+      "sha256": "ba7062cb35bf5f36aa4e38f8b678beda611a7eca23ff77180133c64a67a8e453",
+      "actor_ips": [
+        "10.10.1.22",
+        "10.10.3.11",
+        "10.10.3.20",
+        "10.10.4.20"
+      ],
+      "actor_labels": {
+        "10.10.1.22": "BENIGN",
+        "10.10.3.11": "SLOW_DOS",
+        "10.10.3.20": "BENIGN",
+        "10.10.4.20": "BENIGN"
+      },
+      "server_ip": "10.10.10.11",
+      "server_ips": [
+        "10.10.10.10",
+        "10.10.10.11",
+        "10.10.10.12",
+        "10.10.10.30",
+        "10.10.10.53"
+      ],
+      "capture_dropped_packets": 0,
+      "metadata": {
+        "family": "SLOW_DOS",
+        "split_group": "train",
+        "tool": "slowhttptest",
+        "variant": "X",
+        "protocol": "https",
+        "link": "wan",
+        "background_benign": true,
+        "link_profile": "delay_2ms_rate_50Mbit",
+        "params": {
+          "seed": "10089",
+          "background": "1",
+          "finished": "2026-12-22T00:12:10Z",
+          "mode": "X",
+          "target": "https://10.10.10.11",
+          "connections": "307",
+          "conn_rate": "70",
+          "interval_s": "8",
+          "length_s": "60",
+          "capture_dropped_packets": "0",
+          "capture_dropped_by_interface": "0"
+        }
+      }
+    },
+    {
+      "session_id": "sess_b03",
+      "role": "train",
+      "label": "BENIGN",
+      "pcap": "network-anomaly-detection/lab/captures/sess_b03.pcap",
+      "sha256": "d5c9d23927dc21189b8c9bdf6e70b2b780b7fa3aefd19092636d0c7062ae0cbd",
+      "actor_ips": [
+        "10.10.1.21",
+        "10.10.1.22",
+        "10.10.3.21",
+        "10.10.4.20"
+      ],
+      "actor_labels": {
+        "10.10.1.21": "BENIGN",
+        "10.10.1.22": "BENIGN",
+        "10.10.3.21": "BENIGN",
+        "10.10.4.20": "BENIGN"
+      },
+      "server_ip": "10.10.10.10",
+      "server_ips": [
+        "10.10.10.10",
+        "10.10.10.11",
+        "10.10.10.12",
+        "10.10.10.30",
+        "10.10.10.53"
+      ],
+      "capture_dropped_packets": 0,
+      "metadata": {
+        "family": "BENIGN",
+        "split_group": "train",
+        "tool": "benign",
+        "variant": "single",
+        "protocol": "mixed",
+        "link": "slow",
+        "background_benign": false,
+        "link_profile": "delay_10ms_rate_10Mbit",
+        "params": {
+          "seed": "23465",
+          "background": "0",
+          "finished": "2026-12-22T00:27:55Z",
+          "capture_dropped_packets": "0",
+          "capture_dropped_by_interface": "0"
+        }
+      }
+    },
+    {
+      "session_id": "sess_bf03",
+      "role": "train",
+      "label": "BRUTE_FORCE",
+      "pcap": "network-anomaly-detection/lab/captures/sess_bf03_brute_ftp.pcap",
+      "sha256": "8a180564264ce077a6da61365f129ecb948f8a0f2485af60e1a98b27877b35c0",
+      "actor_ips": [
+        "10.10.4.11"
+      ],
+      "actor_labels": {
+        "10.10.4.11": "BRUTE_FORCE"
+      },
+      "server_ip": "10.10.10.11",
+      "server_ips": [
+        "10.10.10.10",
+        "10.10.10.11",
+        "10.10.10.12",
+        "10.10.10.30",
+        "10.10.10.53"
+      ],
+      "capture_dropped_packets": 0,
+      "metadata": {
+        "family": "BRUTE_FORCE",
+        "split_group": "train",
+        "tool": "medusa",
+        "variant": "medusa-ftp",
+        "protocol": "ftp",
+        "link": "slow",
+        "background_benign": false,
+        "link_profile": "delay_10ms_rate_10Mbit",
+        "params": {
+          "seed": "3945",
+          "background": "0",
+          "finished": "2026-12-22T00:30:19Z",
+          "service": "ftp",
+          "target": "10.10.10.11:21",
+          "tool": "medusa",
+          "pattern": "single",
+          "users": "1",
+          "passwords": "293",
+          "tasks": "8",
+          "real_credential": "no",
+          "capture_dropped_packets": "0",
+          "capture_dropped_by_interface": "0"
+        }
+      }
+    },
+    {
+      "session_id": "sess_http03",
+      "role": "train",
+      "label": "HTTP_FLOOD",
+      "pcap": "network-anomaly-detection/lab/captures/sess_http03_httpflood_ab.pcap",
+      "sha256": "974dbe429afa37adf1774614bf4e1d31ac590e53407054282b5393be8f7f21ec",
+      "actor_ips": [
+        "10.10.1.22",
+        "10.10.3.20",
+        "10.10.4.11",
+        "10.10.4.21"
+      ],
+      "actor_labels": {
+        "10.10.1.22": "BENIGN",
+        "10.10.3.20": "BENIGN",
+        "10.10.4.11": "HTTP_FLOOD",
+        "10.10.4.21": "BENIGN"
+      },
+      "server_ip": "10.10.10.10",
+      "server_ips": [
+        "10.10.10.10",
+        "10.10.10.11",
+        "10.10.10.12",
+        "10.10.10.30",
+        "10.10.10.53"
+      ],
+      "capture_dropped_packets": 0,
+      "metadata": {
+        "family": "HTTP_FLOOD",
+        "split_group": "train",
+        "tool": "ab",
+        "variant": "ab-http",
+        "protocol": "http",
+        "link": "slow",
+        "background_benign": true,
+        "link_profile": "delay_10ms_rate_10Mbit",
+        "params": {
+          "seed": "27718",
+          "background": "1",
+          "finished": "2026-12-22T02:11:58Z",
+          "tool": "ab",
+          "url": "http://10.10.10.10/",
+          "concurrency_per_source": "21",
+          "duration_s": "30",
+          "sources": "attacker-c",
+          "ab_keepalive": "off",
+          "capture_dropped_packets": "0",
+          "capture_dropped_by_interface": "0"
+        }
+      }
+    },
+    {
+      "session_id": "sess_scan03",
+      "role": "train",
+      "label": "PORT_SCAN",
+      "pcap": "network-anomaly-detection/lab/captures/sess_scan03_scan.pcap",
+      "sha256": "c4ebf437984a8181f74e869dcf8132a2ac97ef31cc3969589d022fca3dfb6e82",
+      "actor_ips": [
+        "10.10.1.21",
+        "10.10.1.22",
+        "10.10.3.11",
+        "10.10.3.21"
+      ],
+      "actor_labels": {
+        "10.10.1.21": "BENIGN",
+        "10.10.1.22": "BENIGN",
+        "10.10.3.11": "PORT_SCAN",
+        "10.10.3.21": "BENIGN"
+      },
+      "server_ip": "10.10.10.10",
+      "server_ips": [
+        "10.10.10.10",
+        "10.10.10.11",
+        "10.10.10.12",
+        "10.10.10.30",
+        "10.10.10.53"
+      ],
+      "capture_dropped_packets": 0,
+      "metadata": {
+        "family": "PORT_SCAN",
+        "split_group": "train",
+        "tool": "nmap",
+        "variant": "nmap-sU",
+        "protocol": "udp",
+        "link": "slow",
+        "background_benign": true,
+        "link_profile": "delay_10ms_rate_10Mbit",
+        "params": {
+          "seed": "12787",
+          "background": "1",
+          "finished": "2026-12-22T00:32:31Z",
+          "tool": "nmap",
+          "scan_type": "-sU",
+          "timing": "T4",
+          "ports": "--top-ports 20",
+          "target_mode": "single",
+          "targets": "10.10.10.10",
+          "capture_dropped_packets": "0",
+          "capture_dropped_by_interface": "0"
+        }
+      }
+    },
+    {
+      "session_id": "sess_slow03",
+      "role": "train",
+      "label": "SLOW_DOS",
+      "pcap": "network-anomaly-detection/lab/captures/sess_slow03_slowdos_H.pcap",
+      "sha256": "8671b3d53e1c44720ae5ef0fdcdb177765cb211bb015ae2ff084d9c36c25828e",
+      "actor_ips": [
+        "10.10.1.22",
+        "10.10.3.20",
+        "10.10.3.21",
+        "10.10.4.11"
+      ],
+      "actor_labels": {
+        "10.10.1.22": "BENIGN",
+        "10.10.3.20": "BENIGN",
+        "10.10.3.21": "BENIGN",
+        "10.10.4.11": "SLOW_DOS"
+      },
+      "server_ip": "10.10.10.10",
+      "server_ips": [
+        "10.10.10.10",
+        "10.10.10.11",
+        "10.10.10.12",
+        "10.10.10.30",
+        "10.10.10.53"
+      ],
+      "capture_dropped_packets": 0,
+      "metadata": {
+        "family": "SLOW_DOS",
+        "split_group": "train",
+        "tool": "slowhttptest",
+        "variant": "H",
+        "protocol": "https",
+        "link": "slow",
+        "background_benign": true,
+        "link_profile": "delay_10ms_rate_10Mbit",
+        "params": {
+          "seed": "4511",
+          "background": "1",
+          "finished": "2026-12-22T00:34:20Z",
+          "mode": "H",
+          "target": "https://10.10.10.10",
+          "connections": "167",
+          "conn_rate": "139",
+          "interval_s": "27",
+          "length_s": "60",
+          "capture_dropped_packets": "0",
+          "capture_dropped_by_interface": "0"
+        }
+      }
+    },
+    {
+      "session_id": "sess_b04",
+      "role": "train",
+      "label": "BENIGN",
+      "pcap": "network-anomaly-detection/lab/captures/sess_b04.pcap",
+      "sha256": "9ff987d2c915d7c47dc2bfdbf89ad39180746bd4653797a9986d5612c106c48e",
+      "actor_ips": [
+        "10.10.1.20",
+        "10.10.1.21",
+        "10.10.1.22",
+        "10.10.3.20",
+        "10.10.3.21",
+        "10.10.4.20",
+        "10.10.4.21"
+      ],
+      "actor_labels": {
+        "10.10.1.20": "BENIGN",
+        "10.10.1.21": "BENIGN",
+        "10.10.1.22": "BENIGN",
+        "10.10.3.20": "BENIGN",
+        "10.10.3.21": "BENIGN",
+        "10.10.4.20": "BENIGN",
+        "10.10.4.21": "BENIGN"
+      },
+      "server_ip": "10.10.10.10",
+      "server_ips": [
+        "10.10.10.10",
+        "10.10.10.11",
+        "10.10.10.12",
+        "10.10.10.30",
+        "10.10.10.53"
+      ],
+      "capture_dropped_packets": 0,
+      "metadata": {
+        "family": "BENIGN",
+        "split_group": "train",
+        "tool": "benign",
+        "variant": "multi",
+        "protocol": "mixed",
+        "link": "lan",
+        "background_benign": false,
+        "link_profile": "delay_250us_rate_100Mbit",
+        "params": {
+          "seed": "10786",
+          "background": "0",
+          "finished": "2026-12-22T02:21:45Z",
+          "capture_dropped_packets": "0",
+          "capture_dropped_by_interface": "0"
+        }
+      }
+    },
+    {
+      "session_id": "sess_bf04",
+      "role": "train",
+      "label": "BRUTE_FORCE",
+      "pcap": "network-anomaly-detection/lab/captures/sess_bf04_brute_ssh.pcap",
+      "sha256": "f7498e639eef94aebc121b0ab038d994b96dc574b5e38edc580fd7c15b25e7a4",
+      "actor_ips": [
+        "10.10.1.20",
+        "10.10.1.22",
+        "10.10.3.11",
+        "10.10.3.21"
+      ],
+      "actor_labels": {
+        "10.10.1.20": "BENIGN",
+        "10.10.1.22": "BENIGN",
+        "10.10.3.11": "BRUTE_FORCE",
+        "10.10.3.21": "BENIGN"
+      },
+      "server_ip": "10.10.10.10",
+      "server_ips": [
+        "10.10.10.10",
+        "10.10.10.11",
+        "10.10.10.12",
+        "10.10.10.30",
+        "10.10.10.53"
+      ],
+      "capture_dropped_packets": 0,
+      "metadata": {
+        "family": "BRUTE_FORCE",
+        "split_group": "train",
+        "tool": "medusa",
+        "variant": "medusa-ssh",
+        "protocol": "ssh",
+        "link": "wan",
+        "background_benign": true,
+        "link_profile": "delay_2ms_rate_50Mbit",
+        "params": {
+          "seed": "24030",
+          "background": "1",
+          "finished": "2026-12-22T00:45:02Z",
+          "service": "ssh",
+          "target": "10.10.10.10:22",
+          "tool": "medusa",
+          "pattern": "single",
+          "users": "1",
+          "passwords": "200",
+          "tasks": "14",
+          "real_credential": "yes",
+          "capture_dropped_packets": "0",
+          "capture_dropped_by_interface": "0"
+        }
+      }
+    },
+    {
+      "session_id": "sess_http04",
+      "role": "train",
+      "label": "HTTP_FLOOD",
+      "pcap": "network-anomaly-detection/lab/captures/sess_http04_httpflood_wrk.pcap",
+      "sha256": "c0d0cb03b5d2e688a4a4069849c781f80bcba859b5bc0adaff61d685c92c9b72",
+      "actor_ips": [
+        "10.10.1.11",
+        "10.10.3.11",
+        "10.10.4.11"
+      ],
+      "actor_labels": {
+        "10.10.1.11": "HTTP_FLOOD",
+        "10.10.3.11": "HTTP_FLOOD",
+        "10.10.4.11": "HTTP_FLOOD"
+      },
+      "server_ip": "10.10.10.10",
+      "server_ips": [
+        "10.10.10.10",
+        "10.10.10.11",
+        "10.10.10.12",
+        "10.10.10.30",
+        "10.10.10.53"
+      ],
+      "capture_dropped_packets": 0,
+      "metadata": {
+        "family": "HTTP_FLOOD",
+        "split_group": "train",
+        "tool": "wrk",
+        "variant": "wrk-ddos-https",
+        "protocol": "https",
+        "link": "lan",
+        "background_benign": false,
+        "link_profile": "delay_250us_rate_100Mbit",
+        "params": {
+          "seed": "31319",
+          "background": "0",
+          "finished": "2026-12-22T02:52:02Z",
+          "tool": "wrk",
+          "url": "https://10.10.10.12/index.html?q=RAND",
+          "concurrency_per_source": "59",
+          "duration_s": "30",
+          "sources": "attacker-b attacker-c attacker",
+          "capture_dropped_packets": "0",
+          "capture_dropped_by_interface": "0"
+        }
+      }
+    },
+    {
+      "session_id": "sess_scan04",
+      "role": "calibration",
+      "label": "PORT_SCAN",
+      "pcap": "network-anomaly-detection/lab/captures/sess_scan04_scan.pcap",
+      "sha256": "26e60da35149646ca6e36b0116711482dfdb8a0c5887c6861e487a0e99981805",
+      "actor_ips": [
+        "10.10.1.11"
+      ],
+      "actor_labels": {
+        "10.10.1.11": "PORT_SCAN"
+      },
+      "server_ip": "10.10.10.11",
+      "server_ips": [
+        "10.10.10.10",
+        "10.10.10.11",
+        "10.10.10.12",
+        "10.10.10.30",
+        "10.10.10.53"
+      ],
+      "capture_dropped_packets": 0,
+      "metadata": {
+        "family": "PORT_SCAN",
+        "split_group": "calibration",
+        "tool": "nmap",
+        "variant": "nmap-sS",
+        "protocol": "tcp",
+        "link": "wan",
+        "background_benign": false,
+        "link_profile": "delay_2ms_rate_50Mbit",
+        "params": {
+          "seed": "13259",
+          "background": "0",
+          "finished": "2026-12-22T00:46:37Z",
+          "tool": "nmap",
+          "scan_type": "-sS",
+          "timing": "T5",
+          "ports": "-p1-10000",
+          "target_mode": "single",
+          "targets": "10.10.10.11",
+          "capture_dropped_packets": "0",
+          "capture_dropped_by_interface": "0"
+        }
+      }
+    },
+    {
+      "session_id": "sess_slow04",
+      "role": "calibration",
+      "label": "SLOW_DOS",
+      "pcap": "network-anomaly-detection/lab/captures/sess_slow04_slowdos_H.pcap",
+      "sha256": "396ee11119b07ec3f35f9e2bc518ff48037c6a9270fa8aa7b4f471a838fed897",
+      "actor_ips": [
+        "10.10.3.11"
+      ],
+      "actor_labels": {
+        "10.10.3.11": "SLOW_DOS"
+      },
+      "server_ip": "10.10.10.10",
+      "server_ips": [
+        "10.10.10.10",
+        "10.10.10.11",
+        "10.10.10.12",
+        "10.10.10.30",
+        "10.10.10.53"
+      ],
+      "capture_dropped_packets": 0,
+      "metadata": {
+        "family": "SLOW_DOS",
+        "split_group": "calibration",
+        "tool": "slowhttptest",
+        "variant": "H",
+        "protocol": "http",
+        "link": "wan",
+        "background_benign": false,
+        "link_profile": "delay_2ms_rate_50Mbit",
+        "params": {
+          "seed": "32495",
+          "background": "0",
+          "finished": "2026-12-22T00:48:09Z",
+          "mode": "H",
+          "target": "http://10.10.10.10",
+          "connections": "150",
+          "conn_rate": "110",
+          "interval_s": "6",
+          "length_s": "60",
+          "capture_dropped_packets": "0",
+          "capture_dropped_by_interface": "0"
+        }
+      }
+    },
+    {
+      "session_id": "sess_b05",
+      "role": "calibration",
+      "label": "BENIGN",
+      "pcap": "network-anomaly-detection/lab/captures/sess_b05.pcap",
+      "sha256": "e09dcc083d8b9d67575990d4f4f3991c55a6421fc8a06fd5eb924720f81b659c",
+      "actor_ips": [
+        "10.10.1.20",
+        "10.10.1.21",
+        "10.10.3.21",
+        "10.10.4.21"
+      ],
+      "actor_labels": {
+        "10.10.1.20": "BENIGN",
+        "10.10.1.21": "BENIGN",
+        "10.10.3.21": "BENIGN",
+        "10.10.4.21": "BENIGN"
+      },
+      "server_ip": "10.10.10.10",
+      "server_ips": [
+        "10.10.10.10",
+        "10.10.10.11",
+        "10.10.10.12",
+        "10.10.10.30",
+        "10.10.10.53"
+      ],
+      "capture_dropped_packets": 0,
+      "metadata": {
+        "family": "BENIGN",
+        "split_group": "calibration",
+        "tool": "benign",
+        "variant": "single",
+        "protocol": "mixed",
+        "link": "wan",
+        "background_benign": false,
+        "link_profile": "delay_2ms_rate_50Mbit",
+        "params": {
+          "seed": "4362",
+          "background": "0",
+          "finished": "2026-12-22T01:01:01Z",
+          "capture_dropped_packets": "0",
+          "capture_dropped_by_interface": "0"
+        }
+      }
+    },
+    {
+      "session_id": "sess_bf05",
+      "role": "train",
+      "label": "BRUTE_FORCE",
+      "pcap": "network-anomaly-detection/lab/captures/sess_bf05_brute_ftp.pcap",
+      "sha256": "ab39be22331901b1699c7c0e72f305acd36d8ebef4cf687e9ec600747e672658",
+      "actor_ips": [
+        "10.10.1.11",
+        "10.10.1.20",
+        "10.10.3.20",
+        "10.10.3.21"
+      ],
+      "actor_labels": {
+        "10.10.1.11": "BRUTE_FORCE",
+        "10.10.1.20": "BENIGN",
+        "10.10.3.20": "BENIGN",
+        "10.10.3.21": "BENIGN"
+      },
+      "server_ip": "10.10.10.11",
+      "server_ips": [
+        "10.10.10.10",
+        "10.10.10.11",
+        "10.10.10.12",
+        "10.10.10.30",
+        "10.10.10.53"
+      ],
+      "capture_dropped_packets": 0,
+      "metadata": {
+        "family": "BRUTE_FORCE",
+        "split_group": "train",
+        "tool": "patator",
+        "variant": "patator-ftp",
+        "protocol": "ftp",
+        "link": "lan",
+        "background_benign": true,
+        "link_profile": "delay_250us_rate_100Mbit",
+        "params": {
+          "seed": "27119",
+          "background": "1",
+          "finished": "2026-12-22T01:05:45Z",
+          "service": "ftp",
+          "target": "10.10.10.11:21",
+          "tool": "patator",
+          "pattern": "single",
+          "users": "2",
+          "passwords": "248",
+          "tasks": "6",
+          "real_credential": "no",
+          "capture_dropped_packets": "0",
+          "capture_dropped_by_interface": "0"
+        }
+      }
+    },
+    {
+      "session_id": "sess_http05",
+      "role": "calibration",
+      "label": "HTTP_FLOOD",
+      "pcap": "network-anomaly-detection/lab/captures/sess_http05_httpflood_wrk.pcap",
+      "sha256": "33b14aefb7da2471365d879c02195e580bcdd75c0db319e07f1d56a548b5605b",
+      "actor_ips": [
+        "10.10.1.20",
+        "10.10.1.22",
+        "10.10.3.20",
+        "10.10.4.11"
+      ],
+      "actor_labels": {
+        "10.10.1.20": "BENIGN",
+        "10.10.1.22": "BENIGN",
+        "10.10.3.20": "BENIGN",
+        "10.10.4.11": "HTTP_FLOOD"
+      },
+      "server_ip": "10.10.10.10",
+      "server_ips": [
+        "10.10.10.10",
+        "10.10.10.11",
+        "10.10.10.12",
+        "10.10.10.30",
+        "10.10.10.53"
+      ],
+      "capture_dropped_packets": 0,
+      "metadata": {
+        "family": "HTTP_FLOOD",
+        "split_group": "calibration",
+        "tool": "wrk",
+        "variant": "wrk-http",
+        "protocol": "http",
+        "link": "wan",
+        "background_benign": true,
+        "link_profile": "delay_2ms_rate_50Mbit",
+        "params": {
+          "seed": "15916",
+          "background": "1",
+          "finished": "2026-12-22T02:23:54Z",
+          "tool": "wrk",
+          "url": "http://10.10.10.11/",
+          "concurrency_per_source": "127",
+          "duration_s": "30",
+          "sources": "attacker-c",
+          "capture_dropped_packets": "0",
+          "capture_dropped_by_interface": "0"
+        }
+      }
+    },
+    {
+      "session_id": "sess_scan05",
+      "role": "test",
+      "label": "PORT_SCAN",
+      "pcap": "network-anomaly-detection/lab/captures/sess_scan05_scan.pcap",
+      "sha256": "ada35bb2097aa61d9ebf0e58d5c57092328fc3f6595a8ed239e10b9af977122a",
+      "actor_ips": [
+        "10.10.1.21",
+        "10.10.3.21",
+        "10.10.4.11",
+        "10.10.4.20"
+      ],
+      "actor_labels": {
+        "10.10.1.21": "BENIGN",
+        "10.10.3.21": "BENIGN",
+        "10.10.4.11": "PORT_SCAN",
+        "10.10.4.20": "BENIGN"
+      },
+      "server_ip": "10.10.10.12",
+      "server_ips": [
+        "10.10.10.10",
+        "10.10.10.11",
+        "10.10.10.12",
+        "10.10.10.30",
+        "10.10.10.53"
+      ],
+      "capture_dropped_packets": 0,
+      "metadata": {
+        "family": "PORT_SCAN",
+        "split_group": "test-seen",
+        "tool": "nmap",
+        "variant": "nmap-sT",
+        "protocol": "tcp",
+        "link": "slow",
+        "background_benign": true,
+        "link_profile": "delay_10ms_rate_10Mbit",
+        "params": {
+          "seed": "18077",
+          "background": "1",
+          "finished": "2026-12-22T01:07:51Z",
+          "tool": "nmap",
+          "scan_type": "-sT",
+          "timing": "T4",
+          "ports": "--top-ports 1000",
+          "target_mode": "single",
+          "targets": "10.10.10.12",
+          "capture_dropped_packets": "0",
+          "capture_dropped_by_interface": "0"
+        }
+      }
+    },
+    {
+      "session_id": "sess_slow05",
+      "role": "test",
+      "label": "SLOW_DOS",
+      "pcap": "network-anomaly-detection/lab/captures/sess_slow05_slowdos_X.pcap",
+      "sha256": "7f2c3c00f625290deba1700fa36c8f650099b071cbbf3272d58af41f8c4a6051",
+      "actor_ips": [
+        "10.10.4.11"
+      ],
+      "actor_labels": {
+        "10.10.4.11": "SLOW_DOS"
+      },
+      "server_ip": "10.10.10.10",
+      "server_ips": [
+        "10.10.10.10",
+        "10.10.10.11",
+        "10.10.10.12",
+        "10.10.10.30",
+        "10.10.10.53"
+      ],
+      "capture_dropped_packets": 0,
+      "metadata": {
+        "family": "SLOW_DOS",
+        "split_group": "test-seen",
+        "tool": "slowhttptest",
+        "variant": "X",
+        "protocol": "http",
+        "link": "slow",
+        "background_benign": false,
+        "link_profile": "delay_10ms_rate_10Mbit",
+        "params": {
+          "seed": "25484",
+          "background": "0",
+          "finished": "2026-12-22T01:09:22Z",
+          "mode": "X",
+          "target": "http://10.10.10.10",
+          "connections": "492",
+          "conn_rate": "97",
+          "interval_s": "9",
+          "length_s": "60",
+          "capture_dropped_packets": "0",
+          "capture_dropped_by_interface": "0"
+        }
+      }
+    },
+    {
+      "session_id": "sess_b06",
+      "role": "calibration",
+      "label": "BENIGN",
+      "pcap": "network-anomaly-detection/lab/captures/sess_b06.pcap",
+      "sha256": "40c0492407307b95d3776d84cea403491d584f83ea042efa4154f9c6f34710de",
+      "actor_ips": [
+        "10.10.1.20",
+        "10.10.1.21",
+        "10.10.1.22",
+        "10.10.3.20",
+        "10.10.3.21",
+        "10.10.4.20",
+        "10.10.4.21"
+      ],
+      "actor_labels": {
+        "10.10.1.20": "BENIGN",
+        "10.10.1.21": "BENIGN",
+        "10.10.1.22": "BENIGN",
+        "10.10.3.20": "BENIGN",
+        "10.10.3.21": "BENIGN",
+        "10.10.4.20": "BENIGN",
+        "10.10.4.21": "BENIGN"
+      },
+      "server_ip": "10.10.10.10",
+      "server_ips": [
+        "10.10.10.10",
+        "10.10.10.11",
+        "10.10.10.12",
+        "10.10.10.30",
+        "10.10.10.53"
+      ],
+      "capture_dropped_packets": 0,
+      "metadata": {
+        "family": "BENIGN",
+        "split_group": "calibration",
+        "tool": "benign",
+        "variant": "multi",
+        "protocol": "mixed",
+        "link": "slow",
+        "background_benign": false,
+        "link_profile": "delay_10ms_rate_10Mbit",
+        "params": {
+          "seed": "3388",
+          "background": "0",
+          "finished": "2026-12-22T02:34:49Z",
+          "capture_dropped_packets": "0",
+          "capture_dropped_by_interface": "0"
+        }
+      }
+    },
+    {
+      "session_id": "sess_bf06",
+      "role": "calibration",
+      "label": "BRUTE_FORCE",
+      "pcap": "network-anomaly-detection/lab/captures/sess_bf06_brute_postgres.pcap",
+      "sha256": "c401155737115de5acba7c9c225f4c8fea904df8b0a4cda0703fbdc9efe2018a",
+      "actor_ips": [
+        "10.10.3.11"
+      ],
+      "actor_labels": {
+        "10.10.3.11": "BRUTE_FORCE"
+      },
+      "server_ip": "10.10.10.12",
+      "server_ips": [
+        "10.10.10.10",
+        "10.10.10.11",
+        "10.10.10.12",
+        "10.10.10.30",
+        "10.10.10.53"
+      ],
+      "capture_dropped_packets": 0,
+      "metadata": {
+        "family": "BRUTE_FORCE",
+        "split_group": "calibration",
+        "tool": "patator",
+        "variant": "patator-postgres",
+        "protocol": "postgres",
+        "link": "slow",
+        "background_benign": false,
+        "link_profile": "delay_10ms_rate_10Mbit",
+        "params": {
+          "seed": "20803",
+          "background": "0",
+          "finished": "2026-12-22T01:19:34Z",
+          "service": "postgres",
+          "target": "10.10.10.12:5432",
+          "tool": "patator",
+          "pattern": "spray",
+          "users": "185",
+          "passwords": "5",
+          "tasks": "13",
+          "real_credential": "no",
+          "capture_dropped_packets": "0",
+          "capture_dropped_by_interface": "0"
+        }
+      }
+    },
+    {
+      "session_id": "sess_http06",
+      "role": "test",
+      "label": "HTTP_FLOOD",
+      "pcap": "network-anomaly-detection/lab/captures/sess_http06_httpflood_curl-new.pcap",
+      "sha256": "a677f783a09e7ec1878be09fe062bd59e143ea0f85a31e782518a389400ea5e2",
+      "actor_ips": [
+        "10.10.4.11"
+      ],
+      "actor_labels": {
+        "10.10.4.11": "HTTP_FLOOD"
+      },
+      "server_ip": "10.10.10.10",
+      "server_ips": [
+        "10.10.10.10",
+        "10.10.10.11",
+        "10.10.10.12",
+        "10.10.10.30",
+        "10.10.10.53"
+      ],
+      "capture_dropped_packets": 0,
+      "metadata": {
+        "family": "HTTP_FLOOD",
+        "split_group": "test-seen",
+        "tool": "curl-new",
+        "variant": "curl-new-https",
+        "protocol": "https",
+        "link": "slow",
+        "background_benign": false,
+        "link_profile": "delay_10ms_rate_10Mbit",
+        "params": {
+          "seed": "22899",
+          "background": "0",
+          "finished": "2026-12-22T01:20:34Z",
+          "tool": "curl-new",
+          "url": "https://10.10.10.10/index.html?q=RAND",
+          "concurrency_per_source": "197",
+          "duration_s": "30",
+          "sources": "attacker-c",
+          "capture_dropped_packets": "0",
+          "capture_dropped_by_interface": "0"
+        }
+      }
+    },
+    {
+      "session_id": "sess_scan06",
+      "role": "test",
+      "label": "PORT_SCAN",
+      "pcap": "network-anomaly-detection/lab/captures/sess_scan06_scan.pcap",
+      "sha256": "5a18c049ed803875ea5deac82c33bf778a682c3b0c785da01802f1e5196c23aa",
+      "actor_ips": [
+        "10.10.4.11"
+      ],
+      "actor_labels": {
+        "10.10.4.11": "PORT_SCAN"
+      },
+      "server_ip": "10.10.10.12",
+      "server_ips": [
+        "10.10.10.10",
+        "10.10.10.11",
+        "10.10.10.12",
+        "10.10.10.30",
+        "10.10.10.53"
+      ],
+      "capture_dropped_packets": 0,
+      "metadata": {
+        "family": "PORT_SCAN",
+        "split_group": "test-unseen",
+        "tool": "masscan",
+        "variant": "masscan",
+        "protocol": "tcp",
+        "link": "lan",
+        "background_benign": false,
+        "link_profile": "delay_250us_rate_100Mbit",
+        "params": {
+          "seed": "1761",
+          "background": "0",
+          "finished": "2026-12-22T02:35:35Z",
+          "tool": "masscan",
+          "rate": "2000",
+          "ports": "1-10000",
+          "target_mode": "single",
+          "targets": "10.10.10.12",
+          "capture_dropped_packets": "0",
+          "capture_dropped_by_interface": "0"
+        }
+      }
+    },
+    {
+      "session_id": "sess_slow06",
+      "role": "test",
+      "label": "SLOW_DOS",
+      "pcap": "network-anomaly-detection/lab/captures/sess_slow06_slowdos_B.pcap",
+      "sha256": "4230f56eb776e70e38ff43bb76ec18d5673c9efb8728593a5dc2479eb9e5a790",
+      "actor_ips": [
+        "10.10.1.11",
+        "10.10.1.21",
+        "10.10.1.22",
+        "10.10.3.20"
+      ],
+      "actor_labels": {
+        "10.10.1.11": "SLOW_DOS",
+        "10.10.1.21": "BENIGN",
+        "10.10.1.22": "BENIGN",
+        "10.10.3.20": "BENIGN"
+      },
+      "server_ip": "10.10.10.12",
+      "server_ips": [
+        "10.10.10.10",
+        "10.10.10.11",
+        "10.10.10.12",
+        "10.10.10.30",
+        "10.10.10.53"
+      ],
+      "capture_dropped_packets": 0,
+      "metadata": {
+        "family": "SLOW_DOS",
+        "split_group": "test-unseen",
+        "tool": "slowhttptest",
+        "variant": "B",
+        "protocol": "http",
+        "link": "lan",
+        "background_benign": true,
+        "link_profile": "delay_250us_rate_100Mbit",
+        "params": {
+          "seed": "13425",
+          "background": "1",
+          "finished": "2026-12-22T01:22:07Z",
+          "mode": "B",
+          "target": "http://10.10.10.12",
+          "connections": "491",
+          "conn_rate": "88",
+          "interval_s": "19",
+          "length_s": "60",
+          "capture_dropped_packets": "0",
+          "capture_dropped_by_interface": "0"
+        }
+      }
+    },
+    {
+      "session_id": "sess_b07",
+      "role": "test",
+      "label": "BENIGN",
+      "pcap": "network-anomaly-detection/lab/captures/sess_b07.pcap",
+      "sha256": "062ea738b8b3d7cf31ec0c7c0674be6a4e4e42cd3b3bf091a3b65743fa6fc782",
+      "actor_ips": [
+        "10.10.1.20",
+        "10.10.1.21",
+        "10.10.1.22",
+        "10.10.3.20",
+        "10.10.3.21",
+        "10.10.4.20",
+        "10.10.4.21"
+      ],
+      "actor_labels": {
+        "10.10.1.20": "BENIGN",
+        "10.10.1.21": "BENIGN",
+        "10.10.1.22": "BENIGN",
+        "10.10.3.20": "BENIGN",
+        "10.10.3.21": "BENIGN",
+        "10.10.4.20": "BENIGN",
+        "10.10.4.21": "BENIGN"
+      },
+      "server_ip": "10.10.10.10",
+      "server_ips": [
+        "10.10.10.10",
+        "10.10.10.11",
+        "10.10.10.12",
+        "10.10.10.30",
+        "10.10.10.53"
+      ],
+      "capture_dropped_packets": 0,
+      "metadata": {
+        "family": "BENIGN",
+        "split_group": "test",
+        "tool": "benign",
+        "variant": "multi",
+        "protocol": "mixed",
+        "link": "wan",
+        "background_benign": false,
+        "link_profile": "delay_2ms_rate_50Mbit",
+        "params": {
+          "seed": "23027",
+          "background": "0",
+          "finished": "2026-12-22T02:46:09Z",
+          "capture_dropped_packets": "0",
+          "capture_dropped_by_interface": "0"
+        }
+      }
+    },
+    {
+      "session_id": "sess_bf07",
+      "role": "test",
+      "label": "BRUTE_FORCE",
+      "pcap": "network-anomaly-detection/lab/captures/sess_bf07_brute_ftp.pcap",
+      "sha256": "21c0aeb898ab46042b062963a9b38bfc03e7e480dcaba1e0f2a4975c21245bff",
+      "actor_ips": [
+        "10.10.3.11"
+      ],
+      "actor_labels": {
+        "10.10.3.11": "BRUTE_FORCE"
+      },
+      "server_ip": "10.10.10.11",
+      "server_ips": [
+        "10.10.10.10",
+        "10.10.10.11",
+        "10.10.10.12",
+        "10.10.10.30",
+        "10.10.10.53"
+      ],
+      "capture_dropped_packets": 0,
+      "metadata": {
+        "family": "BRUTE_FORCE",
+        "split_group": "test-seen",
+        "tool": "hydra",
+        "variant": "hydra-ftp",
+        "protocol": "ftp",
+        "link": "wan",
+        "background_benign": false,
+        "link_profile": "delay_2ms_rate_50Mbit",
+        "params": {
+          "seed": "13817",
+          "background": "0",
+          "finished": "2026-12-22T01:36:07Z",
+          "service": "ftp",
+          "target": "10.10.10.11:21",
+          "tool": "hydra",
+          "pattern": "single",
+          "users": "2",
+          "passwords": "400",
+          "tasks": "9",
+          "real_credential": "no",
+          "capture_dropped_packets": "0",
+          "capture_dropped_by_interface": "0"
+        }
+      }
+    },
+    {
+      "session_id": "sess_http07",
+      "role": "test",
+      "label": "HTTP_FLOOD",
+      "pcap": "network-anomaly-detection/lab/captures/sess_http07_httpflood_siege.pcap",
+      "sha256": "c6293ee3ac22abeb9a046d8c96eefacf850f8525f72531e42c2ff61736a98cf3",
+      "actor_ips": [
+        "10.10.1.21",
+        "10.10.3.20",
+        "10.10.4.11",
+        "10.10.4.20"
+      ],
+      "actor_labels": {
+        "10.10.1.21": "BENIGN",
+        "10.10.3.20": "BENIGN",
+        "10.10.4.11": "HTTP_FLOOD",
+        "10.10.4.20": "BENIGN"
+      },
+      "server_ip": "10.10.10.10",
+      "server_ips": [
+        "10.10.10.10",
+        "10.10.10.11",
+        "10.10.10.12",
+        "10.10.10.30",
+        "10.10.10.53"
+      ],
+      "capture_dropped_packets": 0,
+      "metadata": {
+        "family": "HTTP_FLOOD",
+        "split_group": "test-unseen",
+        "tool": "siege",
+        "variant": "siege-http",
+        "protocol": "http",
+        "link": "lan",
+        "background_benign": true,
+        "link_profile": "delay_250us_rate_100Mbit",
+        "params": {
+          "seed": "19850",
+          "background": "1",
+          "finished": "2026-12-22T02:53:16Z",
+          "tool": "siege",
+          "url": "http://10.10.10.10/",
+          "concurrency_per_source": "93",
+          "duration_s": "30",
+          "sources": "attacker-c",
+          "capture_dropped_packets": "0",
+          "capture_dropped_by_interface": "0"
+        }
+      }
+    },
+    {
+      "session_id": "sess_scan07",
+      "role": "test",
+      "label": "PORT_SCAN",
+      "pcap": "network-anomaly-detection/lab/captures/sess_scan07_scan.pcap",
+      "sha256": "e01ea7940641710a245e23e6b96c46d4ecdd4598782ada569fb497745fbb34e0",
+      "actor_ips": [
+        "10.10.3.20",
+        "10.10.4.11",
+        "10.10.4.20",
+        "10.10.4.21"
+      ],
+      "actor_labels": {
+        "10.10.3.20": "BENIGN",
+        "10.10.4.11": "PORT_SCAN",
+        "10.10.4.20": "BENIGN",
+        "10.10.4.21": "BENIGN"
+      },
+      "server_ip": "10.10.10.11",
+      "server_ips": [
+        "10.10.10.10",
+        "10.10.10.11",
+        "10.10.10.12",
+        "10.10.10.30",
+        "10.10.10.53"
+      ],
+      "capture_dropped_packets": 0,
+      "metadata": {
+        "family": "PORT_SCAN",
+        "split_group": "test-unseen",
+        "tool": "nmap",
+        "variant": "nmap-sX",
+        "protocol": "tcp",
+        "link": "wan",
+        "background_benign": true,
+        "link_profile": "delay_2ms_rate_50Mbit",
+        "params": {
+          "seed": "3208",
+          "background": "1",
+          "finished": "2026-12-22T01:38:10Z",
+          "tool": "nmap",
+          "scan_type": "-sX",
+          "timing": "T4",
+          "ports": "--top-ports 100",
+          "target_mode": "single",
+          "targets": "10.10.10.11",
+          "capture_dropped_packets": "0",
+          "capture_dropped_by_interface": "0"
+        }
+      }
+    },
+    {
+      "session_id": "sess_l4_01",
+      "role": "test",
+      "label": "L4_FLOOD",
+      "pcap": "network-anomaly-detection/lab/captures/sess_l4_01_l4flood_syn.pcap",
+      "sha256": "7db4588be16386eac7e648c361e730cbc881d615fc59c153327d669652585353",
+      "actor_ips": [
+        "10.10.1.11"
+      ],
+      "actor_labels": {
+        "10.10.1.11": "L4_FLOOD"
+      },
+      "server_ip": "10.10.10.12",
+      "server_ips": [
+        "10.10.10.10",
+        "10.10.10.11",
+        "10.10.10.12",
+        "10.10.10.30",
+        "10.10.10.53"
+      ],
+      "capture_dropped_packets": 0,
+      "metadata": {
+        "family": "L4_FLOOD",
+        "split_group": "unseen-class",
+        "tool": "hping3",
+        "variant": "syn",
+        "protocol": "tcp",
+        "link": "wan",
+        "background_benign": false,
+        "link_profile": "delay_2ms_rate_50Mbit",
+        "params": {
+          "seed": "21610",
+          "background": "0",
+          "finished": "2026-12-22T01:39:33Z",
+          "type": "syn",
+          "target": "10.10.10.12:21",
+          "interval": "u5000",
+          "packets": "10206",
+          "capture_dropped_packets": "0",
+          "capture_dropped_by_interface": "0"
+        }
+      }
+    },
+    {
+      "session_id": "sess_b08",
+      "role": "test",
+      "label": "BENIGN",
+      "pcap": "network-anomaly-detection/lab/captures/sess_b08.pcap",
+      "sha256": "7b5e0629fec9e8f99a4ffe009d459bd0f5f2f1404115d0e0642f1723aee30e49",
+      "actor_ips": [
+        "10.10.1.20",
+        "10.10.1.21",
+        "10.10.3.21",
+        "10.10.4.21"
+      ],
+      "actor_labels": {
+        "10.10.1.20": "BENIGN",
+        "10.10.1.21": "BENIGN",
+        "10.10.3.21": "BENIGN",
+        "10.10.4.21": "BENIGN"
+      },
+      "server_ip": "10.10.10.10",
+      "server_ips": [
+        "10.10.10.10",
+        "10.10.10.11",
+        "10.10.10.12",
+        "10.10.10.30",
+        "10.10.10.53"
+      ],
+      "capture_dropped_packets": 0,
+      "metadata": {
+        "family": "BENIGN",
+        "split_group": "test",
+        "tool": "benign",
+        "variant": "single",
+        "protocol": "mixed",
+        "link": "slow",
+        "background_benign": false,
+        "link_profile": "delay_10ms_rate_10Mbit",
+        "params": {
+          "seed": "21500",
+          "background": "0",
+          "finished": "2026-12-22T01:51:53Z",
+          "capture_dropped_packets": "0",
+          "capture_dropped_by_interface": "0"
+        }
+      }
+    },
+    {
+      "session_id": "sess_bf08",
+      "role": "test",
+      "label": "BRUTE_FORCE",
+      "pcap": "network-anomaly-detection/lab/captures/sess_bf08_brute_ssh.pcap",
+      "sha256": "168727b023f5655b4ac85fa5792f7b40454c53cfbc5de91b90ae4fff988bc884",
+      "actor_ips": [
+        "10.10.1.11",
+        "10.10.1.20",
+        "10.10.1.21",
+        "10.10.1.22"
+      ],
+      "actor_labels": {
+        "10.10.1.11": "BRUTE_FORCE",
+        "10.10.1.20": "BENIGN",
+        "10.10.1.21": "BENIGN",
+        "10.10.1.22": "BENIGN"
+      },
+      "server_ip": "10.10.10.12",
+      "server_ips": [
+        "10.10.10.10",
+        "10.10.10.11",
+        "10.10.10.12",
+        "10.10.10.30",
+        "10.10.10.53"
+      ],
+      "capture_dropped_packets": 0,
+      "metadata": {
+        "family": "BRUTE_FORCE",
+        "split_group": "test-unseen",
+        "tool": "ncrack",
+        "variant": "ncrack-ssh",
+        "protocol": "ssh",
+        "link": "lan",
+        "background_benign": true,
+        "link_profile": "delay_250us_rate_100Mbit",
+        "params": {
+          "seed": "28529",
+          "background": "1",
+          "finished": "2026-12-22T01:52:43Z",
+          "service": "ssh",
+          "target": "10.10.10.12:22",
+          "tool": "ncrack",
+          "pattern": "single",
+          "users": "2",
+          "passwords": "71",
+          "tasks": "1",
+          "real_credential": "no",
+          "capture_dropped_packets": "0",
+          "capture_dropped_by_interface": "0"
+        }
+      }
+    },
+    {
+      "session_id": "sess_http08",
+      "role": "test",
+      "label": "HTTP_FLOOD",
+      "pcap": "network-anomaly-detection/lab/captures/sess_http08_httpflood_h2load.pcap",
+      "sha256": "22df28da9cfd6080136c6962fa871ef0941a3f3ca8d533a906d7e3272d322840",
+      "actor_ips": [
+        "10.10.4.11"
+      ],
+      "actor_labels": {
+        "10.10.4.11": "HTTP_FLOOD"
+      },
+      "server_ip": "10.10.10.10",
+      "server_ips": [
+        "10.10.10.10",
+        "10.10.10.11",
+        "10.10.10.12",
+        "10.10.10.30",
+        "10.10.10.53"
+      ],
+      "capture_dropped_packets": 0,
+      "metadata": {
+        "family": "HTTP_FLOOD",
+        "split_group": "test-unseen",
+        "tool": "h2load",
+        "variant": "h2load-https",
+        "protocol": "https",
+        "link": "wan",
+        "background_benign": false,
+        "link_profile": "delay_2ms_rate_50Mbit",
+        "params": {
+          "seed": "23195",
+          "background": "0",
+          "finished": "2026-12-22T01:53:42Z",
+          "tool": "h2load",
+          "url": "https://10.10.10.11/",
+          "concurrency_per_source": "119",
+          "duration_s": "30",
+          "sources": "attacker-c",
+          "capture_dropped_packets": "0",
+          "capture_dropped_by_interface": "0"
+        }
+      }
+    },
+    {
+      "session_id": "sess_l4_02",
+      "role": "test",
+      "label": "L4_FLOOD",
+      "pcap": "network-anomaly-detection/lab/captures/sess_l4_02_l4flood_udp.pcap",
+      "sha256": "8a758b262c0c0a5228126ad93b63b02e5aa31780acedb5e1df50df354214732b",
+      "actor_ips": [
+        "10.10.1.20",
+        "10.10.3.20",
+        "10.10.4.11",
+        "10.10.4.20"
+      ],
+      "actor_labels": {
+        "10.10.1.20": "BENIGN",
+        "10.10.3.20": "BENIGN",
+        "10.10.4.11": "L4_FLOOD",
+        "10.10.4.20": "BENIGN"
+      },
+      "server_ip": "10.10.10.11",
+      "server_ips": [
+        "10.10.10.10",
+        "10.10.10.11",
+        "10.10.10.12",
+        "10.10.10.30",
+        "10.10.10.53"
+      ],
+      "capture_dropped_packets": 0,
+      "metadata": {
+        "family": "L4_FLOOD",
+        "split_group": "unseen-class",
+        "tool": "hping3",
+        "variant": "udp",
+        "protocol": "udp",
+        "link": "lan",
+        "background_benign": true,
+        "link_profile": "delay_250us_rate_100Mbit",
+        "params": {
+          "seed": "10814",
+          "background": "1",
+          "finished": "2026-12-22T01:54:28Z",
+          "payload_bytes": "90",
+          "type": "udp",
+          "target": "10.10.10.11:5432",
+          "interval": "u1000",
+          "packets": "5604",
+          "capture_dropped_packets": "0",
+          "capture_dropped_by_interface": "0"
+        }
+      }
+    },
+    {
+      "session_id": "sess_hb01",
+      "role": "test",
+      "label": "HEARTBLEED",
+      "pcap": "network-anomaly-detection/lab/captures/sess_hb01_heartbleed.pcap",
+      "sha256": "3e7196f27941feea995d0007ab877af11743d004b83edf709be1ade8a31ad7f0",
+      "actor_ips": [
+        "10.10.4.11"
+      ],
+      "actor_labels": {
+        "10.10.4.11": "HEARTBLEED"
+      },
+      "server_ip": "10.10.10.10",
+      "server_ips": [
+        "10.10.10.10",
+        "10.10.10.11",
+        "10.10.10.12",
+        "10.10.10.30",
+        "10.10.10.53"
+      ],
+      "capture_dropped_packets": 0,
+      "metadata": {
+        "family": "HEARTBLEED",
+        "split_group": "unseen-class",
+        "tool": "nmap-nse",
+        "variant": "ssl-heartbleed",
+        "protocol": "tls",
+        "link": "lan",
+        "background_benign": false,
+        "link_profile": "delay_250us_rate_100Mbit",
+        "params": {
+          "seed": "25849",
+          "background": "0",
+          "finished": "2026-12-22T01:55:18Z",
+          "capture_dropped_packets": "0",
+          "capture_dropped_by_interface": "0"
+        }
+      }
+    },
+    {
+      "session_id": "sess_hb02",
+      "role": "test",
+      "label": "HEARTBLEED",
+      "pcap": "network-anomaly-detection/lab/captures/sess_hb02_heartbleed.pcap",
+      "sha256": "308ae212539ecf7419b0d263cc77db309fa5b7a97b32849bfd91bf0a5d8e4142",
+      "actor_ips": [
+        "10.10.1.11",
+        "10.10.1.20",
+        "10.10.1.22",
+        "10.10.3.20"
+      ],
+      "actor_labels": {
+        "10.10.1.11": "HEARTBLEED",
+        "10.10.1.20": "BENIGN",
+        "10.10.1.22": "BENIGN",
+        "10.10.3.20": "BENIGN"
+      },
+      "server_ip": "10.10.10.10",
+      "server_ips": [
+        "10.10.10.10",
+        "10.10.10.11",
+        "10.10.10.12",
+        "10.10.10.30",
+        "10.10.10.53"
+      ],
+      "capture_dropped_packets": 0,
+      "metadata": {
+        "family": "HEARTBLEED",
+        "split_group": "unseen-class",
+        "tool": "nmap-nse",
+        "variant": "ssl-heartbleed",
+        "protocol": "tls",
+        "link": "wan",
+        "background_benign": true,
+        "link_profile": "delay_2ms_rate_50Mbit",
+        "params": {
+          "seed": "444",
+          "background": "1",
+          "finished": "2026-12-22T01:56:19Z",
+          "capture_dropped_packets": "0",
+          "capture_dropped_by_interface": "0"
+        }
+      }
+    }
+  ]
+}

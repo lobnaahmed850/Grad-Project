@@ -117,6 +117,19 @@ def test_mixed_session_uses_actor_labels_before_evaluation(monkeypatch):
     assert excluded == {"mixed-independent-run": 1}
 
 
+def test_session_server_ips_keeps_actor_flows_to_every_listed_server(monkeypatch):
+    from src import sessions
+    frame = pd.DataFrame({"source ip": ["10.77.0.20", "10.77.0.20", "10.77.0.20", "10.77.0.10"],
+                          "destination ip": ["10.77.0.10", "10.77.0.53", "10.77.0.99", "10.77.0.20"]})
+    monkeypatch.setattr(sessions, "replay_capture", lambda *args: frame)
+    manifest = {"sessions": [{"role": "train", "session_id": "benign-multi", "pcap": "b.pcap",
+                              "label": "BENIGN", "actor_ips": ["10.77.0.20"], "server_ip": "10.77.0.10",
+                              "server_ips": ["10.77.0.10", "10.77.0.53"]}]}
+    result, excluded = sessions.load_role(manifest, "train", ".", None)
+    assert result["destination ip"].tolist() == ["10.77.0.10", "10.77.0.53"]
+    assert excluded == {"benign-multi": 2}
+
+
 def test_actual_default_is_the_evaluated_release(known_answer):
     from src.pipeline import TwoStagePipeline
     from src.streaming import replay_capture
