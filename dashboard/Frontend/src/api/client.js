@@ -31,6 +31,7 @@ async function send(path, { token, timeoutMs = 8000, method = 'GET', body } = {}
 export async function request(path, options = {}) {
   const response = await send(path, options)
   if (response.status === 401) throw new ApiError('unauthorized', 'The service needs a valid bearer token.', 401)
+  if (response.status === 204) return { status: 204, ok: true, body: null }
   let body
   try {
     body = await response.json()

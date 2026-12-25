@@ -14,7 +14,8 @@ function DataRoot({ children }) {
   const { settings } = useSettings()
   const { token } = useAuth()
   const { flowKey } = useImports()
-  const key = settings.mode === 'files' ? `files|${flowKey}` : `live|${token ?? settings.token}`
+  const key = settings.mode === 'files' ? `files|${flowKey}`
+    : settings.mode === 'offline' ? `offline|${token}` : `live|${token ?? settings.token}`
   return <DataProvider key={key}>{children}</DataProvider>
 }
 

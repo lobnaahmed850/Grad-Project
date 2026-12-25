@@ -38,11 +38,12 @@ export default function SettingsPage() {
 
         <Panel title="Connection">
           <div className="kv">
-            <div className="k">Source</div><div className="v">{data.mode === 'files' ? 'Opened files' : 'NetGuard service'}</div>
+            <div className="k">Source</div><div className="v">{data.mode === 'files' ? 'Opened files' : data.mode === 'offline' ? 'Offline-analysis backend (/offline-api)' : 'NetGuard service'}</div>
             <div className="k">Status</div><div className="v">{data.status}{data.error ? `: ${data.error}` : ''}</div>
             {data.mode !== 'files' && <><div className="k">Health</div><div className="v">{data.health ? `${data.health.status}${data.health.reason ? `: ${data.health.reason}` : ''}` : '–'}</div></>}
             <div className="k">Last update</div><div className="v">{data.lastUpdated ? formatDateTime(data.lastUpdated) : '–'}</div>
-            <div className="k">Loaded</div><div className="v">{data.flows.length.toLocaleString()} flows and {data.logs.length.toLocaleString()} logs{data.mode !== 'files' ? ` (highest sequence ${data.maxSeq})` : ''}</div>
+            <div className="k">Loaded</div><div className="v">{data.flows.length.toLocaleString()} flows and {data.logs.length.toLocaleString()} logs{data.mode === 'live' ? ` (highest sequence ${data.maxSeq})` : ''}</div>
+            {data.mode === 'offline' && <><div className="k">Live updates</div><div className="v">{data.streamState}</div></>}
             <div className="k">Record schema</div><div className="v mono">{BACKEND.schema}</div>
           </div>
           <div style={{ marginTop: 12, display: 'flex', gap: 8 }}>

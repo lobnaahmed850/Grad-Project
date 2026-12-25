@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { LogoMark } from '../components/Logo'
 import { useAuth } from '../hooks/useAuth'
+import { useSettings } from '../hooks/useSettings'
 
 const ERRORS = {
   empty: 'Enter your username and password.',
@@ -13,8 +14,15 @@ const ERRORS = {
   invalid: 'The service answered in a way the dashboard doesn’t understand. Check the service version.',
 }
 
+const OFFLINE_ERRORS = {
+  missing: 'This server has no sign-in. Check that the offline-analysis backend runs on port 8091.',
+  unreachable: 'The offline-analysis backend didn’t answer. Start it in backend\\ with .venv\\Scripts\\python -m app serve, then try again.',
+}
+
 export default function LoginPage() {
   const auth = useAuth()
+  const { settings, update } = useSettings()
+  const offline = settings.mode === 'offline'
   const navigate = useNavigate()
   const location = useLocation()
   const [username, setUsername] = useState('')
@@ -72,19 +80,25 @@ export default function LoginPage() {
             <input className={`auth-input ${invalid ? 'err' : ''}`} type="password" name="password" autoComplete="current-password" value={password}
               onChange={(e) => setPassword(e.target.value)} aria-invalid={invalid || undefined} aria-describedby={error ? 'signin-error' : undefined} />
           </label>
-          {error && <p id="signin-error" role="alert" className="auth-error">{ERRORS[error] ?? ERRORS.invalid}</p>}
+          {error && <p id="signin-error" role="alert" className="auth-error">{(offline && OFFLINE_ERRORS[error]) || ERRORS[error] || ERRORS.invalid}</p>}
           <button className="btn primary auth-submit" type="submit" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
 
           {noSignIn && (
             <div className="auth-notice" role="status">
               <p>
                 {auth.service.reason === 'unreachable'
-                  ? 'The NetGuard service isn’t running, so nobody can sign in right now.'
+                  ? `The ${offline ? 'offline-analysis backend' : 'NetGuard service'} isn’t running, so nobody can sign in right now.`
                   : 'Sign-in isn’t set up on the NetGuard service yet. It comes with the backend step.'}
               </p>
               {!auth.required && <button type="button" className="btn" onClick={continueAnyway}>Continue without signing in</button>}
             </div>
           )}
+          <p className="auth-source">
+            Signing in to {offline ? 'the offline-analysis backend (uploaded captures)' : 'the NetGuard service'}.{' '}
+            <button type="button" className="link-button" onClick={() => { setError(null); update({ mode: offline ? 'live' : 'offline' }) }}>
+              Use {offline ? 'the NetGuard service' : 'the offline-analysis backend'} instead
+            </button>
+          </p>
           <p className="auth-foot">Forgot your password? Ask your administrator to reset it.</p>
         </form>
       </main>

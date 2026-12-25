@@ -77,6 +77,10 @@
 .drop-zone.over { border-color: var(--neon); background: var(--neon-soft); }
 .file-row { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 10px 0; border-bottom: 1px solid var(--border); }
 .file-row:last-child { border-bottom: 0; }
+.upload-track { height: 6px; margin-top: 5px; border-radius: 1px; background: var(--panel-2); overflow: hidden; }
+.upload-fill { height: 100%; background: var(--accent); transition: width 0.3s ease; }
+.upload-fill.waiting { background: var(--accent-soft); }
+@media (prefers-reduced-motion: reduce) { .upload-fill { transition: none; } }
 
 @media (max-width: 1280px) {
   .overview-charts { grid-template-columns: minmax(0, 1fr); }

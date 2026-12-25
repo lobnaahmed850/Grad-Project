@@ -3,14 +3,20 @@
 A dashboard for looking at the traffic captured in the NetGuard lab: the flows, the packets,
 and the attacks the pipeline found.
 
+| Folder | What it is |
+|---|---|
+| `dashboard/Frontend/` | The dashboard (React + Vite), this folder. Everything below about `npm` runs here. |
+| `dashboard/backend/` | The offline-analysis server (Python): uploads, jobs, flows, alerts. See [backend/README.md](../backend/README.md). |
+
 ## How to open it
 
 You need [Node.js](https://nodejs.org) installed.
 
-1. Open a terminal in this folder (the one that has `package.json`).
+1. Open a terminal in the repository's top folder.
 2. Run:
 
    ```
+   cd dashboard/Frontend
    npm install
    npm run dev
    ```
@@ -38,6 +44,30 @@ The files are read inside your browser only; nothing is sent anywhere. They stay
 refresh the page. To close one, click the bin icon next to it.
 
 After that, every tab shows the data from these files.
+
+## How to upload captures to the backend (analysed on the server)
+
+This uses the Python backend in `dashboard/backend/` (see [backend/README.md](../backend/README.md)).
+
+1. Start the backend in one terminal, from the repository's top folder:
+
+   ```
+   cd dashboard/backend
+   .venv\Scripts\python -m app serve
+   ```
+
+2. Start the dashboard in a second terminal (`cd dashboard/Frontend`, then `npm run dev`) and open it.
+3. On the sign-in page, click **Use the offline-analysis backend instead**, then sign in with
+   your backend account.
+4. Open **Data sources**. Under **Uploads and analysis jobs**, drop `.pcap` / `.pcapng` files or
+   click **Choose captures** (Tier 2 or 3). The upload bar shows progress, and each capture's job
+   (waiting → indexing % → analysed) updates by itself.
+5. When classified results are imported (`python -m app import-results`), every page reloads
+   them by itself. Alert status (acknowledge / close) is saved on the backend.
+
+The dashboard reaches the backend through `/offline-api` (port 8091; change it with
+`NETGUARD_OFFLINE_URL` in `dashboard/Frontend/.env`). It shows the newest 20,000 flows; choose a session in
+**Filters** to narrow the view.
 
 ## What each tab shows
 

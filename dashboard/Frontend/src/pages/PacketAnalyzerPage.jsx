@@ -187,7 +187,7 @@ export default function PacketAnalyzerPage() {
       <div className="page-head">
         <div>
           <h1>PCAP</h1>
-          <p>Packets from the lab's capture files, decoded in this browser. Open a file from this computer{mode === 'live' ? ' or load one the service offers' : ''}.</p>
+          <p>Packets from the lab's capture files, decoded in this browser. Open a file from this computer{mode === 'live' ? ' or load one the service offers' : mode === 'offline' ? ' or load one uploaded to the offline-analysis backend' : ''}.</p>
         </div>
         <div className="page-head-actions"><OpenButton /></div>
       </div>
@@ -202,6 +202,11 @@ export default function PacketAnalyzerPage() {
 
       {mode === 'live' && (
         <Panel title="Captures on the service" note="From the folder the service was started with (--captures-dir)">
+          <ServerCaptures />
+        </Panel>
+      )}
+      {mode === 'offline' && (
+        <Panel title="Uploaded captures" note="Stored by the offline-analysis backend (Tier 2 and up)">
           <ServerCaptures />
         </Panel>
       )}

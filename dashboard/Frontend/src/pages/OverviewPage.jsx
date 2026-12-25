@@ -100,7 +100,7 @@ export default function OverviewPage() {
   }
 
   const summary = flows.length
-    ? `${flows.length.toLocaleString()} flows between ${stats.sources.toLocaleString()} source and ${stats.targets.toLocaleString()} destination addresses, ${mode === 'files' ? 'from the opened files' : 'from the NetGuard service'}${newestMs ? `; newest at ${formatTime(newestMs)}` : ''}.`
+    ? `${flows.length.toLocaleString()} flows between ${stats.sources.toLocaleString()} source and ${stats.targets.toLocaleString()} destination addresses, ${mode === 'files' ? 'from the opened files' : mode === 'offline' ? 'from the offline-analysis backend' : 'from the NetGuard service'}${newestMs ? `; newest at ${formatTime(newestMs)}` : ''}.`
     : 'No flows match the current filters.'
 
   return (
