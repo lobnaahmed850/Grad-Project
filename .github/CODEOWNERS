@@ -1,6 +1,4 @@
-# PROPOSED, not active. GitHub only reads a file named exactly CODEOWNERS in .github/,
-# the repository root or docs/. The repository owner activates this one by copying it to
-# .github/CODEOWNERS in a reviewed PR, after the people listed confirm.
+# Active code owners. GitHub requests their review on PRs that touch these paths.
 # Owners come from commit authorship (GitHub commits API). Every path has at least two
 # owners, so no PR waits on its own author.
 
@@ -16,6 +14,9 @@
 /docs/siem/                                     @lobnaahmed850 @shahy23
 /docs/syslog-collector.md                       @lobnaahmed850 @shahy23
 /docs/windows-event-forwarding.md               @shahy23 @monawalied
+
+# SOC dashboard (frontend and offline-analysis backend)
+/dashboard/                                     @lobnaahmed850 @shahy23
 
 # Network lab (Security and Net-Guard branches)
 /network-anomaly-detection/lab/                 @lobnaahmed850 @monawalied

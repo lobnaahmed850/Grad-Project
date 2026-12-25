@@ -68,4 +68,4 @@ The serving default is set by `network-anomaly-detection/models/releases/current
 | [standards/reviewer-guide-GH-14.md](standards/reviewer-guide-GH-14.md) | What to review in each integration PR, with test evidence and risks |
 | [standards/release-readiness-1.0.0.md](standards/release-readiness-1.0.0.md) | Gates for the first release; not cut yet |
 | [standards/branch-cleanup-inventory.md](standards/branch-cleanup-inventory.md) | Every remote branch, where its work is preserved, and the deletion recommendation |
-| [standards/CODEOWNERS.proposed](standards/CODEOWNERS.proposed) | Proposed code owners from commit authorship; inactive until the owner adopts it |
+| [../.github/CODEOWNERS](../.github/CODEOWNERS) | Code owners per path, from commit authorship |
