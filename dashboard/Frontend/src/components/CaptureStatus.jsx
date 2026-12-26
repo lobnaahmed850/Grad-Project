@@ -13,7 +13,7 @@ function useServerCaptures() {
   const { source, mode, status } = useNetGuardData()
   const [state, setState] = useState({ state: 'idle' })
   useEffect(() => {
-    if (mode !== 'live' || status !== 'connected' || !source.captures) return undefined
+    if (mode === 'files' || status !== 'connected' || !source.captures) return undefined
     let cancelled = false
     source.captures()
       .then((result) => { if (!cancelled) setState({ state: 'done', ...result }) })
@@ -46,6 +46,27 @@ export default function CaptureStatus() {
           <Row k="Flow files">{imports.flowSets.length ? imports.flowSets.map((set) => <div key={set.name} className="file-name-line" title={set.name}>{set.name}</div>) : <span className="muted">None open</span>}</Row>
           <Row k="Captures">{imports.captures.length ? `${imports.captures.length} open, ${imports.captures.reduce((n, c) => n + c.packets.length, 0).toLocaleString()} packets` : <span className="muted">None open</span>}</Row>
           <Row k="Sensor">The live sensor reports only to the service. Switch to the service in <Link to="/sources">Data sources</Link> to see it.</Row>
+        </div>
+      </Panel>
+    )
+  }
+
+  if (data.mode === 'offline') {
+    const stored = data.summary?.offline
+    return (
+      <Panel title="Capture status" note="As reported by the offline-analysis backend">
+        <div className="kv">
+          <Row k="Backend">
+            {data.health ? <span style={{ color: data.health.ok ? 'var(--ok)' : 'var(--warn)' }}>{data.health.status}</span> : <span className="muted">Not reached</span>}
+          </Row>
+          <Row k="Classified flows">{stored ? `${stored.flows.toLocaleString()} in ${stored.runs} run${stored.runs === 1 ? '' : 's'}` : '–'}</Row>
+          <Row k="Uploaded captures">
+            {captures.state === 'done' && (captures.captures.length
+              ? <>{captures.captures.length} files, newest <span className="mono">{captures.captures[0].name}</span> ({formatBytes(captures.captures[0].size)}). <Link to="/sources">Uploads and jobs</Link></>
+              : <span className="muted">None yet. <Link to="/sources">Upload a capture</Link></span>)}
+            {captures.state === 'error' && <span className="muted">{captures.reason}</span>}
+            {captures.state === 'idle' && <span className="muted">–</span>}
+          </Row>
         </div>
       </Panel>
     )

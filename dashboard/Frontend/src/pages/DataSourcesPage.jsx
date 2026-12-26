@@ -10,6 +10,7 @@ import { ACCEPT, useImports } from '../hooks/useImports'
 import { labelsIn } from '../utils/stats'
 import { labelText } from '../utils/labels'
 import { formatBytes, formatDateTime } from '../utils/format'
+import OfflineUploads from '../components/OfflineUploads'
 
 function DropZone() {
   const { addFiles, busy } = useImports()
@@ -71,6 +72,12 @@ export default function DataSourcesPage() {
         </div>
       </div>
 
+      {settings.mode === 'offline' && (
+        <Panel title="Uploads and analysis jobs" note="Offline-analysis backend">
+          <OfflineUploads />
+        </Panel>
+      )}
+
       <div className="settings-grid">
         <Panel title="Flows and alerts come from">
           <div className="stack">
@@ -79,6 +86,13 @@ export default function DataSourcesPage() {
               <div>
                 <strong>NetGuard service (live)</strong>
                 <p className="muted">Records stored by <span className="mono">netguard/service.py</span>: flows the sensor classified, unclassified flows sent with <span className="mono">netguard.flow_import</span>, and syslog events. Polled for new ones; token and interval are in <Link to="/settings">Settings</Link>.</p>
+              </div>
+            </label>
+            <label className={`radio-card ${settings.mode === 'offline' ? 'selected' : ''}`}>
+              <input type="radio" name="mode" checked={settings.mode === 'offline'} onChange={() => update({ mode: 'offline' })} />
+              <div>
+                <strong>Offline-analysis backend (uploads)</strong>
+                <p className="muted">Upload captures to the backend in <span className="mono">backend/</span> (<span className="mono">python -m app serve</span>, port 8091). It indexes them and stores the classified flows; job progress and new results arrive live. Needs an account on that backend: you’ll be asked to sign in.</p>
               </div>
             </label>
             <label className={`radio-card ${settings.mode === 'files' ? 'selected' : ''}`}>

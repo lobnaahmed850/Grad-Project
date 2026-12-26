@@ -42,10 +42,11 @@ function SourceStatus({ data, flowFiles }) {
     text = flowFiles ? `Files: ${flowFiles} flow file${flowFiles === 1 ? '' : 's'}` : 'No files open'
     return <Link to="/sources" className={`source-pill ${tone}`} role="status" title="Open or close files"><span className="dot" />{text}</Link>
   }
-  if (data.status === 'loading') { tone = 'empty'; text = 'Connecting to the service…' }
-  else if (data.status === 'unauthorized') { tone = 'down'; text = 'Token rejected' }
+  if (data.status === 'loading') { tone = 'empty'; text = data.mode === 'offline' ? 'Connecting to the offline backend…' : 'Connecting to the service…' }
+  else if (data.status === 'unauthorized') { tone = 'down'; text = data.mode === 'offline' ? 'Signed out' : 'Token rejected' }
   else if (data.status === 'disconnected') { tone = 'down'; text = data.loadedOnce ? `Disconnected, last update ${formatAgo(data.lastUpdated, now)}` : 'Disconnected' }
   else if (!data.live) { tone = 'paused'; text = `Paused, last update ${formatAgo(data.lastUpdated, now)}` }
+  else if (data.mode === 'offline' && data.streamState === 'reconnecting') { tone = 'paused'; text = 'Live updates reconnecting…' }
   else if (!data.flows.length && !data.logs.length) { tone = 'connected'; text = 'Connected, no records yet' }
   else { tone = 'connected streaming'; text = `Connected, updated ${formatAgo(data.lastUpdated, now)}` }
   return <span className={`source-pill ${tone}`} role="status"><span className="dot" />{text}</span>
