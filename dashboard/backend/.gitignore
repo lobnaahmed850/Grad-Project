@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+# Runtime data: database, uploaded captures, job work folders, logs
+/data/
+/logs/
+
+# The repository root ignores every data/ folder; this one holds the lab topology the server needs.
+!/app/data/
