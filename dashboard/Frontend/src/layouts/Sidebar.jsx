@@ -50,7 +50,7 @@ export default function Sidebar() {
       <SideLink page={{ to: '/sources', label: 'Data sources', icon: 'upload' }} />
       <SideLink page={{ to: '/settings', label: 'Settings', icon: 'settings' }} />
       <div className="sidebar-foot">
-        <span>Reading from <strong>{mode === 'files' ? 'opened files' : 'the NetGuard service'}</strong></span>
+        <span>Reading from <strong>{mode === 'files' ? 'opened files' : mode === 'offline' ? 'the offline-analysis backend' : 'the NetGuard service'}</strong></span>
         <span>{flowSets.length} flow file{flowSets.length === 1 ? '' : 's'} and {captures.length} capture{captures.length === 1 ? '' : 's'} open</span>
         <span>Sensor view: server-farm link</span>
       </div>

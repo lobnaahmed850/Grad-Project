@@ -2,10 +2,12 @@
 import { createContext, useContext, useMemo, useState } from 'react'
 
 const KEY = 'netguard.settings.v1'
+// live = NetGuard service, files = opened files, offline = offline-analysis backend (uploads)
+const MODES = ['live', 'files', 'offline']
 
 function defaults() {
   return {
-    mode: import.meta.env.VITE_DATA_MODE === 'files' ? 'files' : 'live',
+    mode: MODES.includes(import.meta.env.VITE_DATA_MODE) ? import.meta.env.VITE_DATA_MODE : 'live',
     token: import.meta.env.VITE_NETGUARD_TOKEN ?? '',
     pollSeconds: 3,
     analyst: 'SOC Analyst',
@@ -18,7 +20,7 @@ function load() {
     if (!saved) return defaults()
     const merged = { ...defaults(), ...saved }
     // Older versions had a generated "mock" mode; it no longer exists.
-    if (merged.mode !== 'live' && merged.mode !== 'files') merged.mode = defaults().mode
+    if (!MODES.includes(merged.mode)) merged.mode = defaults().mode
     return merged
   } catch {
     return defaults()
