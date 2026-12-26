@@ -248,6 +248,15 @@ services:
   victim-tls:
     image: vulnerables/cve-2014-0160
     hostname: victim-tls
+    # Two fixes on top of the stock image, applied at start:
+    #  - route the lab subnets via r1, like the other servers (host_start.sh); without it replies
+    #    to attackers on 10.10.1-4.x have no path back and 443 looks filtered (NET_ADMIN is only
+    #    for this route);
+    #  - enable the image's default-ssl site: it ships disabled, so Apache answered plain HTTP on
+    #    443 and the TLS-only Heartbleed bug could not be reached.
+    # The image also needs vsyscall=emulate on the host kernel (WSL: .wslconfig kernelCommandLine).
+    cap_add: [NET_ADMIN]
+    entrypoint: ["/bin/sh", "-c", "ip route replace 10.10.0.0/16 via 10.10.10.2 && a2ensite default-ssl >/dev/null && exec /main.sh"]
     networks:
       servers: {ipv4_address: 10.10.10.30}
     

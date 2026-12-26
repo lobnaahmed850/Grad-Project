@@ -63,8 +63,8 @@ case "$tool:$service" in
   patator:ssh)    cmd="patator ssh_login host=$target user=FILE0 password=FILE1 0=/tmp/u.txt 1=/tmp/p.txt --threads=$tasks" ;;
   patator:ftp)    cmd="patator ftp_login host=$target user=FILE0 password=FILE1 0=/tmp/u.txt 1=/tmp/p.txt --threads=$tasks" ;;
   patator:postgres) cmd="patator pgsql_login host=$target user=FILE0 password=FILE1 0=/tmp/u.txt 1=/tmp/p.txt --threads=$tasks" ;;
-  nmap:postgres)  cmd="nmap -Pn -p$port --script pgsql-brute --script-args userdb=/tmp/u.txt,passdb=/tmp/p.txt $target" ;;
-  nmap:*)         cmd="nmap -Pn -p$port --script $service-brute --script-args userdb=/tmp/u.txt,passdb=/tmp/p.txt $target" ;;
+  nmap:postgres)  cmd="nmap -n -Pn -p$port --script pgsql-brute --script-args userdb=/tmp/u.txt,passdb=/tmp/p.txt $target" ;;
+  nmap:*)         cmd="nmap -n -Pn -p$port --script $service-brute --script-args userdb=/tmp/u.txt,passdb=/tmp/p.txt $target" ;;
 esac
 
 echo "== Brute force: $cmd =="

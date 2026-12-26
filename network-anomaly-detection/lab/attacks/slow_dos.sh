@@ -6,7 +6,7 @@
 #            X slow read (reads the response very slowly)
 #   pace     100-1000 connections, 20-200 new connections/s, 5-30 s between data, 30-90 s long
 #   scheme   http or https; target any server (R and X fetch a large file)
-# Fix choices with env vars, e.g. MODE=H SCHEME=http attacks/slow_dos.sh run1.
+# Fix choices with env vars, e.g. MODE=H SCHEME=http LENGTH=60 attacks/slow_dos.sh run1.
 # Source: random attacker (lan_a/b/c). Captured on r1's servers-facing interface.
 # Isolated lab only: lab servers as targets, fixed test length (-l) plus `timeout`.
 # Usage: attacks/slow_dos.sh <prefix> [mode] -> captures/<prefix>_slowdos_<mode>.pcap
@@ -16,7 +16,7 @@ prefix="$1"
 pick mode H B R X; mode="${2:-${MODE:-$mode}}"
 pick scheme http https; scheme="${SCHEME:-$scheme}"
 pick target "${servers[@]}"
-rint conns 100 1000; rint rate 20 200; rint interval 5 30; rint length 30 90
+rint conns 100 1000; rint rate 20 200; rint interval 5 30; rint length 30 90; length="${LENGTH:-$length}"
 init_capture
 pick_attacker
 param label SLOW_DOS
